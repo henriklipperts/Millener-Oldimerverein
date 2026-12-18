@@ -839,6 +839,8 @@ p { color: var(--ink-soft); }
 @media (max-width: 640px) {
   .page-hero.has-photo { min-height: 440px; padding-bottom: 48px; }
   .page-hero { --fade-h: 110px; }
+  /* Handy: Hochformat-Bilder, Motiv sitzt unten im Bild */
+  .page-hero-photo, .hero-photo { object-position: 50% 78%; }
   .hero { --fade-h: 130px; }
   .hero-content { padding-bottom: 200px; }
   .page-hero.has-photo::before {

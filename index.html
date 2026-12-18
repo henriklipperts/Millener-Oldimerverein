@@ -152,7 +152,10 @@
       </svg>
       <!-- Hero-Bild: Datei unter assets/img/hero.jpg ablegen (quer, mind. 1344×756 px, möglichst unter 300 KB).
            Fehlt die Datei, wird automatisch die gezeichnete Grafik oben gezeigt. -->
-      <img class="hero-photo" id="heroPhoto" src="assets/img/hero.jpg" alt="Roter Oldtimer-Traktor auf einem abgeernteten Stoppelfeld bei Abendsonne, im Hintergrund ein Kirchturm" width="1344" height="756" fetchpriority="high" decoding="async">
+      <picture>
+        <source media="(max-width: 640px)" srcset="assets/img/mobil-startseite.jpg" width="237" height="437">
+        <img class="hero-photo" id="heroPhoto" src="assets/img/hero.jpg" alt="Roter Oldtimer-Traktor auf einem abgeernteten Stoppelfeld bei Abendsonne, im Hintergrund ein Kirchturm" width="1344" height="756" fetchpriority="high" decoding="async">
+      </picture>
       <div class="hero-scrim"></div>
     </div>
 
