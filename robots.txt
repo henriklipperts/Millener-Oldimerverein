@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://henriklipperts.github.io/Millener-Oldimerverein/sitemap.xml
