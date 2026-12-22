@@ -1,0 +1,13 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Millener Oldtimer Verein//Termine//DE
+BEGIN:VEVENT
+UID:oape-poarte-2027@millener-oldtimer-verein
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20270912
+DTEND;VALUE=DATE:20270913
+SUMMARY:Oape Poarte 2027 in Millen
+LOCATION:Ortskern Millen\, 52538 Selfkant
+DESCRIPTION:Tag der offenen Tore mit Oldtimertreffen des Millener Oldtimer Verein.
+END:VEVENT
+END:VCALENDAR

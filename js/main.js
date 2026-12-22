@@ -1,234 +1,97 @@
-(() => {
-  const header = document.getElementById('siteHeader');
-  const navToggle = document.getElementById('navToggle');
-  const primaryNav = document.getElementById('primaryNav');
-  const scrollCue = document.getElementById('scrollCue');
-  const heroSvg = document.getElementById('heroSvg');
-  const yearEl = document.getElementById('year');
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* Millener Oldtimer Verein. Die Seite funktioniert auch ohne dieses Skript. */
+{
+const $ = (s, w = document) => w.querySelector(s), $$ = (s, w = document) => [...w.querySelectorAll(s)];
+const ruhig = matchMedia('(prefers-reduced-motion: reduce)');
+$$('[data-heute-jahr]').forEach(e => e.textContent = new Date().getFullYear());
 
-  if (yearEl) yearEl.textContent = new Date().getFullYear();
+/* Menü: öffnet von unten. Ohne Skript führt der Link zur Liste im Fuß. */
+const menue = $('#menue');
+if (menue) {
+  $$('[data-menue]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); menue.showModal(); }));
+  menue.addEventListener('click', e => { if (e.target === menue || e.target.closest('button, a')) menue.close(); });
+}
 
-  /* Hero photo: show it once loaded, otherwise keep the drawn SVG */
-  const heroPhoto = document.getElementById('heroPhoto');
-  let hasHeroPhoto = false;
-  if (heroPhoto) {
-    const showPhoto = () => {
-      hasHeroPhoto = true;
-      heroPhoto.closest('.hero').classList.add('has-photo');
-    };
-    const dropPhoto = () => heroPhoto.remove();
-    if (heroPhoto.complete) {
-      if (heroPhoto.naturalWidth > 0) showPhoto(); else dropPhoto();
-    } else {
-      heroPhoto.addEventListener('load', showPhoto);
-      heroPhoto.addEventListener('error', dropPhoto);
-    }
-  }
+/* Termine: Vergangenes wandert von selbst in den Rückblick */
+const heute = new Date(); heute.setHours(0, 0, 0, 0);
+const tag = s => { const [j, m, t] = s.split('-').map(Number); return new Date(j, m - 1, t); };
+const kommende = doc => $$('.termin[data-datum]', doc)
+  .filter(t => tag(t.dataset.ende || t.dataset.datum) >= heute)
+  .sort((a, b) => tag(a.dataset.datum) - tag(b.dataset.datum));
+const kommend = $('#kommend'), rueckblick = $('#rueckblick');
+if (kommend && rueckblick) {
+  $$('.termin', kommend).filter(t => tag(t.dataset.ende || t.dataset.datum) < heute)
+    .forEach(t => { $('.werkzeug', t)?.remove(); rueckblick.append(t); });
+  $('#keine').hidden = kommende(kommend).length > 0;
+}
+const noch = d => { const n = Math.round((tag(d) - heute) / 864e5); return n < 1 ? 'Heute' : n === 1 ? 'Morgen' : `In ${n} Tagen`; };
 
-  /* Subpage banner photos: show once loaded, otherwise keep the gradient */
-  document.querySelectorAll('.page-hero-photo').forEach(img => {
-    const hero = img.closest('.page-hero');
-    const show = () => hero && hero.classList.add('has-photo');
-    const drop = () => img.remove();
-    if (img.complete) {
-      if (img.naturalWidth > 0) show(); else drop();
-    } else {
-      img.addEventListener('load', show);
-      img.addEventListener('error', drop);
-    }
+/* Startseite: nächster Termin kommt aus termine.html */
+const naechster = $('#naechster');
+if (naechster) {
+  const zeige = d => { $('[data-noch]', naechster).textContent = noch(d); };
+  if (tag(naechster.dataset.datum) >= heute) zeige(naechster.dataset.datum);
+  fetch('termine.html').then(r => r.ok ? r.text() : Promise.reject()).then(html => {
+    const doc = new DOMParser().parseFromString(html, 'text/html'), t = kommende(doc)[0];
+    if (!t) { naechster.hidden = true; return; }
+    const d = tag(t.dataset.datum);
+    $('[data-tag]', naechster).textContent = d.getDate();
+    $('[data-monat]', naechster).textContent = 'Jan Feb Mär Apr Mai Jun Jul Aug Sep Okt Nov Dez'.split(' ')[d.getMonth()] + ' ' + d.getFullYear();
+    $('[data-titel]', naechster).textContent = $('h3', t).textContent;
+    $('[data-text]', naechster).textContent = $('p', t).textContent;
+    const k = $('a[href$=".ics"]', t), knopf = $('[data-kalender]', naechster);
+    knopf.hidden = !k; if (k) knopf.href = k.getAttribute('href');
+    zeige(t.dataset.datum);
+  }).catch(() => {});
+}
+
+/* Galerie: Jahresleiste folgt, Fotos öffnen groß und lassen sich wischen */
+const jahre = $$('.jahr');
+if (jahre.length && 'IntersectionObserver' in window) {
+  const waechter = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) $$('.jahre a').forEach(a => a.classList.toggle('da', a.hash === '#' + e.target.id));
+  }), { rootMargin: '-20% 0px -75%' });
+  jahre.forEach(j => waechter.observe(j));
+}
+const links = $$('[data-foto]');
+if (links.length && 'showModal' in HTMLDialogElement.prototype) {
+  const x = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+  const schau = document.createElement('dialog');
+  schau.className = 'schau'; schau.setAttribute('aria-label', 'Fotos ansehen');
+  schau.innerHTML = `<header><span aria-live="polite"></span><button type="button" class="zu" aria-label="Schließen">${x('M5 5l14 14M19 5 5 19')}</button></header>
+    <div class="band-fotos" tabindex="0" aria-label="Fotos, seitlich wischen"></div><p></p>
+    <button type="button" class="pfeil zurueck" aria-label="Voriges Foto">${x('M15 5l-7 7 7 7')}</button><button type="button" class="pfeil vor" aria-label="Nächstes Foto">${x('M9 5l7 7-7 7')}</button>`;
+  document.body.append(schau);
+  const band = $('.band-fotos', schau), zaehler = $('header span', schau), text = $('p', schau);
+  links.forEach(() => { const d = document.createElement('div'); d.append(new Image()); band.append(d); });
+  let nr = -1;
+  const lade = i => { const b = band.children[i]?.firstChild; if (b && !b.src) { b.alt = $('img', links[i]).alt; b.src = links[i].href; } };
+  const stand = i => { if (i === nr || !links[i]) return; nr = i; [i, i + 1, i - 1].forEach(lade); zaehler.textContent = `${i + 1} von ${links.length}`; text.textContent = $('img', links[i]).alt; };
+  const gehe = (i, sanft) => { if (links[i]) band.scrollTo({ left: i * band.clientWidth, behavior: sanft && !ruhig.matches ? 'smooth' : 'instant' }); };
+  band.addEventListener('scroll', () => stand(Math.round(band.scrollLeft / band.clientWidth)), { passive: true });
+  const auf = i => { schau.showModal(); document.documentElement.style.overflow = 'hidden'; history.pushState({ schau: 1 }, ''); nr = -1; gehe(i); stand(i); band.focus({ preventScroll: true }); };
+  links.forEach((a, i) => a.addEventListener('click', e => { e.preventDefault(); auf(i); }));
+  schau.addEventListener('close', () => { document.documentElement.style.overflow = ''; links[nr]?.focus({ preventScroll: true }); links[nr]?.scrollIntoView({ block: 'nearest', behavior: 'instant' }); if (history.state?.schau) history.back(); });
+  addEventListener('popstate', () => { if (schau.open) schau.close(); });
+  addEventListener('resize', () => { if (schau.open) gehe(nr); });
+  $('.zu', schau).onclick = () => schau.close();
+  $('.vor', schau).onclick = () => gehe(nr + 1, true); $('.zurueck', schau).onclick = () => gehe(nr - 1, true);
+  schau.addEventListener('keydown', e => { const r = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (r) { e.preventDefault(); gehe(nr + r, true); } });
+}
+
+/* Kontakt: baut eine fertige E-Mail und öffnet das Mailprogramm */
+const form = $('#nachricht');
+if (form) {
+  const wunsch = new URLSearchParams(location.search).get('thema');
+  $$('[name=thema]', form).forEach(r => { if (r.dataset.kurz === wunsch) r.checked = true; });
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const d = new FormData(form);
+    location.href = `mailto:${form.dataset.an}?subject=${encodeURIComponent(d.get('thema') + ' (über die Website)')}&body=${encodeURIComponent(d.get('text') + '\n\nViele Grüße\n' + d.get('name'))}`;
+    $('.meldung', form).textContent = 'Deine E-Mail ist vorbereitet. Schick sie jetzt in deinem Mailprogramm ab. Es ist nichts aufgegangen? Dann kopiere unten die Adresse.';
   });
-
-  /* Sticky nav: transparent over hero -> solid on scroll */
-  const onScroll = () => {
-    if (window.scrollY > 60) header.classList.add('is-solid');
-    else header.classList.remove('is-solid');
-  };
-  onScroll();
-  window.addEventListener('scroll', onScroll, { passive: true });
-
-  /* Mobile menu toggle */
-  if (navToggle) {
-    navToggle.addEventListener('click', () => {
-      const open = primaryNav.classList.toggle('is-open');
-      navToggle.setAttribute('aria-expanded', String(open));
-      document.body.style.overflow = open ? 'hidden' : '';
-    });
-
-    primaryNav.querySelectorAll('a:not(.has-sub > a)').forEach(link => {
-      link.addEventListener('click', () => {
-        primaryNav.classList.remove('is-open');
-        navToggle.setAttribute('aria-expanded', 'false');
-        document.body.style.overflow = '';
-      });
-    });
-
-    /* Mobile accordion for dropdown items */
-    primaryNav.querySelectorAll('.has-sub > a').forEach(link => {
-      link.addEventListener('click', (e) => {
-        if (window.innerWidth > 1180) return;
-        const parent = link.parentElement;
-        const alreadyOpen = parent.classList.contains('is-expanded');
-        e.preventDefault();
-        if (!alreadyOpen) {
-          primaryNav.querySelectorAll('.has-sub').forEach(li => li.classList.remove('is-expanded'));
-          parent.classList.add('is-expanded');
-        } else {
-          parent.classList.remove('is-expanded');
-        }
-      });
-    });
-  }
-
-  /* Scroll cue click */
-  if (scrollCue) {
-    scrollCue.addEventListener('click', () => {
-      const target = document.getElementById('about');
-      if (target) target.scrollIntoView({ behavior: 'smooth' });
-    });
-  }
-
-  /* Hero parallax + gentle zoom on scroll */
-  if (heroSvg && !reduceMotion) {
-    const layers = {
-      layerSun: 0.18,
-      layerHills: 0.10,
-      layerField: 0.22,
-      layerTractor: 0.32,
-      layerGrass: 0.4
-    };
-    let ticking = false;
-    const update = () => {
-      const y = window.scrollY;
-      const heroH = window.innerHeight;
-      if (y < heroH * 1.2) {
-        Object.entries(layers).forEach(([id, speed]) => {
-          const el = document.getElementById(id);
-          if (el) el.style.transform = `translateY(${y * speed}px)`;
-        });
-        const zoom = 1.06 + Math.min(y / heroH, 1) * 0.05;
-        heroSvg.style.transform = `scale(${zoom})`;
-        if (hasHeroPhoto) heroPhoto.style.transform = `translateY(${y * 0.2}px) scale(${zoom})`;
-      }
-      ticking = false;
-    };
-    window.addEventListener('scroll', () => {
-      if (!ticking) {
-        window.requestAnimationFrame(update);
-        ticking = true;
-      }
-    }, { passive: true });
-  }
-
-  /* Mark past Termine as vergangen */
-  const today = new Date(); today.setHours(0,0,0,0);
-  document.querySelectorAll('.termine-row[data-date]').forEach(row => {
-    const d = new Date(row.dataset.date);
-    if (d < today) row.classList.add('is-past');
+  $('[data-kopieren]').addEventListener('click', async e => {
+    try { await navigator.clipboard.writeText(form.dataset.an); e.currentTarget?.blur(); $('[data-kopiert]').textContent = 'Adresse kopiert.'; }
+    catch { $('[data-kopiert]').textContent = form.dataset.an; }
   });
-
-  /* Scroll reveal */
-  const revealEls = document.querySelectorAll('[data-reveal]');
-  if ('IntersectionObserver' in window && !reduceMotion) {
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          io.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.15, rootMargin: '0px 0px -60px 0px' });
-    revealEls.forEach(el => io.observe(el));
-  } else {
-    revealEls.forEach(el => el.classList.add('is-visible'));
-  }
-
-  /* Contact form: math captcha + client-side validation.
-     No backend is wired up yet — hook the fetch() call below up to a real
-     endpoint (e.g. Formspree or a serverless function) before going live. */
-  const contactForm = document.getElementById('contactForm');
-  if (contactForm) {
-    const captchaQuestion = document.getElementById('captchaQuestion');
-    const captchaInput = document.getElementById('captcha');
-    const statusEl = document.getElementById('formStatus');
-    let captchaAnswer;
-
-    const newCaptcha = () => {
-      const a = 1 + Math.floor(Math.random() * 9);
-      const b = 1 + Math.floor(Math.random() * 9);
-      captchaAnswer = a + b;
-      captchaQuestion.textContent = `${a} + ${b} =`;
-      captchaInput.value = '';
-    };
-    newCaptcha();
-
-    contactForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      statusEl.className = 'form-status';
-
-      if (!contactForm.checkValidity()) {
-        contactForm.reportValidity();
-        return;
-      }
-      if (parseInt(captchaInput.value, 10) !== captchaAnswer) {
-        statusEl.textContent = 'Der Captcha-Code stimmt nicht. Bitte versuchen Sie es erneut.';
-        statusEl.classList.add('is-error');
-        newCaptcha();
-        return;
-      }
-
-      statusEl.textContent = 'Ihre Nachricht wurde erfolgreich versendet. Wir melden uns so bald wie möglich.';
-      statusEl.classList.add('is-success');
-      contactForm.reset();
-      newCaptcha();
-    });
-  }
-
-  /* Lightbox for [data-lightbox] gallery links */
-  const lightboxLinks = document.querySelectorAll('[data-lightbox]');
-  if (lightboxLinks.length) {
-    const overlay = document.createElement('div');
-    overlay.className = 'lightbox';
-    overlay.setAttribute('role', 'dialog');
-    overlay.setAttribute('aria-modal', 'true');
-    overlay.setAttribute('aria-label', 'Bildansicht');
-    overlay.innerHTML = `
-      <button class="lightbox-close" aria-label="Schließen">&times;</button>
-      <img class="lightbox-img" src="" alt="">
-    `;
-    document.body.appendChild(overlay);
-    const lightboxImg = overlay.querySelector('.lightbox-img');
-    const closeBtn = overlay.querySelector('.lightbox-close');
-    let lastFocused = null;
-
-    const openLightbox = (link) => {
-      const img = link.querySelector('img');
-      lightboxImg.src = link.getAttribute('href');
-      lightboxImg.alt = img ? img.alt : '';
-      overlay.classList.add('is-open');
-      document.body.style.overflow = 'hidden';
-      lastFocused = document.activeElement;
-      closeBtn.focus();
-    };
-    const closeLightbox = () => {
-      overlay.classList.remove('is-open');
-      document.body.style.overflow = '';
-      lightboxImg.src = '';
-      if (lastFocused) lastFocused.focus();
-    };
-
-    lightboxLinks.forEach(link => {
-      link.addEventListener('click', (e) => {
-        e.preventDefault();
-        openLightbox(link);
-      });
-    });
-    closeBtn.addEventListener('click', closeLightbox);
-    overlay.addEventListener('click', (e) => {
-      if (e.target === overlay) closeLightbox();
-    });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && overlay.classList.contains('is-open')) closeLightbox();
-    });
-  }
-})();
+}
+}
