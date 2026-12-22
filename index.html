@@ -22,8 +22,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Staatliches&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/v2.css">
+<script>(function(d){if(!matchMedia("(prefers-reduced-motion: reduce)").matches)d.classList.add("v2-motion");if(innerWidth>=900)d.classList.add("v2-wide")})(document.documentElement)</script>
 </head>
-<body>
+<body class="v2 v2-home">
 
 <a class="skip-link" href="#main">Zum Inhalt springen</a>
 
@@ -81,223 +83,170 @@
 
 <main id="main">
 
-  <section class="hero" id="hero">
-    <div class="hero-media" aria-hidden="true">
-      <svg class="hero-svg" id="heroSvg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#2B2925"/>
-            <stop offset="45%" stop-color="#5B3B2C"/>
-            <stop offset="78%" stop-color="#B8492E"/>
-            <stop offset="100%" stop-color="#D9873F"/>
-          </linearGradient>
-          <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="#F0C46B" stop-opacity="0.9"/>
-            <stop offset="100%" stop-color="#F0C46B" stop-opacity="0"/>
-          </radialGradient>
-        </defs>
-
-        <rect x="0" y="0" width="1600" height="900" fill="url(#skyGrad)"/>
-
-        <g id="layerSun">
-          <circle cx="1320" cy="430" r="230" fill="url(#sunGlow)"/>
-          <circle cx="1320" cy="430" r="118" fill="#EFC069"/>
-        </g>
-
-        <g id="layerHills" fill="#241F1C" opacity="0.92">
-          <path d="M0,560 L60,540 140,555 230,520 320,548 410,530 520,552 620,515 730,545 840,525 940,550 1040,520 1160,548 1260,518 1360,546 1460,522 1600,550 1600,900 0,900 Z"/>
-        </g>
-
-        <g id="layerField" stroke="#7A3320" stroke-width="3" opacity="0.55">
-          <line x1="-100" y1="900" x2="500" y2="600"/>
-          <line x1="80" y1="900" x2="600" y2="605"/>
-          <line x1="260" y1="900" x2="700" y2="612"/>
-          <line x1="440" y1="900" x2="800" y2="618"/>
-          <line x1="640" y1="900" x2="900" y2="622"/>
-          <line x1="860" y1="900" x2="1010" y2="626"/>
-          <line x1="1100" y1="900" x2="1130" y2="628"/>
-          <line x1="1350" y1="900" x2="1250" y2="626"/>
-          <line x1="1600" y1="900" x2="1370" y2="622"/>
-          <line x1="1750" y1="900" x2="1480" y2="616"/>
-        </g>
-
-        <g id="layerTractor" transform="translate(1040,440) scale(1.55)">
-          <ellipse cx="100" cy="210" rx="150" ry="13" fill="#1E1A17" opacity="0.3"/>
-          <!-- Fahrgestell -->
-          <rect x="55" y="118" width="140" height="15" fill="#241F1C"/>
-          <!-- Motorhaube (verjüngt nach vorn) -->
-          <path d="M140,55 L212,72 L212,118 L140,118 Z" fill="#241F1C"/>
-          <!-- Auspuff -->
-          <rect x="150" y="8" width="11" height="52" rx="2" fill="#241F1C"/>
-          <!-- Sitz -->
-          <rect x="38" y="82" width="26" height="20" rx="5" fill="#241F1C"/>
-          <path d="M38,102 L38,118" stroke="#241F1C" stroke-width="8" stroke-linecap="round"/>
-          <!-- Lenkrad -->
-          <circle cx="120" cy="70" r="10" fill="none" stroke="#241F1C" stroke-width="4"/>
-          <line x1="120" y1="80" x2="128" y2="100" stroke="#241F1C" stroke-width="4"/>
-          <!-- Kotflügel Hinterrad -->
-          <path d="M0,148 A68,68 0 0 1 136,148" stroke="#241F1C" stroke-width="13" fill="none"/>
-          <!-- Hinterrad (groß) -->
-          <circle cx="68" cy="150" r="60" fill="#241F1C"/>
-          <circle cx="68" cy="150" r="21" fill="none" stroke="#8A3420" stroke-width="6"/>
-          <circle cx="68" cy="150" r="5" fill="#8A3420"/>
-          <!-- Vorderrad (klein) -->
-          <circle cx="205" cy="165" r="27" fill="#241F1C"/>
-          <circle cx="205" cy="165" r="9" fill="#8A3420"/>
-        </g>
-
-        <g id="layerGrass" fill="#7A3320" opacity="0.5">
-          <rect x="0" y="860" width="1600" height="40"/>
-        </g>
-      </svg>
-      <!-- Hero-Bild: Datei unter assets/img/hero.jpg ablegen (quer, mind. 1344×756 px, möglichst unter 300 KB).
-           Fehlt die Datei, wird automatisch die gezeichnete Grafik oben gezeigt. -->
-      <picture>
-        <source media="(max-width: 640px)" srcset="assets/img/mobil-startseite.jpg" width="237" height="437">
-        <img class="hero-photo" id="heroPhoto" src="assets/img/hero.jpg" alt="Roter Oldtimer-Traktor auf einem abgeernteten Stoppelfeld bei Abendsonne, im Hintergrund ein Kirchturm" width="1344" height="756" fetchpriority="high" decoding="async">
-      </picture>
-      <div class="hero-scrim"></div>
-    </div>
-
-    <div class="hero-content container">
-      <h1 class="reveal" data-reveal>Alte Trecker.<br>Gute Leute.<br><span>Seit 2003.</span></h1>
-      <p class="hero-lede reveal" data-reveal>Wir sind der Millener Oldtimer Verein: 105&nbsp;Mitglieder aus dem Kreis Heinsberg, die alte Trecker und Nutzfahrzeuge restaurieren, pflegen und bei Treffen in der ganzen Euregio zeigen.</p>
-      <div class="hero-actions reveal" data-reveal>
-        <a class="btn btn-primary btn-lg" href="mitglied-werden.html">Mitglied werden</a>
-        <a class="btn btn-ghost btn-lg" href="termine.html">Termine ansehen</a>
+  <!-- ===== HERO: angepinnt, mehrschichtig, reagiert auf Maus & Scroll ===== -->
+  <section class="v2-hero" id="hero" data-scene="hero">
+    <div class="v2-hero-sticky">
+      <div class="v2-hero-stage" aria-hidden="true">
+        <div class="v2-layer v2-layer-bg" data-depth="0.25">
+          <img src="assets/img/hero-hintergrund.jpg" alt="" width="1344" height="756" fetchpriority="high" decoding="async">
+        </div>
+        <div class="v2-layer v2-layer-sun"><div class="v2-sun"></div></div>
+        <div class="v2-cursor-light"></div>
+        <div class="v2-haze v2-haze-1"></div>
+        <div class="v2-haze v2-haze-2"></div>
+        <canvas class="v2-dust" id="v2Dust"></canvas>
+        <div class="v2-layer v2-layer-tractor" data-depth="1">
+          <img src="assets/img/hero-traktor.webp" alt="" width="1344" height="756" decoding="async">
+        </div>
+        <div class="v2-hero-scrim"></div>
       </div>
-    </div>
+      <!-- Bildbeschreibung für Screenreader -->
+      <span class="sr-only">Roter Oldtimer-Traktor auf einem abgeernteten Stoppelfeld bei Abendsonne, im Hintergrund ein Kirchturm</span>
 
-    <button class="scroll-cue" id="scrollCue" aria-label="Zum Inhalt scrollen">
-      <span></span>
-    </button>
+      <div class="v2-hero-content container">
+        <h1 class="v2-split">Alte Trecker.<br>Gute Leute.<br><span>Seit 2003.</span></h1>
+        <p class="hero-lede v2-in" style="--d:.55s">Wir sind der Millener Oldtimer Verein: 105&nbsp;Mitglieder aus dem Kreis Heinsberg, die alte Trecker und Nutzfahrzeuge restaurieren, pflegen und bei Treffen in der ganzen Euregio zeigen.</p>
+        <div class="hero-actions v2-in" style="--d:.7s">
+          <a class="btn btn-primary btn-lg v2-magnet" href="mitglied-werden.html">Mitglied werden</a>
+          <a class="btn btn-ghost btn-lg v2-magnet" href="termine.html">Termine ansehen</a>
+        </div>
+      </div>
+
+      <div class="v2-fog" aria-hidden="true"></div>
+      <a class="v2-scroll-cue" href="#about" aria-label="Zum Inhalt scrollen"><span></span></a>
+    </div>
   </section>
 
-  <div class="tread-divider" role="presentation">
-    <svg viewBox="0 0 240 24" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <pattern id="tread" width="24" height="24" patternUnits="userSpaceOnUse">
-          <rect width="24" height="24" fill="var(--cream)"/>
-          <path d="M0,24 L12,4 L24,24 Z" fill="var(--anthracite)"/>
-        </pattern>
-      </defs>
-      <rect width="240" height="24" fill="url(#tread)"/>
-    </svg>
-  </div>
-
-  <section class="section about-section" id="about">
+  <!-- ===== ÜBER UNS: Bild fliegt herein, Zahlen zählen hoch ===== -->
+  <section class="section v2-about" id="about" data-scene>
+    <span class="v2-bignum" aria-hidden="true" data-speed="-0.25">2003</span>
     <div class="container about-grid">
       <div class="about-copy">
         <span class="eyebrow reveal" data-reveal>Seit 2003 in Selfkant-Millen</span>
-        <h2 class="reveal" data-reveal>Aus der Reparaturrechnung der Feuerwehr wurde eine Familie.</h2>
+        <h2 class="v2-words" data-words>Aus der Reparaturrechnung der Feuerwehr wurde eine Familie.</h2>
         <p class="reveal" data-reveal>2003 stand die Millener Feuerwehr vor der Reparatur ihres betagten Ford&nbsp;Transit Baujahr 1963. Aus der Überlegung, was mit so einem Fahrzeug sinnvoll passiert, entstand die Idee, einen Oldtimerverein zu gründen. Am 1.&nbsp;August 2003 setzten Markus Backus, Erich Hacken, Thomas Backus, Roy Gerads, Peter Lipperts und Jennifer Schuricht die Satzung auf — der Millener Oldtimer Verein war geboren.</p>
         <p class="reveal" data-reveal>Was als kleine Runde begann, ist heute eine fröhliche Gemeinschaft aus dem gesamten Kreis Heinsberg. Zwischen Deutz, Hanomag, Fahr, Güldner, Eicher, MAN, Büssing und Unimog dreht sich alles um Fahrzeuge mit Geschichte — und um die Menschen, die sie am Laufen halten.</p>
         <ul class="stat-row reveal" data-reveal>
-          <li><strong>2003</strong><span>Gegründet</span></li>
-          <li><strong>105</strong><span>Mitglieder</span></li>
-          <li><strong>6</strong><span>Gründungsmitglieder</span></li>
+          <li><strong data-count="2003" data-count-from="1950">2003</strong><span>Gegründet</span></li>
+          <li><strong data-count="105">105</strong><span>Mitglieder</span></li>
+          <li><strong data-count="6">6</strong><span>Gründungsmitglieder</span></li>
         </ul>
         <a class="text-link" href="ueber-uns.html">Unsere Geschichte &amp; der Vorstand<span aria-hidden="true"> →</span></a>
       </div>
-      <div class="about-media reveal" data-reveal>
-        <div class="about-media-frame">
-          <img src="assets/img/geschichte-traktor.jpg" alt="Restaurierter Hanomag Robust mit Wohnwagen bei einem Treffen des Millener Oldtimer Verein" width="576" height="768" loading="lazy">
+      <div class="about-media v2-flyin" data-flyin>
+        <div class="about-media-frame v2-tilt">
+          <img src="assets/img/geschichte-traktor.jpg" alt="Restaurierter Hanomag Robust mit Wohnwagen bei einem Treffen des Millener Oldtimer Verein" width="576" height="768" loading="lazy" data-speed="0.08">
         </div>
       </div>
     </div>
   </section>
 
-  <section class="section termine-section" id="termine">
-    <div class="container">
-      <div class="section-head reveal" data-reveal>
-        <span class="eyebrow">Kommende Termine 2026</span>
-        <h2>Was als Nächstes ansteht</h2>
+  <!-- ===== TERMINE: Karten stapeln sich beim Scrollen ===== -->
+  <section class="section termine-section v2-termine" id="termine">
+    <div class="container v2-termine-grid">
+      <div class="v2-termine-head">
+        <div class="section-head reveal" data-reveal>
+          <span class="eyebrow">Kommende Termine 2026</span>
+          <h2>Was als Nächstes ansteht</h2>
+        </div>
+        <a class="text-link reveal" data-reveal href="termine.html">Alle Termine 2026 ansehen<span aria-hidden="true"> →</span></a>
       </div>
 
-      <div class="termine-scroller">
-        <article class="termin-card reveal" data-reveal>
+      <div class="termine-scroller v2-stack" data-stack>
+        <article class="termin-card v2-stack-card">
           <span class="plate"><span class="plate-h">H</span>02 · AUG</span>
           <h3>Oude Ambachten Einighausen</h3>
           <p>Traditionelles Handwerk und historische Technik bei unseren Nachbarn in Einighausen (NL).</p>
         </article>
-        <article class="termin-card reveal" data-reveal>
+        <article class="termin-card v2-stack-card">
           <span class="plate"><span class="plate-h">H</span>15.–16. AUG</span>
           <h3>Lipperts Nutzfahrzeugtreffen</h3>
           <p>Unser großes Treffen für historische Lkw und Nutzfahrzeuge in Birgden — zwei Tage Diesel, Chrom und gute Laune.</p>
         </article>
-        <article class="termin-card reveal" data-reveal>
+        <article class="termin-card v2-stack-card">
           <span class="plate"><span class="plate-h">H</span>12 · SEP</span>
           <h3>Orts-Turnier Schießen</h3>
           <p>Geselliger Vereinsabend ab 18:00&nbsp;Uhr im Schützenheim Millen.</p>
         </article>
-        <article class="termin-card reveal" data-reveal>
+        <article class="termin-card v2-stack-card">
           <span class="plate"><span class="plate-h">H</span>31 · OKT</span>
           <h3>Abdieselfest</h3>
           <p>Saisonabschluss mit der ganzen Vereinsfamilie im Schützenheim Millen.</p>
         </article>
       </div>
-
-      <a class="text-link" href="termine.html">Alle Termine 2026 ansehen<span aria-hidden="true"> →</span></a>
     </div>
   </section>
 
-  <section class="selfkant-band" id="selfkant">
-    <div class="container selfkant-grid">
-      <div class="selfkant-copy reveal" data-reveal>
-        <span class="eyebrow eyebrow-light">Das Highlight des Jahres</span>
-        <h2>Selfkant-Tag &amp; Dresch-Tag</h2>
-        <p>Einmal im Jahr verwandelt sich Millen in eine lebendige Bühne für historische Landtechnik: laufende Trecker, Dreschvorführungen nach alter Handwerkskunst und ein geselliges Miteinander für die ganze Familie.</p>
-        <a class="btn btn-outline-light" href="selfkant-tag-dresch-tag.html">Mehr erfahren<span aria-hidden="true"> →</span></a>
+  <!-- ===== SELFKANT-TAG: Bild öffnet sich vom Fenster zur vollen Breite ===== -->
+  <section class="v2-reveal-scene" id="selfkant" data-scene="expand">
+    <div class="v2-reveal-sticky">
+      <div class="v2-reveal-media" aria-hidden="true">
+        <img src="assets/img/banner-selfkant-tag.jpg" alt="" width="1493" height="640" loading="lazy">
       </div>
-      <div class="selfkant-media reveal" data-reveal>
-        <div class="selfkant-media-frame">
-          <img src="assets/img/selfkant-tag-dreschmaschine.jpg" alt="Vereinsmitglieder in Millener-Oldtimer-Verein-Shirts an der historischen Dreschmaschine beim Selfkant-Tag" width="960" height="640" loading="lazy">
+      <div class="container v2-reveal-inner">
+        <div class="selfkant-copy v2-reveal-copy">
+          <span class="eyebrow eyebrow-light">Das Highlight des Jahres</span>
+          <h2>Selfkant-Tag &amp; Dresch-Tag</h2>
+          <p>Einmal im Jahr verwandelt sich Millen in eine lebendige Bühne für historische Landtechnik: laufende Trecker, Dreschvorführungen nach alter Handwerkskunst und ein geselliges Miteinander für die ganze Familie.</p>
+          <a class="btn btn-outline-light" href="selfkant-tag-dresch-tag.html">Mehr erfahren<span aria-hidden="true"> →</span></a>
+        </div>
+        <div class="selfkant-media v2-reveal-photo">
+          <div class="selfkant-media-frame v2-tilt">
+            <img src="assets/img/selfkant-tag-dreschmaschine.jpg" alt="Vereinsmitglieder in Millener-Oldtimer-Verein-Shirts an der historischen Dreschmaschine beim Selfkant-Tag" width="960" height="640" loading="lazy">
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="section gallery-section" id="galerie">
-    <div class="container">
-      <div class="section-head reveal" data-reveal>
-        <span class="eyebrow">Momente aus dem Vereinsleben</span>
-        <h2>Galerie &amp; Ausflüge</h2>
+  <!-- ===== GALERIE: Bilder ziehen beim Scrollen seitlich vorbei ===== -->
+  <section class="section gallery-section v2-gallery" id="galerie" data-scene="hscroll">
+    <div class="v2-gallery-sticky">
+      <div class="container">
+        <div class="section-head reveal" data-reveal>
+          <span class="eyebrow">Momente aus dem Vereinsleben</span>
+          <h2>Galerie &amp; Ausflüge</h2>
+        </div>
       </div>
-
-      <div class="gallery-grid">
-        <a class="gallery-tile reveal" data-reveal href="galerie-ausfluege.html#2025">
+      <div class="gallery-grid v2-track" data-track>
+        <a class="gallery-tile v2-tilt" href="galerie-ausfluege.html#2025">
           <img src="assets/img/gallery/2025.jpg" alt="Deutz-Traktor mit Vereinsmitgliedern und Kindern, 2025" width="576" height="768" loading="lazy">
           <span class="plate plate-on-media"><span class="plate-h">H</span>2025</span>
         </a>
-        <a class="gallery-tile reveal" data-reveal href="galerie-ausfluege.html#2024">
+        <a class="gallery-tile v2-tilt" href="galerie-ausfluege.html#2024">
           <img src="assets/img/gallery/2024.jpg" alt="Fahr-Traktor mit Anbaugerät bei einem Vereinstreffen, 2024" width="800" height="600" loading="lazy">
           <span class="plate plate-on-media"><span class="plate-h">H</span>2024</span>
         </a>
-        <a class="gallery-tile reveal" data-reveal href="galerie-ausfluege.html#2019">
+        <a class="gallery-tile v2-tilt" href="galerie-ausfluege.html#2019">
           <img src="assets/img/gallery/2019.jpg" alt="Reihe historischer Fahr-Traktoren auf der Wiese, 2019" width="800" height="600" loading="lazy">
           <span class="plate plate-on-media"><span class="plate-h">H</span>2019</span>
         </a>
-        <a class="gallery-tile reveal" data-reveal href="galerie-ausfluege.html#2018">
+        <a class="gallery-tile v2-tilt" href="galerie-ausfluege.html#2018">
           <img src="assets/img/gallery/2018.jpg" alt="Hanomag-Traktor mit Kindern in Vereinsjacken bei einem Umzug, 2018" width="800" height="600" loading="lazy">
           <span class="plate plate-on-media"><span class="plate-h">H</span>2018</span>
         </a>
-        <a class="gallery-tile reveal" data-reveal href="galerie-ausfluege.html#2017">
+        <a class="gallery-tile v2-tilt" href="galerie-ausfluege.html#2017">
           <img src="assets/img/gallery/2017.jpg" alt="Traktorenkorso vor historischem Gehöft, 2017" width="800" height="600" loading="lazy">
           <span class="plate plate-on-media"><span class="plate-h">H</span>2017</span>
         </a>
       </div>
-
-      <a class="text-link" href="galerie-ausfluege.html">Ganze Galerie durchstöbern<span aria-hidden="true"> →</span></a>
+      <div class="container">
+        <a class="text-link" href="galerie-ausfluege.html">Ganze Galerie durchstöbern<span aria-hidden="true"> →</span></a>
+      </div>
     </div>
   </section>
 
-  <section class="cta-band">
-    <div class="container cta-inner reveal" data-reveal>
-      <h2>105 Schrauber, Sammler und Geschichtenerzähler.<br>Einer mehr passt immer.</h2>
-      <p>Ob eigener Oldtimer oder einfach Freude an alter Technik: Wir sind ein ehrenamtlicher Verein und freuen uns über jeden, der mitmacht — vom Nachwuchs bis zum Vollblut-Schrauber.</p>
-      <div class="cta-actions">
-        <a class="btn btn-primary btn-lg" href="mitglied-werden.html">Jetzt Mitglied werden</a>
-        <a class="btn btn-ghost-dark btn-lg" href="kontakt.html">Kontakt aufnehmen</a>
+  <!-- ===== SCHLUSS: Bild taucht aus dem Nebel auf ===== -->
+  <section class="v2-finale" id="mitmachen" data-scene>
+    <div class="v2-finale-media" aria-hidden="true">
+      <img src="assets/img/banner-galerie.jpg" alt="" width="1493" height="640" loading="lazy" data-speed="0.18">
+    </div>
+    <div class="container cta-inner v2-finale-inner">
+      <h2 class="v2-words" data-words>105 Schrauber, Sammler und Geschichtenerzähler.<br>Einer mehr passt immer.</h2>
+      <p class="reveal" data-reveal>Ob eigener Oldtimer oder einfach Freude an alter Technik: Wir sind ein ehrenamtlicher Verein und freuen uns über jeden, der mitmacht — vom Nachwuchs bis zum Vollblut-Schrauber.</p>
+      <div class="cta-actions reveal" data-reveal>
+        <a class="btn btn-primary btn-lg v2-magnet" href="mitglied-werden.html">Jetzt Mitglied werden</a>
+        <a class="btn btn-ghost-dark btn-lg v2-magnet" href="kontakt.html">Kontakt aufnehmen</a>
       </div>
     </div>
   </section>
@@ -369,6 +318,8 @@
   </div>
 </footer>
 
+<script src="js/vendor/lenis.min.js" defer></script>
 <script src="js/main.js"></script>
+<script src="js/v2.js" defer></script>
 </body>
 </html>

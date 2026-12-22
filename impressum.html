@@ -22,8 +22,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Staatliches&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/v2.css">
+<script>(function(d){if(!matchMedia("(prefers-reduced-motion: reduce)").matches)d.classList.add("v2-motion");if(innerWidth>=900)d.classList.add("v2-wide")})(document.documentElement)</script>
 </head>
-<body>
+<body class="v2">
 
 <a class="skip-link" href="#main">Zum Inhalt springen</a>
 
@@ -196,6 +198,8 @@
   </div>
 </footer>
 
+<script src="js/vendor/lenis.min.js" defer></script>
 <script src="js/main.js"></script>
+<script src="js/v2.js" defer></script>
 </body>
 </html>
