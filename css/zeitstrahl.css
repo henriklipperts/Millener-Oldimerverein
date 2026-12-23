@@ -1,0 +1,149 @@
+/* ============================================================
+   Zeitstrahl mit allen Terminen (Startseite und termine.html)
+   Termine stehen in js/termine.js, Ablauf in js/zeitstrahl.js
+   ============================================================ */
+/* Abschnitt: links hinter uns Stoppelfeld, ab heute heller Boden */
+.zs{--horizon:470px;--fw:max(100vw,1180px);--lane:350px;color:var(--ink);position:relative;overflow:clip;isolation:isolate;padding-bottom:130px;
+  background:linear-gradient(180deg,#E2CB9E 0,#E2CB9E calc(var(--today,1200px) - 300px),var(--cream) calc(var(--today,1200px) + 90px))}
+.zs-scene{position:absolute;inset:0 0 auto;height:calc(var(--horizon) + var(--fw)*.36);z-index:-2;overflow:hidden}
+.zs-sky{position:absolute;left:0;top:0;width:100%;height:calc(var(--horizon) + 60px);max-width:none;object-fit:cover;object-position:50% 100%}
+.zs-field{position:absolute;height:auto;max-width:none;width:var(--fw);left:calc(50% - var(--fw)*.5);top:calc(var(--horizon) - var(--fw)*.2053);
+  -webkit-mask:linear-gradient(#000 48%,transparent 96%);mask:linear-gradient(#000 48%,transparent 96%)}
+.zs-head{position:relative;padding-top:calc(72px + 56px);height:calc(var(--horizon) + 210px)}
+.zs-head :is(h1,h2){font-size:clamp(2.35rem,3.6vw + 1rem,4.1rem);letter-spacing:-.01em}
+.zs-head p{margin-top:14px;font-size:1.15rem;max-width:40ch;color:var(--ink)}
+.zs-jump{display:inline-flex;gap:8px;align-items:center;min-height:44px;margin-top:10px;font-weight:600;color:var(--terracotta-dark)}
+.zs-jump:hover{text-decoration:underline;text-underline-offset:4px}
+
+.zs p{color:var(--ink)}
+
+/* Weg */
+.zs-road{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.zs-ribbon{fill:rgba(110,66,32,.17)}
+.zs-ribbon-on{fill:rgba(138,52,32,.22)}
+.zs-lugs{fill:var(--terracotta-dark)}
+.zs-ahead{fill:none;stroke:var(--terracotta);stroke-width:4;stroke-linecap:round;stroke-dasharray:15 15;opacity:.6}
+.zs-ties{fill:none;stroke:rgba(43,41,37,.42);stroke-width:2;stroke-linecap:round}
+
+/* Trecker */
+.zs-tractor{position:absolute;left:0;top:0;width:430px;aspect-ratio:640/512;transform-origin:50% 93%;z-index:3;pointer-events:none;will-change:transform;visibility:hidden}
+.zs-tractor img{position:relative;width:100%;height:auto}
+.zs-shade{position:absolute;left:-4%;right:-4%;bottom:-3%;height:27%;background:radial-gradient(closest-side,rgba(45,26,12,.62),rgba(45,26,12,.3) 55%,transparent)}
+.zs-puff{position:absolute;left:33%;top:-3%;width:11%;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,rgba(80,72,66,.5),rgba(80,72,66,0));animation:zs-puff 1.5s ease-out forwards}
+@keyframes zs-puff{from{transform:none}to{transform:translate(70%,-240%) scale(3.4);opacity:0}}
+
+/* Liste */
+.zs .zs-list{position:relative;padding-block:0;list-style:none}
+.zs-list>li{position:relative}
+/* Karten kommen von außen an den Weg gefahren */
+.zs-item{opacity:calc(.12 + .88*var(--q,1));transform:translate3d(calc((1 - var(--q,1))*var(--side,-60px)),0,0)}
+.zs-past:nth-child(even),.zs-soon.is-right{--side:60px}
+.zs-plate{position:relative;display:inline-flex;align-items:center;flex:none;padding:7px 12px 7px 30px;background:var(--cream-soft);color:var(--anthracite);border:2px solid var(--anthracite);border-radius:6px;font:1rem/1 var(--font-label);letter-spacing:.05em;white-space:nowrap}
+.zs-plate::before{content:"H";position:absolute;left:3px;top:3px;bottom:3px;width:18px;display:grid;place-items:center;background:var(--terracotta-dark);color:var(--cream-soft);border-radius:3px;font-size:.75rem}
+
+/* Vergangen: eine Zeile, antippbar */
+.zs-past{width:calc(50% - var(--lane)/2)}
+.zs-past+.zs-past{margin-top:-14px}
+.zs-past:nth-child(even){margin-left:auto}
+.zs-past .zs-item{background:rgba(251,247,238,.66);border-radius:14px;transition:background .3s}
+.zs-past .zs-item:hover,.zs-past.is-open .zs-item{background:rgba(251,247,238,.94)}
+.zs-past button{text-align:left;display:flex;align-items:center;gap:14px;width:100%;min-height:62px;padding:10px 14px}
+.zs-past .zs-plate{background:transparent;border-color:rgba(43,41,37,.5);color:#4d463e}
+.zs-past .zs-plate::before{background:#80705d}
+.zs-past h3{flex:1;font-size:1.12rem;font-weight:500;color:#4d463e;line-height:1.2}
+.zs-past.is-open h3{color:var(--anthracite)}
+.zs-pm{flex:none;width:28px;height:28px;border-radius:50%;background:rgba(43,41,37,.09);position:relative}
+.zs-pm::before,.zs-pm::after{content:"";position:absolute;left:8px;right:8px;top:13px;height:2px;background:#4d463e;transition:transform .35s var(--ease)}
+.zs-pm::after{transform:rotate(90deg)}
+.is-open .zs-pm::after{transform:none}
+.zs-fold{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .45s var(--ease),visibility .45s}
+.is-open .zs-fold{grid-template-rows:1fr;visibility:visible}
+.zs-fold>div{overflow:hidden}
+.zs-fold-in{display:flex;align-items:center;gap:18px;padding:2px 18px 18px 16px}
+.zs-fold p{flex:1}
+.zs-stamp{flex:none;font:1.25rem/1 var(--font-label);letter-spacing:.06em;color:var(--terracotta-dark);border:3px double currentColor;border-radius:8px;padding:8px 11px;transform:rotate(-7deg)}
+.is-open .zs-stamp{animation:zs-stamp .4s .22s cubic-bezier(.3,1.4,.5,1) backwards}
+@keyframes zs-stamp{from{opacity:0;transform:rotate(5deg) scale(2)}}
+
+/* Heute */
+.zs-now{display:grid;grid-template-columns:1fr 1fr;column-gap:470px;align-items:center;height:560px;padding-top:150px;scroll-margin-top:calc(50vh - 340px)}
+.zs-now h2{font-size:clamp(3.6rem,6.4vw,5.6rem);letter-spacing:-.02em;line-height:.95}
+.zs-now .zs-date{font:500 1.35rem/1.3 var(--font-display);margin-top:12px;color:var(--ink)}
+.zs-now>div:first-child{text-align:right}
+.zs-now .zs-sum{font-size:1.2rem;line-height:1.5;max-width:24ch}
+.zs-now .zs-sum strong{display:block;font:600 1.75rem/1.2 var(--font-display);color:var(--terracotta-dark);margin-bottom:6px}
+
+/* Jahresstein auf dem Weg */
+.zs-year{height:150px;display:grid;place-items:center}
+.zs-year span{display:grid;place-items:center;width:112px;height:58px;border-radius:10px;background:var(--anthracite);color:var(--cream-soft);font:1.9rem/1 var(--font-label);letter-spacing:.06em;transform:translateX(calc(var(--rx,0px)))}
+
+/* Kommend: volle Karte */
+.zs-soon{display:grid;grid-template-columns:1fr 1fr;column-gap:var(--lane);align-items:center;margin-top:8px}
+.zs-soon+.zs-soon{margin-top:-28px}
+.zs-soon .zs-card{background:var(--cream-soft);border:1px solid rgba(43,41,37,.14);border-radius:22px;padding:30px 32px 32px;box-shadow:0 18px 40px -22px rgba(36,31,28,.45)}
+.zs-soon.is-right .zs-card{grid-column:2;grid-row:1}
+.zs-soon .zs-top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:18px}
+.zs-soon .zs-plate{font-size:1.15rem}
+.zs-soon .zs-yr{font:600 1.4rem/1 var(--font-display);color:var(--anthracite)}
+.zs-soon .zs-in{margin-left:auto;font-weight:700;color:var(--terracotta-dark)}
+.zs-soon.is-next .zs-in{background:var(--terracotta);color:var(--cream-soft);border-radius:99px;padding:5px 14px}
+.zs-soon h3{font-size:clamp(1.45rem,1vw + 1rem,1.8rem);margin-bottom:8px}
+.zs-soon.is-next h3{font-size:clamp(1.9rem,1.6vw + 1rem,2.5rem)}
+.zs-soon p{max-width:46ch}
+.zs-soon .zs-more{display:inline-flex;align-items:center;min-height:44px;margin-top:18px;padding:0 24px;border-radius:99px;background:var(--terracotta);color:var(--cream-soft);font-weight:600;transition:background .25s,transform .25s}
+.zs-soon .zs-more:hover{background:var(--terracotta-dark);transform:translateY(-2px)}
+.zs-soon .zs-pic{grid-row:1;border-radius:22px;overflow:hidden;aspect-ratio:4/3;box-shadow:0 18px 40px -22px rgba(36,31,28,.55)}
+.zs-soon .zs-pic img{width:100%;height:112%;object-fit:cover;object-position:20% 60%;transform:translate3d(0,calc((var(--p,.5) - 1)*10.7%),0)}
+.zs-end{padding-top:150px;text-align:center}
+.zs-end p{font:500 1.25rem/1.4 var(--font-display);max-width:30ch;margin-inline:auto}
+
+/* Tablet und Handy: Weg links, Termine rechts daneben */
+@media(max-width:999px){
+  .zs{--horizon:430px;--fw:max(100vw,900px)}
+  .zs .zs-list{padding-left:92px}
+  .zs-past,.zs-soon{--side:50px}
+  .zs-head{padding-top:calc(72px + 34px);height:calc(var(--horizon) + 170px)}
+  .zs-past,.zs-past:nth-child(even){width:100%;margin-left:0}
+  .zs-past+.zs-past{margin-top:8px}
+  .zs-past button{flex-wrap:wrap;gap:6px 10px;padding:12px 12px 12px 14px;align-content:center}
+  .zs-past h3{order:3;flex:1 0 100%;font-size:1.14rem}
+  .zs-past .zs-plate{font-size:.92rem;padding-block:5px}
+  .zs-pm{margin-left:auto}
+  .zs-fold-in{flex-direction:column;align-items:flex-start;gap:14px;padding:0 14px 18px}
+  .zs-now{display:flex;flex-direction:column;align-items:stretch;height:auto;min-height:480px;padding:150px 0 40px;margin-left:-92px;scroll-margin-top:90px}
+  .zs-now>div:first-child{text-align:left;padding-left:min(245px,61.5vw)}
+  .zs-now h2{font-size:clamp(2.3rem,11.2vw,3.6rem)}
+  .zs-now .zs-date{font-size:1.08rem;margin-top:8px}
+  .zs-now .zs-sum{margin:158px 0 0 92px;font-size:1.1rem;max-width:30ch}
+  .zs-now .zs-sum strong{font-size:1.5rem}
+  .zs-year{height:96px;place-items:center start;margin-left:-92px}
+  .zs-year span{width:76px;height:40px;font-size:1.35rem;margin-left:8px;transform:none}
+  .zs-soon,.zs-soon+.zs-soon{display:block;margin-top:18px}
+  .zs-soon .zs-pic{border-radius:18px 18px 0 0;aspect-ratio:16/10;box-shadow:none}
+  .zs-soon .zs-pic+.zs-card{border-radius:0 0 18px 18px;border-top:0}
+  .zs-soon .zs-card{padding:20px 20px 24px;border-radius:18px}
+  .zs-soon .zs-in{margin-left:0}
+  .zs-end{padding-top:70px;text-align:left}
+  .zs-end p{margin:0;font-size:1.15rem}
+}
+
+/* Startseite: Himmel taucht weich aus dem Creme des Abschnitts darüber auf */
+.v2-home .zs{--horizon:560px}
+.v2-home .zs-sky{-webkit-mask:linear-gradient(transparent,#000 240px);mask:linear-gradient(transparent,#000 240px)}
+.v2-home .zs-scene{background:linear-gradient(var(--cream) 60%,transparent)}
+.v2-home .zs-head{padding-top:110px}
+@media(max-width:999px){.v2-home .zs{--horizon:500px}.v2-home .zs-head{padding-top:80px}}
+
+/* Termine-Seite: Kopfzeile immer dunkel, der Himmel dahinter ist zu hell */
+.zs-page .site-header{background:rgba(36,31,28,.96)}
+.zs-page .breadcrumb{color:var(--ink);margin-bottom:18px}
+.zs-page .breadcrumb a{color:var(--ink)}
+.zs-page .breadcrumb a:hover{color:var(--terracotta-dark)}
+.zs-page .breadcrumb :is(.current,[aria-hidden]){color:var(--terracotta-dark)}
+.zs-ask{background:var(--cream-soft);padding-block:72px}
+.zs-ask .container{display:grid;grid-template-columns:1fr 1fr;gap:40px 64px}
+.zs-ask h2{font-size:1.7rem;margin-bottom:10px}
+.zs-ask p{color:var(--ink);max-width:46ch;margin-bottom:20px}
+.zs-ask .aside-list{display:grid;justify-items:start}
+.zs-ask .aside-list a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--terracotta-dark)}
+@media(max-width:760px){.zs-ask .container{grid-template-columns:1fr}}

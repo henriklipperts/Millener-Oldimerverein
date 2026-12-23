@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Termine 2026 — Millener Oldtimer Verein e.V.</title>
-<meta name="description" content="Alle Termine 2026 des Millener Oldtimer Verein: Vereinsabende, Oldtimertreffen und Feste im Kreis Heinsberg und der Euregio.">
+<title>Termine — Millener Oldtimer Verein e.V.</title>
+<meta name="description" content="Alle Termine des Millener Oldtimer Verein: Vereinsabende, Oldtimertreffen und Feste im Kreis Heinsberg und der Euregio.">
 <link rel="canonical" href="https://henriklipperts.github.io/Millener-Oldimerverein/termine.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="de_DE">
 <meta property="og:site_name" content="Millener Oldtimer Verein e.V.">
-<meta property="og:title" content="Termine 2026 — Millener Oldtimer Verein e.V.">
-<meta property="og:description" content="Alle Termine 2026 des Millener Oldtimer Verein: Vereinsabende, Oldtimertreffen und Feste im Kreis Heinsberg und der Euregio.">
+<meta property="og:title" content="Termine — Millener Oldtimer Verein e.V.">
+<meta property="og:description" content="Alle Termine des Millener Oldtimer Verein: Vereinsabende, Oldtimertreffen und Feste im Kreis Heinsberg und der Euregio.">
 <meta property="og:url" content="https://henriklipperts.github.io/Millener-Oldimerverein/termine.html">
 <meta property="og:image" content="https://henriklipperts.github.io/Millener-Oldimerverein/assets/img/og-image.jpg">
 <meta property="og:image:width" content="1200">
@@ -23,9 +23,10 @@
 
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/v2.css">
+<link rel="stylesheet" href="css/zeitstrahl.css">
 <script>(function(d){if(!matchMedia("(prefers-reduced-motion: reduce)").matches)d.classList.add("v2-motion");if(innerWidth>=900)d.classList.add("v2-wide")})(document.documentElement)</script>
 </head>
-<body class="v2">
+<body class="v2 zs-page">
 
 <a class="skip-link" href="#main">Zum Inhalt springen</a>
 
@@ -83,154 +84,50 @@
 
 <main id="main">
 
-  <section class="page-hero">
-    <picture>
-      <source media="(max-width: 640px)" srcset="assets/img/mobil-termine.jpg" width="237" height="437">
-      <img class="page-hero-photo" src="assets/img/banner-termine.jpg" alt="Aufgeschlagener alter Kalender auf einer Werkbank, daneben Ölkanne, Taschenuhr und Schraubenschlüssel" width="1493" height="640" fetchpriority="high" decoding="async">
-    </picture>
-    <div class="container">
+  <section class="zs" id="termine">
+    <div class="zs-scene" aria-hidden="true">
+      <img class="zs-sky" src="assets/img/zeitstrahl-himmel.webp" alt="" width="2016" height="1134" decoding="async">
+      <img class="zs-field" src="assets/img/zeitstrahl-feld.webp" alt="" width="2688" height="1512" decoding="async">
+    </div>
+    <svg class="zs-road" aria-hidden="true">
+      <defs><clipPath id="zsDriven"><rect x="0" y="0" width="4000" height="0"></rect></clipPath></defs>
+      <path class="zs-ribbon"></path>
+      <g clip-path="url(#zsDriven)"><path class="zs-ribbon-on"></path><path class="zs-lugs"></path></g>
+      <path class="zs-ahead"></path>
+      <path class="zs-ties"></path>
+    </svg>
+
+    <div class="container zs-head">
       <p class="breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span class="current">Termine</span></p>
-      <h1>Termine 2026</h1>
-      <p class="page-lede">Vereinsabende, Oldtimertreffen und gesellige Feste — hier steht, wann bei uns und in der Nachbarschaft etwas los ist. Vergangene Termine sind ausgegraut.</p>
+      <h1>Unterwegs durchs Jahr</h1>
+      <p>Was hinter uns liegt, wo wir gerade stehen und was als Nächstes kommt.</p>
+      <a class="zs-jump" href="#heute">Direkt zu heute <span aria-hidden="true">↓</span></a>
+    </div>
+
+    <!-- Termine eintragen: js/termine.js -->
+    <ol class="container zs-list" id="zsList"></ol>
+    <noscript><p class="container">Für die Terminliste bitte JavaScript einschalten.</p></noscript>
+
+    <div class="zs-tractor" id="zsTractor" aria-hidden="true">
+      <div class="zs-shade"></div>
+      <img src="assets/img/zeitstrahl-traktor.webp" alt="" width="640" height="512">
     </div>
   </section>
 
-  <div class="tread-divider" role="presentation">
-    <svg viewBox="0 0 240 24" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <pattern id="tread4" width="24" height="24" patternUnits="userSpaceOnUse">
-          <rect width="24" height="24" fill="var(--cream)"/>
-          <path d="M0,24 L12,4 L24,24 Z" fill="var(--anthracite)"/>
-        </pattern>
-      </defs>
-      <rect width="240" height="24" fill="url(#tread4)"/>
-    </svg>
-  </div>
-
-  <section class="section">
+  <section class="zs-ask">
     <div class="container">
-      <div class="page-grid">
-        <div>
-          <div class="termine-timeline" id="termineTimeline">
-
-            <p class="termine-month">Januar</p>
-            <article class="termine-row reveal" data-reveal data-date="2026-01-17">
-              <span class="plate"><span class="plate-h">H</span>17 · JAN</span>
-              <div>
-                <h3>Jahreshauptversammlung (JHV)</h3>
-                <p>20:00 Uhr — die jährliche Mitgliederversammlung des Millener Oldtimer Verein.</p>
-              </div>
-            </article>
-
-            <p class="termine-month">März</p>
-            <article class="termine-row reveal" data-reveal data-date="2026-03-15">
-              <span class="plate"><span class="plate-h">H</span>15 · MÄR</span>
-              <div>
-                <h3>Krombroodrapen Sittard</h3>
-                <p>12:00 Uhr, Treffpunkt Schützenheim — gemeinsame Anfahrt zum Fest in Sittard (NL).</p>
-              </div>
-            </article>
-
-            <p class="termine-month">Mai</p>
-            <article class="termine-row reveal" data-reveal data-date="2026-05-04">
-              <span class="plate"><span class="plate-h">H</span>04 · MAI</span>
-              <div>
-                <h3>Traktorsegnung</h3>
-                <p>10:00 Uhr, Kirchplatz Millen, anschließend Frühschoppen.</p>
-              </div>
-            </article>
-            <article class="termine-row reveal" data-reveal data-date="2026-05-10">
-              <span class="plate"><span class="plate-h">H</span>10 · MAI</span>
-              <div>
-                <h3>MOT Montfort Oldtimertreffen (NL)</h3>
-                <p>Gemeinsame Fahrt zum Oldtimertreffen in Montfort, Niederlande.</p>
-              </div>
-            </article>
-            <article class="termine-row reveal" data-reveal data-date="2026-05-24">
-              <span class="plate"><span class="plate-h">H</span>24.–25. MAI</span>
-              <div>
-                <h3>Oldtimertreffen Tüddern</h3>
-                <p>Zwei Tage historische Landtechnik am Bauernmuseum Tüddern.</p>
-              </div>
-            </article>
-
-            <p class="termine-month">Juni</p>
-            <article class="termine-row reveal" data-reveal data-date="2026-06-21">
-              <span class="plate"><span class="plate-h">H</span>21 · JUN</span>
-              <div>
-                <h3>Oldtimertreffen Hillensberg</h3>
-                <p>Treffen der Oldtimerfreunde Hillensberg — traditionell mit vielen Vorführungen.</p>
-              </div>
-            </article>
-
-            <p class="termine-month">August</p>
-            <article class="termine-row reveal" data-reveal data-date="2026-08-02">
-              <span class="plate"><span class="plate-h">H</span>02 · AUG</span>
-              <div>
-                <h3>Oude Ambachten Einighausen</h3>
-                <p>Traditionelles Handwerk und historische Technik bei unseren Nachbarn in Einighausen (NL).</p>
-              </div>
-            </article>
-            <article class="termine-row reveal" data-reveal data-date="2026-08-15">
-              <span class="plate"><span class="plate-h">H</span>15.–16. AUG</span>
-              <div>
-                <h3>Lipperts Nutzfahrzeugtreffen</h3>
-                <p>Unser großes Treffen für historische Lkw und Nutzfahrzeuge in Birgden. <a href="nutzfahrzeugtreffen-birgden.html">Mehr zur Veranstaltung →</a></p>
-              </div>
-            </article>
-            <article class="termine-row reveal" data-reveal data-date="2026-08-28">
-              <span class="plate"><span class="plate-h">H</span>28 · AUG</span>
-              <div>
-                <h3>Musical II</h3>
-                <p>Geselliger Vereinsabend.</p>
-              </div>
-            </article>
-
-            <p class="termine-month">September</p>
-            <article class="termine-row reveal" data-reveal data-date="2026-09-12">
-              <span class="plate"><span class="plate-h">H</span>12 · SEP</span>
-              <div>
-                <h3>Orts-Turnier Schießen</h3>
-                <p>Ab 18:00 Uhr im Schützenheim Millen.</p>
-              </div>
-            </article>
-
-            <p class="termine-month">Oktober</p>
-            <article class="termine-row reveal" data-reveal data-date="2026-10-16">
-              <span class="plate"><span class="plate-h">H</span>16 · OKT</span>
-              <div>
-                <h3>Oktoberfest Parade Sittard</h3>
-                <p>Umzug durch Sittard (NL) mit historischen Fahrzeugen.</p>
-              </div>
-            </article>
-            <article class="termine-row reveal" data-reveal data-date="2026-10-31">
-              <span class="plate"><span class="plate-h">H</span>31 · OKT</span>
-              <div>
-                <h3>Abdieselfest</h3>
-                <p>Saisonabschluss mit der ganzen Vereinsfamilie im Schützenheim Millen.</p>
-              </div>
-            </article>
-          </div>
-
-          <div class="empty-state reveal" data-reveal style="margin-top:56px;">
-            <span class="eyebrow" style="text-align:center;">Vorankündigung</span>
-            <h2>Oape Poarte 2027</h2>
-            <p>Der nächste „Tag der offenen Tore" in Millen findet am 12.&nbsp;September 2027 statt — mit Oldtimertreffen des Millener Oldtimer Verein mitten im historischen Ortskern.</p>
-            <a class="btn btn-primary" href="oape-poarte.html">Mehr zur Oape Poarte</a>
-          </div>
+      <div>
+        <h2>Fragen zu einem Termin?</h2>
+        <p>Wir sind ein ehrenamtlicher Verein. Meldet euch einfach über das Kontaktformular.</p>
+        <a class="btn btn-primary" href="kontakt.html">Kontakt aufnehmen</a>
+      </div>
+      <div>
+        <h2>Termin verpasst?</h2>
+        <p>Schau in unserer Galerie vorbei oder lies die Neuigkeiten.</p>
+        <div class="aside-list">
+          <a href="galerie-ausfluege.html">Galerie &amp; Ausflüge ansehen →</a>
+          <a href="aktuelle-neuigkeiten.html">Aktuelle Neuigkeiten →</a>
         </div>
-
-        <aside class="page-aside reveal" data-reveal>
-          <h3>Termin verpasst?</h3>
-          <p>Schau in unserer Galerie vorbei oder folge uns, um nichts zu verpassen.</p>
-          <div class="aside-list">
-            <a href="galerie-ausfluege.html">Galerie &amp; Ausflüge ansehen →</a>
-            <a href="aktuelle-neuigkeiten.html">Aktuelle Neuigkeiten →</a>
-          </div>
-          <h3>Fragen zu einem Termin?</h3>
-          <p>Wir sind ein ehrenamtlicher Verein — meldet euch einfach über das Kontaktformular.</p>
-          <a class="btn btn-primary" href="kontakt.html">Kontakt aufnehmen</a>
-        </aside>
       </div>
     </div>
   </section>
@@ -305,5 +202,7 @@
 <script src="js/vendor/lenis.min.js" defer></script>
 <script src="js/main.js"></script>
 <script src="js/v2.js" defer></script>
+<script src="js/termine.js" defer></script>
+<script src="js/zeitstrahl.js" defer></script>
 </body>
 </html>

@@ -238,82 +238,6 @@ html:not(.v2-motion) .v2-fog { transform: translate3d(0, 42%, 0); }
 .v2-motion .v2-tilt.is-tilting { transform: perspective(900px) rotateX(var(--ty, 0deg)) rotateY(var(--tx, 0deg)); transition: transform 0.15s linear; }
 
 /* ============================================================
-   TERMINE: Karten an einer Zeitlinie
-   ============================================================ */
-.v2-termine { padding-bottom: 120px; }
-.v2-termine-grid {
-  display: grid;
-  grid-template-columns: 0.85fr 1.15fr;
-  gap: 64px;
-  align-items: start;
-}
-.v2-termine-head { position: sticky; top: calc(var(--header-h) + 48px); }
-.v2-termine .text-link { margin-top: 8px; }
-
-/* --q (Karte, 0 bis 1) und --fill (Linie, 0 bis 1) setzt js/v2.js je nach
-   Scrollposition. Ohne JavaScript gelten die Endwerte, alles ist sichtbar. */
-.v2-timeline { position: relative; }
-.v2-timeline-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 32px; }
-.v2-timeline-item { position: relative; padding-left: 48px; }
-.v2-timeline-list::before,
-.v2-timeline-list::after {
-  content: "";
-  position: absolute;
-  left: 9px;
-  top: 0;
-  bottom: 0;
-  width: 3px;
-  border-radius: 2px;
-  background: var(--line);
-}
-.v2-timeline-list::after {
-  background: var(--terracotta);
-  transform: scaleY(var(--fill, 1));
-  transform-origin: 50% 0;
-}
-.v2-timeline-dot {
-  position: absolute;
-  z-index: 1;
-  left: 0;
-  top: 40px;
-  width: 21px;
-  height: 21px;
-  border-radius: 50%;
-  border: 3px solid var(--terracotta);
-  background: var(--terracotta);
-  box-shadow: 0 0 0 6px rgba(184, 73, 46, 0.2);
-  transition: background-color 0.25s, border-color 0.25s, box-shadow 0.25s;
-}
-.v2-timeline-dot.is-waiting {
-  border-color: #CFC6B6;
-  background: var(--cream);
-  box-shadow: 0 0 0 0 rgba(184, 73, 46, 0);
-}
-.v2-termin {
-  display: grid;
-  grid-template-columns: 168px 1fr;
-  gap: 28px;
-  align-items: start;
-  padding: 32px;
-  border: 1px solid var(--line);
-  border-radius: 22px;
-  background: var(--cream-soft);
-  box-shadow: var(--shadow-soft);
-  color: var(--ink);
-  opacity: calc(0.1 + 0.9 * var(--q, 1));
-  transform: translate3d(0, calc((1 - var(--q, 1)) * 70px), 0) scale(calc(0.94 + 0.06 * var(--q, 1)));
-}
-.v2-termin-date time { display: grid; gap: 8px; justify-items: start; }
-.v2-termin-date .plate { font-size: 1.05rem; }
-.v2-termin-date .plate-h { background: var(--terracotta-dark); }
-.v2-termin-year { font-family: var(--font-display); font-size: 1.5rem; font-weight: 600; line-height: 1.1; }
-.v2-termin h3 { font-size: clamp(1.4rem, 0.8vw + 1rem, 1.75rem); line-height: 1.25; margin-bottom: 10px; }
-.v2-termin p { font-size: 1.05rem; color: var(--ink); }
-.v2-termin.v2-termine-empty { display: block; font-size: 1.15rem; }
-.v2-termine [hidden] { display: none; }
-html:not(.v2-motion) .v2-termine [data-reveal] { opacity: 1; transform: none; }
-
-/* ============================================================
    SELFKANT-TAG — Bild öffnet sich
    ============================================================ */
 .v2-reveal-scene { position: relative; background: var(--cream); }
@@ -502,8 +426,6 @@ html:not(.v2-motion) .v2-termine [data-reveal] { opacity: 1; transform: none; }
    Responsive
    ============================================================ */
 @media (max-width: 1080px) {
-  .v2-termine-grid { grid-template-columns: 1fr; gap: 24px; }
-  .v2-termine-head { position: static; }
   .v2-reveal-inner { grid-template-columns: 1fr; gap: 32px; }
   .v2-reveal-photo { max-width: 420px; }
 }
@@ -518,10 +440,6 @@ html:not(.v2-motion) .v2-termine [data-reveal] { opacity: 1; transform: none; }
   .v2-hero-content { padding-top: calc(72px + 24px); padding-bottom: 16vh; }
   .v2-haze { display: none; }
   .v2-hero .hero-actions .btn { width: 100%; }
-  .v2-timeline-item { padding-left: 36px; }
-  .v2-timeline-dot { top: 26px; }
-  .v2-termin { grid-template-columns: 1fr; gap: 16px; padding: 24px 22px; }
-  .v2-termin-date time { display: flex; align-items: center; gap: 12px; }
   .v2-motion .v2-reveal-scene { height: 220vh; }
   .v2-motion .v2-reveal-media { clip-path: inset(calc(var(--e, 1) * 18%) calc(var(--e, 1) * 8%) round calc(var(--e, 1) * 20px)); }
   .v2-reveal-media::after { background: linear-gradient(0deg, rgba(20,17,15,0.9) 0%, rgba(20,17,15,0.55) 60%, rgba(20,17,15,0.35) 100%); }
