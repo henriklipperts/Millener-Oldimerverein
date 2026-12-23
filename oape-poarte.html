@@ -23,7 +23,7 @@
 
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/v2.css">
-<link rel="stylesheet" href="css/fahrt.css">
+<link rel="stylesheet" href="css/oape.css">
 <script>(function(d){if(!matchMedia("(prefers-reduced-motion: reduce)").matches)d.classList.add("v2-motion");if(innerWidth>=900)d.classList.add("v2-wide")})(document.documentElement)</script>
 </head>
 <body class="v2">
@@ -84,114 +84,44 @@
 
 <main id="main">
 
-<section class="fa" aria-label="Rundfahrt durch Millen">
-  <div class="fa-buehne">
-    <canvas aria-hidden="true"></canvas>
-    <div class="fa-titel">
-      <h1>Oape Poarte</h1>
-      <p>Das heißt „offene Tore“. <span class="fa-nurfahrt">Steig ein: Beim Scrollen fährst du mit unserem Feuerwehr-Ford von 1963 durch Millen.</span></p>
-      <button class="btn btn-primary btn-lg fa-los" type="button">Losfahren</button><a class="fa-direkt" href="#dorf">Direkt zu den Infos</a>
-    </div>
-    <div class="fa-wahl" role="group" aria-label="Abzweigung 1: links oder rechts"><button type="button"><img src="assets/img/oape/antik-1.webp" alt="" loading="lazy"><span><small>Links</small>Antik und Spinnrad</span></button><p>Wo geht es lang?</p><button type="button"><img src="assets/img/oape/saege-1.webp" alt="" loading="lazy"><span><small>Rechts</small>Die alte Baumsäge</span></button></div>
-    <div class="fa-wahl" role="group" aria-label="Abzweigung 2: links oder rechts"><button type="button"><img src="assets/img/oape/falkner-1.webp" alt="" loading="lazy"><span><small>Links</small>Beim Falkner</span></button><p>Wo geht es lang?</p><button type="button"><img src="assets/img/oape/schmied-1.webp" alt="" loading="lazy"><span><small>Rechts</small>Beim Hufschmied</span></button></div>
-    <div class="fa-wahl" role="group" aria-label="Abzweigung 3: links oder rechts"><button type="button"><img src="assets/img/oape/muehle-1.webp" alt="" loading="lazy"><span><small>Links</small>An der Millener Mühle</span></button><p>Wo geht es lang?</p><button type="button"><img src="assets/img/oape/markt-1.webp" alt="" loading="lazy"><span><small>Rechts</small>Flohmarkt und Bauernmarkt</span></button></div>
-    <article class="fa-station" data-ort="antik" data-kurz="Antik">
-      <div class="fa-fotos"><figure><img src="assets/img/oape/antik-1.webp" alt="Antikes auf dem Kopfsteinpflaster vor einem Hoftor in Millen" loading="lazy" decoding="async"></figure><figure><img src="assets/img/oape/antik-2.webp" alt="Eine Spinnerin zeigt ihr altes Spinnrad" loading="lazy" decoding="async"></figure><figure><img src="assets/img/oape/antik-3.webp" alt="Stand mit Bildern und Handarbeiten vor einem Backsteinhaus" loading="lazy" decoding="async"></figure></div>
-      <div class="fa-text"><h2>Antik und Spinnrad</h2><p>Alte Möbel, Bilder und Trödel stehen direkt auf der Straße. Nebenan wird noch von Hand gesponnen.</p></div>
-    </article>
-    <article class="fa-station" data-ort="saege" data-kurz="Baumsäge">
-      <div class="fa-fotos"><figure><img src="assets/img/oape/saege-1.webp" alt="Zwei Helfer richten einen Baumstamm auf der alten Säge aus" loading="lazy" decoding="async"></figure><figure><img src="assets/img/oape/saege-2.webp" alt="Ein Mann stellt die alte Säge am Handrad ein" loading="lazy" decoding="async"></figure><figure><img src="assets/img/oape/saege-3.webp" alt="Die historische Baumsäge mit ihren großen Rädern" loading="lazy" decoding="async"></figure></div>
-      <div class="fa-text"><h2>Die alte Baumsäge</h2><p>Die historische Säge läuft noch. Hier wird aus einem dicken Stamm vor deinen Augen ein Brett.</p></div>
-    </article>
-    <article class="fa-station" data-ort="treff" data-kurz="Oldtimer">
-      <div class="fa-fotos"><figure><img src="assets/img/oape/treff-1.webp" alt="Eine lange Reihe alter Traktoren vor einem Backsteinhof in Millen" loading="lazy" decoding="async"></figure><figure><img src="assets/img/oape/treff-2.webp" alt="Mitglieder im roten Hemd des Millener Oldtimer Vereins" loading="lazy" decoding="async"></figure><figure><img src="assets/img/oape/treff-3.webp" alt="Ein Vereinsmitglied winkt vom roten Traktor" loading="lazy" decoding="async"></figure></div>
-      <div class="fa-text"><h2>Treffpunkt der Oldtimer</h2><p>Das ist unser Platz. Trecker an Trecker, und jeder hat eine Geschichte. Frag einfach die Leute in den roten Hemden.</p></div>
-    </article>
-    <article class="fa-station" data-ort="kirche" data-kurz="Kirche">
-      <div class="fa-fotos"><figure><img src="assets/img/oape/kirche-1.webp" alt="Planwagen mit Fahrgästen vor der Nikolauskirche" loading="lazy" decoding="async"></figure><figure><img src="assets/img/oape/kirche-2.webp" alt="Roter Fahr Traktor vor der Kirche" loading="lazy" decoding="async"></figure><figure><img src="assets/img/oape/kirche-3.webp" alt="Traktoren und alte Landmaschinen neben der Nikolauskirche" loading="lazy" decoding="async"></figure></div>
-      <div class="fa-text"><h2>An der Nikolauskirche</h2><p>Rund um die alte Kirche stehen Traktoren im Gras. Mit dem Planwagen geht es einmal durchs Dorf.</p></div>
-    </article>
-    <article class="fa-station" data-ort="falkner" data-kurz="Falkner">
-      <div class="fa-fotos"><figure><img src="assets/img/oape/falkner-1.webp" alt="Eine Schleiereule beim Falkner" loading="lazy" decoding="async"></figure><figure><img src="assets/img/oape/falkner-2.webp" alt="Ein Uhu mit orangefarbenen Augen" loading="lazy" decoding="async"></figure><figure><img src="assets/img/oape/falkner-3.webp" alt="Ein Wüstenbussard auf seinem Sitz" loading="lazy" decoding="async"></figure></div>
-      <div class="fa-text"><h2>Beim Falkner</h2><p>Schleiereule, Uhu und Wüstenbussard aus nächster Nähe. Der Falkner erklärt, wie sie jagen.</p></div>
-    </article>
-    <article class="fa-station" data-ort="schmied" data-kurz="Schmied">
-      <div class="fa-fotos"><figure><img src="assets/img/oape/schmied-1.webp" alt="Ein Kaltblut steht im Beschlagstand des Hufschmieds" loading="lazy" decoding="async"></figure><figure><img src="assets/img/oape/schmied-2.webp" alt="Glühende Kohlen in der Esse" loading="lazy" decoding="async"></figure><figure><img src="assets/img/oape/schmied-3.webp" alt="Eine Frau füttert das Pferd mit Heu" loading="lazy" decoding="async"></figure></div>
-      <div class="fa-text"><h2>Beim Hufschmied</h2><p>Das Feuer glüht, das Pferd wartet geduldig. So bekommt ein Kaltblut neue Eisen.</p></div>
-    </article>
-    <article class="fa-station" data-ort="muehle" data-kurz="Mühle">
-      <div class="fa-fotos"><figure><img src="assets/img/oape/muehle-1.webp" alt="Die weiße Millener Mühle mit rotem Dach" loading="lazy" decoding="async"></figure><figure><img src="assets/img/oape/muehle-2.webp" alt="Traktoren vor der Millener Mühle" loading="lazy" decoding="async"></figure><figure><img src="assets/img/oape/muehle-3.webp" alt="Besucher in der Mühle mit Mitgliedern des Vereins" loading="lazy" decoding="async"></figure></div>
-      <div class="fa-text"><h2>An der Millener Mühle</h2><p>Die weiße Mühle öffnet ihre Bogentür. Drinnen siehst du, wie früher gemahlen wurde.</p></div>
-    </article>
-    <article class="fa-station" data-ort="markt" data-kurz="Markt">
-      <div class="fa-fotos"><figure><img src="assets/img/oape/markt-1.webp" alt="Flohmarktstand mit Spielzeug auf dem Kopfsteinpflaster" loading="lazy" decoding="async"></figure><figure><img src="assets/img/oape/markt-2.webp" alt="Besucher schlendern an den Ständen vorbei" loading="lazy" decoding="async"></figure><figure><img src="assets/img/oape/markt-3.webp" alt="Trödeltische vor einer offenen Scheune" loading="lazy" decoding="async"></figure></div>
-      <div class="fa-text"><h2>Flohmarkt und Bauernmarkt</h2><p>Stöbern, handeln, etwas essen. Hier findet jeder etwas, vom Teddy bis zum Milchkrug.</p></div>
-    </article>
-    <ol class="fa-stempel" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li></ol>
-    <div class="fa-ende">
-      <h2>12. September 2027</h2>
-      <p class="fa-tage">Dann gehen die Tore wieder auf.</p>
-      <p class="fa-gesehen">Du hast <strong><span class="fa-zahl">0</span> von 8 Stationen</strong> gesehen. Auf der anderen Strecke warten die übrigen.</p>
-      <div class="fa-knoepfe"><button class="btn btn-primary fa-nochmal" type="button">Andere Strecke fahren</button><a class="btn btn-ghost-dark" href="termine.html">Alle Termine</a></div>
-    </div>
-  </div>
-</section>
+<div class="op">
+<section class="op-auf"><div class="op-stage">
+  <img src="assets/img/oape/dorfstrasse.webp" alt="Alte Traktoren vor einem Backsteinhof in Millen" width="1920" height="1277" fetchpriority="high">
+  <div class="op-titel"><div class="container"><h1>Oape Poarte</h1><p>Tag der offenen Tore in Millen. Ein ganzes Dorf macht seine Höfe auf.</p></div></div>
+</div></section>
 
-  <section class="section" id="dorf">
-    <div class="container about-grid">
-      <div class="about-copy">
-        <span class="eyebrow reveal" data-reveal>Über 1000 Jahre Geschichte</span>
-        <h2 class="reveal" data-reveal>Wenn ein ganzes Dorf die Türen öffnet</h2>
-        <div class="prose">
-          <p class="reveal" data-reveal>Millen ist über 1000&nbsp;Jahre alt und hat einen historischen Ortskern mit zahlreichen Denkmälern — darunter die Nikolauskirche, die Zehntscheune, die Probstei und die Millener Mühle. An der „Oape Poarte" öffnen die Millener Bürger ihre Hoftore und Haustüren und laden zu Rundgängen durch Höfe, Kirche, Mühle und Zehntscheune ein. Teilnehmende Häuser erkennt man an einer herausgehängten Fahne — an diesem Tag gleicht Millen einem Fahnenmeer.</p>
-          <p class="reveal" data-reveal>Im Dorf selbst gibt es dann einiges zu entdecken: Hufschmiede, Falkner, ein Sägewerk in Aktion, Weberei, Weinprobe und Kunstgalerien gehören ebenso dazu wie Kaffee, Kunst und Trödel am Mühlenmarkt.</p>
-          <p class="reveal" data-reveal>Der Millener Oldtimer Verein steuert seinen eigenen Programmpunkt bei: ein Oldtimertreffen mitten im Ort. Historische Fahrzeuge jeder Art werden in den Straßen Millens ausgestellt und machen den Rundgang durch das festlich geschmückte Dorf zu einem kurzweiligen Erlebnis für Groß und Klein. Da der Ortsdurchfahrt an diesem Tag gesperrt ist, sind unsere Mitglieder zusätzlich mit der Freiwilligen Feuerwehr im Verkehrsdienst unterwegs und helfen Besuchern beim Parken.</p>
-        </div>
-      </div>
-      <div class="about-media reveal" data-reveal>
-        <div class="about-media-frame">
-          <img src="assets/img/oape-poarte-umzug.jpg" alt="Historische Traktoren vor einem Gehöft in Millen" width="1100" height="825" loading="lazy">
-          <span class="plate plate-on-media"><span class="plate-h">H</span>OLDTIMERTREFFEN</span>
-        </div>
-      </div>
-    </div>
-  </section>
+<section class="op-dich"><div class="op-stage"><div class="container">
+  <div class="op-kopf"><h2>Das erwartet dich</h2><p>Millen ist über 1000 Jahre alt. Kirche, Zehntscheune, Propstei und Mühle liegen nur ein paar Schritte auseinander.</p></div>
+  <ul class="op-karten">
+    <li><img src="assets/img/oape/hoefe.webp" alt="Ein offener Torbogen mit Blick in den Hof" loading="lazy"><div><h3>Offene Höfe</h3><p>An diesem Tag öffnen die Millener ihre Tore. Hängt eine Fahne am Haus, darfst du hereinkommen.</p></div></li>
+    <li><img src="assets/img/oape/oldtimer.webp" alt="Alte Traktoren neben der Nikolauskirche" loading="lazy"><div><h3>Oldtimer mitten im Dorf</h3><p>Unser Verein stellt seine alten Fahrzeuge in die Straßen, zum Anschauen und Fragenstellen.</p></div></li>
+    <li><img src="assets/img/oape/leute.webp" alt="Lachende Besucher und Mitglieder des Vereins" loading="lazy"><div><h3>Jedes Jahr anders</h3><p>Wer mitmacht und was es zu sehen gibt, ändert sich jedes Mal. Das Programm folgt hier.</p></div></li>
+  </ul>
+</div></div></section>
 
-  <section class="section" style="padding-top:0;">
-    <div class="container">
-      <div class="section-head reveal" data-reveal>
-        <span class="eyebrow">Bisherige Ausgaben</span>
-        <h2>Eine Tradition, alle paar Jahre</h2>
-      </div>
-      <div class="termine-timeline">
-        <article class="termine-row reveal" data-reveal>
-          <span class="plate"><span class="plate-h">H</span>2027</span>
-          <div><h3>Oape Poarte 2027</h3><p>Vorankündigung: 12.&nbsp;September 2027 — der nächste Tag der offenen Tore in Millen.</p></div>
-        </article>
-        <article class="termine-row reveal" data-reveal>
-          <span class="plate"><span class="plate-h">H</span>2023</span>
-          <div><h3>Oape Poarte 2023</h3><p>34&nbsp;Teilnehmer boten nach langer Pause wieder ein abwechslungsreiches Programm — von Trödel bis Kunsthandwerk. Fast der ganze Ort war dabei.</p></div>
-        </article>
-        <article class="termine-row reveal" data-reveal>
-          <span class="plate"><span class="plate-h">H</span>2018</span>
-          <div><h3>Oape Poarte 2018</h3><p>Zum 8.&nbsp;Mal öffneten Türen und Tore in Millen — kombiniert mit dem Tag des Denkmals und einem Oldtimertreffen im Ort.</p></div>
-        </article>
-        <article class="termine-row reveal" data-reveal>
-          <span class="plate"><span class="plate-h">H</span>2015</span>
-          <div><h3>Oape Poarte 2015</h3><p>45&nbsp;feste Stände und ein umfangreiches Programm rund um den historischen Ortskern, organisiert vom Millener Oldtimer Verein.</p></div>
-        </article>
-        <article class="termine-row reveal" data-reveal>
-          <span class="plate"><span class="plate-h">H</span>2013</span>
-          <div><h3>Oape Poarte 2013</h3><p>Café, Fisch, Kunst und Trödel am Mühlenmarkt — der historische Ortskern bot ein ansprechendes Ambiente für Besucher aus der ganzen Region.</p></div>
-        </article>
-      </div>
-    </div>
-  </section>
+<section class="op-war"><div class="op-stage"><div class="container">
+  <div class="op-kopf"><h2>So war es</h2><p>Bilder von früheren Ausgaben. Beim nächsten Mal sieht es wieder anders aus.</p></div>
+  <ul class="op-stapel">
+    <li><figure><img src="assets/img/oape/war-1.webp" alt="" loading="lazy"><figcaption>Blick durch ein offenes Hoftor</figcaption></figure></li>
+    <li><figure><img src="assets/img/oape/war-2.webp" alt="" loading="lazy"><figcaption>Unsere Trecker vor einem alten Hof</figcaption></figure></li>
+    <li><figure><img src="assets/img/oape/war-3.webp" alt="" loading="lazy"><figcaption>Besucher am Torbogen</figcaption></figure></li>
+    <li><figure><img src="assets/img/oape/war-4.webp" alt="" loading="lazy"><figcaption>Beim Hufschmied</figcaption></figure></li>
+    <li><figure><img src="assets/img/oape/war-5.webp" alt="" loading="lazy"><figcaption>Der Buchdrucker an seiner Presse</figcaption></figure></li>
+    <li><figure><img src="assets/img/oape/war-6.webp" alt="" loading="lazy"><figcaption>Ein Gruß von unserem Verein</figcaption></figure></li>
+  </ul>
+</div></div></section>
+<section class="op-jahre" aria-label="Bisherige Ausgaben"><div class="container"><dl>
+  <div><dt>2013</dt><dd>Café, Fisch, Kunst und Trödel am Mühlenmarkt.</dd></div>
+  <div><dt>2015</dt><dd>45 feste Stände rund um den Ortskern.</dd></div>
+  <div><dt>2018</dt><dd>Zum 8. Mal, zusammen mit dem Tag des Denkmals.</dd></div>
+  <div><dt>2023</dt><dd>34 Teilnehmer nach langer Pause.</dd></div>
+</dl></div></section>
+</div>
 
   <section class="cta-band">
     <div class="container cta-inner reveal" data-reveal>
-      <h2>Bis 2027 ist noch Zeit —<br>aber nicht für langweilige Termine dazwischen.</h2>
-      <p>Schau dir an, was der Millener Oldtimer Verein sonst noch das Jahr über auf die Beine stellt.</p>
+      <h2>12. September 2027</h2>
+      <p>Dann öffnet Millen wieder seine Tore. Das Programm steht hier, sobald es feststeht.</p>
       <div class="cta-actions">
         <a class="btn btn-primary btn-lg" href="termine.html">Alle Termine ansehen</a>
         <a class="btn btn-ghost-dark btn-lg" href="galerie-ausfluege.html">Zur Galerie</a>
@@ -269,6 +199,6 @@
 <script src="js/vendor/lenis.min.js" defer></script>
 <script src="js/main.js"></script>
 <script src="js/v2.js" defer></script>
-<script type="module" src="js/fahrt.js"></script>
+<script src="js/oape.js" defer></script>
 </body>
 </html>
