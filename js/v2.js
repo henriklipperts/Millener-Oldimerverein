@@ -109,6 +109,26 @@
     });
   }
 
+  /* ---------- Startseite: die 4 nächsten Termine ---------- */
+  const timeline = document.querySelector('[data-timeline]');
+  let termine = [];
+  if (timeline) {
+    const list = timeline.querySelector('.v2-timeline-list');
+    // Heutiges Datum in Deutschland als JJJJ-MM-TT, direkt mit data-start/-end vergleichbar
+    const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Berlin' }).format(new Date());
+    termine = [...list.children]
+      .sort((a, b) => a.dataset.start.localeCompare(b.dataset.start))
+      .filter(li => {
+        list.appendChild(li);
+        li.hidden = true;
+        return (li.dataset.end || li.dataset.start) >= today;
+      })
+      .slice(0, 4);
+    termine.forEach(li => { li.hidden = false; });
+    list.hidden = !termine.length;
+    timeline.querySelector('.v2-termine-empty').hidden = termine.length > 0;
+  }
+
   if (!motion) return;
 
   /* ---------- Sanftes Scrollen ---------- */
@@ -139,9 +159,7 @@
   const tiles = track ? [...track.children] : [];
   const flyins = [...document.querySelectorAll('[data-flyin]')];
   const speeds = [...document.querySelectorAll('[data-speed]')];
-  const stacks = [...document.querySelectorAll('[data-stack]')].map(s => [...s.children]);
   const pageHero = document.querySelector('.page-hero');
-  stacks.forEach(cards => cards.forEach((c, i) => c.style.setProperty('--i', i)));
 
   let galleryDistance = 0;
   const isWide = () => root.classList.contains('v2-wide');
@@ -325,18 +343,16 @@
       el.style.translate = `0 ${off.toFixed(1)}px`;
     }
 
-    // Kartenstapel
-    for (const cards of stacks) {
-      for (let i = 0; i < cards.length; i++) {
-        let depth = 0;
-        const rTop = parseFloat(getComputedStyle(cards[i]).top) || 0;
-        for (let j = i + 1; j < cards.length; j++) {
-          const rj = cards[j].getBoundingClientRect();
-          const target = rTop + (j - i) * 22;
-          depth += clamp(1 - (rj.top - target) / (vh * 0.7));
-        }
-        cards[i].style.setProperty('--s', (1 - depth * 0.045).toFixed(4));
-        cards[i].style.setProperty('--b', (1 - depth * 0.1).toFixed(4));
+    // Termine: gemessen wird am <li>, das selbst nicht bewegt wird
+    if (termine.length) {
+      const tip = vh * 0.62; // bis hierher reicht die gefüllte Linie
+      const r = termine[0].parentElement.getBoundingClientRect();
+      termine[0].parentElement.style.setProperty('--fill', clamp((tip - r.top) / r.height).toFixed(4));
+      for (const li of termine) {
+        const top = li.getBoundingClientRect().top;
+        const dot = li.firstElementChild;
+        li.style.setProperty('--q', clamp((vh * 0.98 - top) / (vh * 0.36)).toFixed(4));
+        dot.classList.toggle('is-waiting', top + dot.offsetTop + dot.offsetHeight / 2 > tip);
       }
     }
 

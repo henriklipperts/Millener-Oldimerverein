@@ -146,33 +146,29 @@
     <div class="container v2-termine-grid">
       <div class="v2-termine-head">
         <div class="section-head reveal" data-reveal>
-          <span class="eyebrow">Kommende Termine 2026</span>
+          <span class="eyebrow">Kommende Termine</span>
           <h2>Was als Nächstes ansteht</h2>
         </div>
-        <a class="text-link reveal" data-reveal href="termine.html">Alle Termine 2026 ansehen<span aria-hidden="true"> →</span></a>
+        <a class="text-link reveal" data-reveal href="termine.html">Alle Termine ansehen<span aria-hidden="true"> →</span></a>
       </div>
 
-      <div class="termine-scroller v2-stack" data-stack>
-        <article class="termin-card v2-stack-card">
-          <span class="plate"><span class="plate-h">H</span>02 · AUG</span>
-          <h3>Oude Ambachten Einighausen</h3>
-          <p>Traditionelles Handwerk und historische Technik bei unseren Nachbarn in Einighausen (NL).</p>
-        </article>
-        <article class="termin-card v2-stack-card">
-          <span class="plate"><span class="plate-h">H</span>15.–16. AUG</span>
-          <h3>Lipperts Nutzfahrzeugtreffen</h3>
-          <p>Unser großes Treffen für historische Lkw und Nutzfahrzeuge in Birgden — zwei Tage Diesel, Chrom und gute Laune.</p>
-        </article>
-        <article class="termin-card v2-stack-card">
-          <span class="plate"><span class="plate-h">H</span>12 · SEP</span>
-          <h3>Orts-Turnier Schießen</h3>
-          <p>Geselliger Vereinsabend ab 18:00&nbsp;Uhr im Schützenheim Millen.</p>
-        </article>
-        <article class="termin-card v2-stack-card">
-          <span class="plate"><span class="plate-h">H</span>31 · OKT</span>
-          <h3>Abdieselfest</h3>
-          <p>Saisonabschluss mit der ganzen Vereinsfamilie im Schützenheim Millen.</p>
-        </article>
+      <div class="v2-timeline" data-timeline>
+        <!-- Neuen Termin eintragen: einen <li>-Block kopieren und anpassen.
+             data-start / data-end = erster / letzter Tag (JJJJ-MM-TT), data-end nur bei mehrtägigen Terminen.
+             js/v2.js sortiert, blendet Vergangenes aus und zeigt die 4 nächsten Termine. -->
+        <ol class="v2-timeline-list">
+          <li class="v2-timeline-item" data-start="2027-09-12">
+            <span class="v2-timeline-dot" aria-hidden="true"></span>
+            <article class="v2-termin">
+              <p class="v2-termin-date"><time datetime="2027-09-12"><span class="plate"><span class="plate-h" aria-hidden="true">H</span>12. SEP</span> <span class="v2-termin-year">2027</span></time></p>
+              <div>
+                <h3>Oape Poarte</h3>
+                <p>Tag der offenen Tore in Millen, mit Oldtimertreffen des Millener Oldtimer Verein mitten im historischen Ortskern.</p>
+              </div>
+            </article>
+          </li>
+        </ol>
+        <p class="v2-termin v2-termine-empty" hidden>Die Termine für die neue Saison folgen bald.</p>
       </div>
     </div>
   </section>
