@@ -23,6 +23,7 @@
 
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/v2.css">
+<link rel="stylesheet" href="css/werkstatt.css">
 <script>(function(d){if(!matchMedia("(prefers-reduced-motion: reduce)").matches)d.classList.add("v2-motion");if(innerWidth>=900)d.classList.add("v2-wide")})(document.documentElement)</script>
 </head>
 <body class="v2">
@@ -82,84 +83,60 @@
 </header>
 
 <main id="main">
-
-  <section class="page-hero">
-    <picture>
-      <source media="(max-width: 640px)" srcset="assets/img/mobil-fahrzeuge.jpg" width="237" height="437">
-      <img class="page-hero-photo" src="assets/img/banner-fahrzeuge.jpg" alt="Alter Vierzylinder-Motor auf einer Holzwerkbank, daneben Ölkanne und Schraubenschlüssel" width="1493" height="640" fetchpriority="high" decoding="async">
-    </picture>
-    <div class="container">
-      <p class="breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span class="current">Restauration / Technik</span></p>
-      <h1>Restauration &amp; Technik</h1>
-      <p class="page-lede">Vom kompletten Traktor bis zum liebevoll nachgebauten Holzlenkrad: Das ist ein Auszug aus dem, woran unsere Mitglieder schrauben, ölen und restaurieren.</p>
+<section class="wk" aria-label="Eine Restauration in vier Schritten">
+  <div class="wk-stage">
+    <div class="wk-barn" aria-hidden="true">
+      <img src="assets/img/werkstatt/scheune-auf.webp" alt="">
+      <img class="wk-zu" src="assets/img/werkstatt/scheune-zu.webp" alt="">
+      <img class="wk-tor wk-torl" src="assets/img/werkstatt/tor-links.webp" alt="">
+      <img class="wk-tor wk-torr" src="assets/img/werkstatt/tor-rechts.webp" alt="">
     </div>
-  </section>
-
-  <div class="tread-divider" role="presentation">
-    <svg viewBox="0 0 240 24" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <pattern id="tread8" width="24" height="24" patternUnits="userSpaceOnUse">
-          <rect width="24" height="24" fill="var(--cream)"/>
-          <path d="M0,24 L12,4 L24,24 Z" fill="var(--anthracite)"/>
-        </pattern>
-      </defs>
-      <rect width="240" height="24" fill="url(#tread8)"/>
-    </svg>
-  </div>
-
-  <section class="section">
-    <div class="container">
-      <div class="vehicle-grid">
-        <article class="vehicle-card reveal" data-reveal>
-          <span class="plate"><span class="plate-h">H</span>FAHR</span>
-          <h3>Fahr D90</h3>
-          <p>Ein Standardtraktor aus der D-Baureihe von Fahr — robust, einfach zu warten und bis heute ein zuverlässiges Arbeitstier auf unseren Treffen.</p>
-        </article>
-        <article class="vehicle-card reveal" data-reveal>
-          <span class="plate"><span class="plate-h">H</span>FAHR</span>
-          <h3>Fahr D270 H</h3>
-          <p>Größerer Bruder der D-Baureihe mit mehr Leistung — ein echter Blickfang bei jedem Korso.</p>
-        </article>
-        <article class="vehicle-card reveal" data-reveal>
-          <span class="plate"><span class="plate-h">H</span>1919</span>
-          <h3>Bernhard Standmotor</h3>
-          <p>Ein stationärer Einzylindermotor, wie er einst per Riementrieb Dreschmaschinen, Sägen oder Pumpen antrieb — die Technik hinter unserem Dresch-Tag.</p>
-        </article>
-        <article class="vehicle-card reveal" data-reveal>
-          <span class="plate"><span class="plate-h">H</span>1939</span>
-          <h3>Fahr Gabelheuwende</h3>
-          <p>Ein historisches Heuwendegerät aus den 1930er-Jahren, das Grünfutter zum Trocknen wendete — heute ein seltenes Stück Landtechnikgeschichte.</p>
-        </article>
-        <article class="vehicle-card reveal" data-reveal>
-          <span class="plate"><span class="plate-h">H</span>1958</span>
-          <h3>Fahr D88</h3>
-          <p>Baujahr 1958 — solide Nachkriegstechnik aus dem Hause Fahr, liebevoll in Schuss gehalten.</p>
-        </article>
-        <article class="vehicle-card reveal" data-reveal>
-          <span class="plate"><span class="plate-h">H</span>1958</span>
-          <h3>MAN 4N1</h3>
-          <p>Ein früher MAN-Lastwagen, Baujahr 1958 — ein direkter Verwandter der Nutzfahrzeuge, die wir jedes Jahr in Birgden zeigen.</p>
-        </article>
-        <article class="vehicle-card reveal" data-reveal>
-          <span class="plate"><span class="plate-h">H</span>DETAIL</span>
-          <h3>Holzlenkrad für Fahr D130</h3>
-          <p>Restaurierung im Kleinen: ein originalgetreu nachgebautes Holzlenkrad — Beweis dafür, dass bei uns auch Details zählen.</p>
-        </article>
-        <article class="vehicle-card reveal" data-reveal>
-          <span class="plate"><span class="plate-h">H</span>1923</span>
-          <h3>Fahr Grasmäher</h3>
-          <p>Baujahr 1923 — eine der ältesten Maschinen im Verein, restauriert und persönlich vorgeführt von unserem 1.&nbsp;Vorsitzenden Erich Hacken bei Vereinsfesten.</p>
-        </article>
-        <article class="vehicle-card reveal" data-reveal>
-          <span class="plate"><span class="plate-h">H</span>1958</span>
-          <h3>LANZ Voll Diesel</h3>
-          <p>Der legendäre LANZ Bulldog mit Glühkopf-Einzylinder-Dieselmotor — unverkennbar am charakteristischen Klang und Baujahr 1958.</p>
-        </article>
+    <div class="wk-dark" aria-hidden="true"></div>
+    <div class="wk-truck">
+      <i class="wk-shade"></i>
+      <img class="wk-img" src="assets/img/werkstatt/trecker-fertig.webp" alt="" loading="lazy">
+      <canvas class="wk-gl" role="img" aria-label="Ein alter Trecker wird beim Scrollen vom rostigen Scheunenfund zum glänzenden Oldtimer"></canvas>
+      <i class="wk-lamp wk-lamp1"></i><i class="wk-lamp wk-lamp2"></i>
+    </div>
+    <canvas class="wk-fx" aria-hidden="true"></canvas>
+    <div class="wk-flood" aria-hidden="true"></div>
+    <div class="container wk-text">
+      <div class="wk-step" data-a="-1" data-b=".1">
+        <h1>Vom Scheunenfund zum Schmuckstück</h1>
+        <p>Scroll langsam. Du restaurierst gerade einen Trecker.</p>
+        <a class="wk-skip" href="#fuhrpark">Direkt zu unseren Fahrzeugen</a>
       </div>
+      <div class="wk-step" data-a=".13" data-b=".27"><h2>Der Fund</h2><p>Jahrzehnte in der Ecke gestanden, Rost auf der Haube, der Motor sitzt fest. Für andere Schrott, für uns der Anfang.</p></div>
+      <div class="wk-step" data-a=".3" data-b=".48"><h2>Runter mit dem Rost</h2><p>Schleifen, bürsten, schweißen. Dann kommt die Grundierung drauf, und man sieht wieder, wo das Blech ist.</p></div>
+      <div class="wk-step" data-a=".51" data-b=".69"><h2>Farbe drauf</h2><p>Schicht für Schicht kommt das alte Rot zurück, bis sich die Scheune im Lack spiegelt.</p></div>
+      <div class="wk-step" data-a=".72" data-b=".9"><h2>Er läuft!</h2><p>Tor auf, Licht an, und los geht die erste Fahrt.</p></div>
     </div>
-  </section>
+    <ol class="wk-rail container" aria-hidden="true"><li>Fund</li><li>Schliff</li><li>Lack</li><li>Start</li></ol>
+  </div>
+</section>
 
-  <section class="cta-band">
+<section class="fp" id="fuhrpark">
+  <div class="container fp-grid">
+    <div class="fp-side"><div>
+      <h2>Und das ist unser Fuhrpark</h2>
+      <p>Ein Auszug aus dem, woran unsere Mitglieder schrauben, ölen und restaurieren.</p>
+      <figure><img src="assets/img/ueber-uns-vereinsleben.jpg" alt="Zwei Vereinsmitglieder lehnen an der Haube eines Fahr D270 H"><figcaption>Der Fahr D270 H beim Treffen</figcaption></figure>
+    </div></div>
+    <ol class="fp-list">
+      <li><b>1919</b><div><h3>Bernhard Standmotor</h3><p>Ein Einzylinder, wie er früher per Riemen Dreschmaschinen, Sägen und Pumpen antrieb. Die Technik hinter unserem Dresch-Tag.</p></div></li>
+      <li><b>1923</b><div><h3>Fahr Grasmäher</h3><p>Eine der ältesten Maschinen im Verein, vorgeführt von unserem 1. Vorsitzenden Erich Hacken.</p></div></li>
+      <li><b>1939</b><div><h3>Fahr Gabelheuwender</h3><p>Wendete das Grünfutter zum Trocknen. Heute ein seltenes Stück Landtechnik.</p></div></li>
+      <li><b>1958</b><div><h3>Fahr D88</h3><p>Solide Nachkriegstechnik, liebevoll in Schuss gehalten.</p></div></li>
+      <li><b>1958</b><div><h3>MAN 4N1</h3><p>Ein früher MAN-Lastwagen, verwandt mit den Lkw, die wir in Birgden zeigen.</p></div></li>
+      <li><b>1958</b><div><h3>LANZ Voll Diesel</h3><p>Der legendäre Bulldog. Man hört ihn, bevor man ihn sieht.</p></div></li>
+      <li><b><small>Baujahr folgt</small></b><div><h3>Fahr D90</h3><p>Standardtraktor der D-Baureihe: robust, einfach zu warten, bis heute zuverlässig.</p></div></li>
+      <li><b><small>Baujahr folgt</small></b><div><h3>Fahr D270 H</h3><p>Der größere Bruder mit mehr Leistung und ein Blickfang bei jedem Korso.</p></div></li>
+      <li><b><small>Baujahr folgt</small></b><div><h3>Holzlenkrad für Fahr D130</h3><p>Restaurierung im Kleinen, originalgetreu nachgebaut.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="cta-band">
     <div class="container cta-inner reveal" data-reveal>
       <h2>Selbst ein Schätzchen in der Scheune?</h2>
       <p>Ob fertig restauriert oder noch Projekt: Bei uns findest du Gleichgesinnte, die genauso gerne schrauben wie du.</p>
@@ -169,7 +146,6 @@
       </div>
     </div>
   </section>
-
 </main>
 
 <footer class="site-footer">
@@ -240,5 +216,6 @@
 <script src="js/vendor/lenis.min.js" defer></script>
 <script src="js/main.js"></script>
 <script src="js/v2.js" defer></script>
+<script src="js/werkstatt.js" defer></script>
 </body>
 </html>
