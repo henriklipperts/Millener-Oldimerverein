@@ -23,9 +23,10 @@
 
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/v2.css">
+<link rel="stylesheet" href="css/oape.css">
 <script>(function(d){if(!matchMedia("(prefers-reduced-motion: reduce)").matches)d.classList.add("v2-motion");if(innerWidth>=900)d.classList.add("v2-wide")})(document.documentElement)</script>
 </head>
-<body class="v2">
+<body class="v2 v2-home">
 
 <a class="skip-link" href="#main">Zum Inhalt springen</a>
 
@@ -83,85 +84,97 @@
 
 <main id="main">
 
-  <section class="page-hero">
-    <div class="container">
-      <p class="breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span class="current">Oape Poarte</span></p>
-      <h1>Oape Poarte</h1>
-      <p class="page-lede">„Tag der offenen Tore" — an diesem Tag öffnet ganz Millen seine Höfe und Herzen, und der Millener Oldtimer Verein lädt mit einem Oldtimertreffen mitten in den historischen Ortskern ein. Nächster Termin: 12.&nbsp;September 2027.</p>
-    </div>
-  </section>
-
-  <div class="tread-divider" role="presentation">
-    <svg viewBox="0 0 240 24" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <pattern id="tread7" width="24" height="24" patternUnits="userSpaceOnUse">
-          <rect width="24" height="24" fill="var(--cream)"/>
-          <path d="M0,24 L12,4 L24,24 Z" fill="var(--anthracite)"/>
-        </pattern>
-      </defs>
-      <rect width="240" height="24" fill="url(#tread7)"/>
-    </svg>
-  </div>
-
-  <section class="section">
-    <div class="container about-grid">
-      <div class="about-copy">
-        <span class="eyebrow reveal" data-reveal>Über 1000 Jahre Geschichte</span>
-        <h2 class="reveal" data-reveal>Wenn ein ganzes Dorf die Türen öffnet</h2>
-        <div class="prose">
-          <p class="reveal" data-reveal>Millen ist über 1000&nbsp;Jahre alt und hat einen historischen Ortskern mit zahlreichen Denkmälern — darunter die Nikolauskirche, die Zehntscheune, die Probstei und die Millener Mühle. An der „Oape Poarte" öffnen die Millener Bürger ihre Hoftore und Haustüren und laden zu Rundgängen durch Höfe, Kirche, Mühle und Zehntscheune ein. Teilnehmende Häuser erkennt man an einer herausgehängten Fahne — an diesem Tag gleicht Millen einem Fahnenmeer.</p>
-          <p class="reveal" data-reveal>Im Dorf selbst gibt es dann einiges zu entdecken: Hufschmiede, Falkner, ein Sägewerk in Aktion, Weberei, Weinprobe und Kunstgalerien gehören ebenso dazu wie Kaffee, Kunst und Trödel am Mühlenmarkt.</p>
-          <p class="reveal" data-reveal>Der Millener Oldtimer Verein steuert seinen eigenen Programmpunkt bei: ein Oldtimertreffen mitten im Ort. Historische Fahrzeuge jeder Art werden in den Straßen Millens ausgestellt und machen den Rundgang durch das festlich geschmückte Dorf zu einem kurzweiligen Erlebnis für Groß und Klein. Da der Ortsdurchfahrt an diesem Tag gesperrt ist, sind unsere Mitglieder zusätzlich mit der Freiwilligen Feuerwehr im Verkehrsdienst unterwegs und helfen Besuchern beim Parken.</p>
+  <!-- Einstieg: Foto in Ebenen, die Trecker kommen beim Scrollen näher -->
+  <section class="v2-hero op-hero" data-scene="hero">
+    <div class="v2-hero-sticky">
+      <div class="v2-hero-stage" aria-hidden="true">
+        <div class="op-bild">
+          <img src="assets/img/oape/dorfstrasse.webp" alt="" width="1920" height="1277" fetchpriority="high">
+          <img class="op-t op-t1" src="assets/img/oape/trecker-1.webp" alt=""><img class="op-t op-t2" src="assets/img/oape/trecker-2.webp" alt=""><img class="op-t op-t3" src="assets/img/oape/trecker-3.webp" alt="">
         </div>
+        <div class="op-licht"></div><div class="op-sonne"></div>
+        <canvas class="v2-dust" id="v2Dust"></canvas>
+        <div class="v2-hero-scrim"></div>
       </div>
-      <div class="about-media reveal" data-reveal>
-        <div class="about-media-frame">
-          <img src="assets/img/oape-poarte-umzug.jpg" alt="Historische Traktoren vor einem Gehöft in Millen" width="1100" height="825" loading="lazy">
-          <span class="plate plate-on-media"><span class="plate-h">H</span>OLDTIMERTREFFEN</span>
-        </div>
+      <span class="sr-only">Drei alte Traktoren vor einem Backsteinhof mit großem Tor in Millen</span>
+      <div class="v2-hero-content container">
+        <h1 class="v2-split">Oape<br>Poarte</h1>
+        <p class="hero-lede v2-in" style="--d:.5s">Tag der offenen Tore in Millen. Ein ganzes Dorf macht seine Höfe auf.</p>
+        <div class="hero-actions v2-in" style="--d:.65s"><a class="btn btn-primary btn-lg v2-magnet" href="#termin">Nächster Termin</a></div>
       </div>
+      <div class="v2-fog" aria-hidden="true"></div>
+      <a class="v2-scroll-cue" href="#dorf" aria-label="Zum Inhalt scrollen"><span></span></a>
     </div>
   </section>
 
-  <section class="section" style="padding-top:0;">
+  <!-- Drei Schritte -->
+  <section class="section v2-about op-dich" id="dorf">
     <div class="container">
-      <div class="section-head reveal" data-reveal>
-        <span class="eyebrow">Bisherige Ausgaben</span>
-        <h2>Eine Tradition, alle paar Jahre</h2>
+      <div class="op-schritt">
+        <div class="op-text">
+          <span class="eyebrow">Über 1000 Jahre altes Dorf</span>
+          <h2 class="v2-words" data-words>Das erwartet dich</h2>
+          <h3>Offene Höfe</h3><p>An diesem Tag öffnen die Millener ihre Tore. Hängt eine Fahne am Haus, darfst du hereinkommen.</p>
+        </div>
+        <div class="v2-flyin" data-flyin><img src="assets/img/oape/hoefe.webp" alt="Ein offener Torbogen mit Blick in den Hof"></div>
       </div>
-      <div class="termine-timeline">
-        <article class="termine-row reveal" data-reveal>
-          <span class="plate"><span class="plate-h">H</span>2027</span>
-          <div><h3>Oape Poarte 2027</h3><p>Vorankündigung: 12.&nbsp;September 2027 — der nächste Tag der offenen Tore in Millen.</p></div>
-        </article>
-        <article class="termine-row reveal" data-reveal>
-          <span class="plate"><span class="plate-h">H</span>2023</span>
-          <div><h3>Oape Poarte 2023</h3><p>34&nbsp;Teilnehmer boten nach langer Pause wieder ein abwechslungsreiches Programm — von Trödel bis Kunsthandwerk. Fast der ganze Ort war dabei.</p></div>
-        </article>
-        <article class="termine-row reveal" data-reveal>
-          <span class="plate"><span class="plate-h">H</span>2018</span>
-          <div><h3>Oape Poarte 2018</h3><p>Zum 8.&nbsp;Mal öffneten Türen und Tore in Millen — kombiniert mit dem Tag des Denkmals und einem Oldtimertreffen im Ort.</p></div>
-        </article>
-        <article class="termine-row reveal" data-reveal>
-          <span class="plate"><span class="plate-h">H</span>2015</span>
-          <div><h3>Oape Poarte 2015</h3><p>45&nbsp;feste Stände und ein umfangreiches Programm rund um den historischen Ortskern, organisiert vom Millener Oldtimer Verein.</p></div>
-        </article>
-        <article class="termine-row reveal" data-reveal>
-          <span class="plate"><span class="plate-h">H</span>2013</span>
-          <div><h3>Oape Poarte 2013</h3><p>Café, Fisch, Kunst und Trödel am Mühlenmarkt — der historische Ortskern bot ein ansprechendes Ambiente für Besucher aus der ganzen Region.</p></div>
-        </article>
+      <div class="op-schritt">
+        <div class="op-text">
+          <h3>Oldtimer mitten im Dorf</h3><p>Unser Verein stellt seine alten Fahrzeuge in die Straßen, zum Anschauen und Fragenstellen.</p>
+        </div>
+        <div class="v2-flyin" data-flyin><img src="assets/img/oape/oldtimer.webp" alt="Alte Traktoren neben der Nikolauskirche"></div>
+      </div>
+      <div class="op-schritt">
+        <div class="op-text">
+          <h3>Jedes Jahr anders</h3><p>Wer mitmacht und was es zu sehen gibt, ändert sich jedes Mal. Das Programm folgt hier.</p>
+        </div>
+        <div class="v2-flyin" data-flyin><img src="assets/img/oape/leute.webp" alt="Lachende Besucher und Mitglieder des Vereins"></div>
       </div>
     </div>
   </section>
 
-  <section class="cta-band">
-    <div class="container cta-inner reveal" data-reveal>
-      <h2>Bis 2027 ist noch Zeit —<br>aber nicht für langweilige Termine dazwischen.</h2>
-      <p>Schau dir an, was der Millener Oldtimer Verein sonst noch das Jahr über auf die Beine stellt.</p>
-      <div class="cta-actions">
-        <a class="btn btn-primary btn-lg" href="termine.html">Alle Termine ansehen</a>
-        <a class="btn btn-ghost-dark btn-lg" href="galerie-ausfluege.html">Zur Galerie</a>
+  <!-- Rückblick: Bild öffnet sich wie auf der Startseite -->
+  <section class="v2-reveal-scene op-war" data-scene="expand">
+    <div class="v2-reveal-sticky">
+      <div class="v2-reveal-media" aria-hidden="true"><img src="assets/img/oape/torbogen.webp" alt="" loading="lazy"></div>
+      <div class="container v2-reveal-inner">
+        <div class="v2-reveal-copy"><span class="eyebrow eyebrow-light">Blick zurück</span><h2>So war es</h2><p>Bilder von früheren Ausgaben. Beim nächsten Mal sieht es wieder anders aus.</p></div>
+        <div class="selfkant-media v2-reveal-photo"><div class="selfkant-media-frame v2-tilt"><img src="assets/img/oape/war-2.webp" alt="Unsere Trecker in einer langen Reihe vor einem alten Hof" width="640" height="427" loading="lazy"></div></div>
       </div>
+    </div>
+  </section>
+
+  <section class="section gallery-section v2-gallery op-galerie" data-scene="hscroll">
+    <div class="v2-gallery-sticky">
+      <div class="container"><div class="section-head reveal" data-reveal><div><span class="eyebrow">Frühere Ausgaben</span><h2>Einmal durchs Dorf</h2></div><p>Kirche, Zehntscheune, Propstei und Mühle liegen nur ein paar Schritte auseinander.</p></div></div>
+      <div class="gallery-grid v2-track" data-track>
+        <div class="gallery-tile v2-tilt"><img src="assets/img/oape/war-1.webp" alt="" width="640" height="427"><span class="op-name">Blick durch ein offenes Hoftor</span></div>
+        <div class="gallery-tile v2-tilt"><img src="assets/img/oape/war-7.webp" alt="" width="640" height="473"><span class="op-name">Roter Fahr mit Anhänger</span></div>
+        <div class="gallery-tile v2-tilt"><img src="assets/img/oape/war-4.webp" alt="" width="1100" height="731"><span class="op-name">Beim Hufschmied</span></div>
+        <div class="gallery-tile v2-tilt"><img src="assets/img/oape/war-5.webp" alt="" width="640" height="416"><span class="op-name">Der Buchdrucker an seiner Presse</span></div>
+        <div class="gallery-tile v2-tilt"><img src="assets/img/oape/war-8.webp" alt="" width="640" height="447"><span class="op-name">Die Feuerwehr war auch da</span></div>
+        <div class="gallery-tile v2-tilt"><img src="assets/img/oape/war-6.webp" alt="" width="586" height="480"><span class="op-name">Ein Gruß von unserem Verein</span></div>
+      </div>
+      <div class="container"><a class="text-link" href="galerie-ausfluege.html">Zur Galerie<span aria-hidden="true"> →</span></a></div>
+    </div>
+  </section>
+
+  <section class="op-jahre">
+    <div class="container op-grid">
+      <div class="op-seite"><h2 class="v2-words" data-words>Eine Tradition, alle paar Jahre</h2>
+        <figure class="v2-flyin" data-flyin><img src="assets/img/oape/helfer.webp" alt="Mitglieder im roten Vereinshemd bewirten Besucher" loading="lazy"><figcaption>Unser Verein packt mit an</figcaption></figure></div>
+      <ol class="op-liste"><li><b>2013</b><p>Café, Fisch, Kunst und Trödel am Mühlenmarkt.</p></li><li><b>2015</b><p>45 feste Stände rund um den Ortskern.</p></li><li><b>2018</b><p>Zum 8. Mal, zusammen mit dem Tag des Denkmals.</p></li><li><b>2023</b><p>34 Teilnehmer nach langer Pause.</p></li></ol>
+    </div>
+  </section>
+
+  <!-- Schluss: Bild taucht aus dem Nebel auf -->
+  <section class="v2-finale op-schluss" id="termin" data-scene>
+    <div class="v2-finale-media" aria-hidden="true"><img src="assets/img/oape/schluss.webp" alt="" loading="lazy" data-speed="0.18"></div>
+    <div class="container cta-inner v2-finale-inner">
+      <p class="op-tage">Vorankündigung</p>
+      <h2 class="v2-words" data-words>12. September 2027</h2>
+      <p class="reveal" data-reveal>Dann öffnet Millen wieder seine Tore. Das Programm steht hier, sobald es feststeht.</p>
+      <div class="cta-actions reveal" data-reveal><a class="btn btn-primary btn-lg v2-magnet" href="termine.html">Alle Termine ansehen</a><a class="btn btn-ghost-dark btn-lg v2-magnet" href="galerie-ausfluege.html">Zur Galerie</a></div>
     </div>
   </section>
 
@@ -235,5 +248,6 @@
 <script src="js/vendor/lenis.min.js" defer></script>
 <script src="js/main.js"></script>
 <script src="js/v2.js" defer></script>
+<script src="js/oape.js" defer></script>
 </body>
 </html>

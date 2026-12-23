@@ -1,0 +1,94 @@
+/* Oape Poarte: gleicher Aufbau wie Startseite und Fahrzeuge (css/v2.css), hier nur die Besonderheiten. Ablauf in js/oape.js */
+.op-hero .v2-hero-sticky{background:#2a1e16}
+.v2-motion .op-hero{height:250vh}
+.v2-motion .op-hero .v2-fog{transform:translate3d(0,max(-50%,calc(44% - max(0,var(--hp,0) - .3)*200%)),0)}
+.op-hero .hero-lede{max-width:400px!important;font-size:1.2rem}
+/* Foto und drei freigestellte Trecker liegen deckungsgleich übereinander */
+.op-bild{position:absolute;--w:max(122vw,178vh);width:var(--w);aspect-ratio:1155/768;bottom:-1vh;left:min(0px,calc(65vw - var(--w)*.53));transform-origin:53% 78%;will-change:transform;transform:scale(calc(1 + var(--hp,0)*.16))}
+.op-bild img{position:absolute;max-width:none;height:auto;display:block}
+.op-bild>img:first-child{inset:0;width:100%;height:100%}
+.op-bild .op-t{transform-origin:50% 92%;will-change:transform;transform:translate3d(calc(var(--mx,0)*var(--d)*-10px),0,0) scale(calc(1.01 + var(--hp,0)*var(--d)*.34))}
+.op-t1{--d:.45;left:11.255%;top:70.964%;width:14.719%}
+.op-t2{--d:.75;left:25.974%;top:70.313%;width:17.316%}
+.op-t3{--d:1.25;left:40.693%;top:71.615%;width:25.974%}
+/* warmes Abendlicht zieht beim Scrollen über die Szene */
+.op-licht{position:absolute;inset:0;pointer-events:none;mix-blend-mode:soft-light;background:linear-gradient(200deg,#ffcf7a,#e8903a 60%,#7a3b1a);opacity:calc(.55 + var(--hp,0)*.45)}
+.op-sonne{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;background:radial-gradient(60vw 60vh at 12% 0,rgba(255,214,140,.55),transparent);opacity:calc(.6 + var(--hp,0)*.6)}
+.op-hero .v2-hero-content>*{max-width:560px}
+.op-hero h1{font-size:clamp(3.2rem,6.4vw + 1rem,7rem)}
+
+/* Drei Schritte: laufen ganz normal mit, die Fotos fliegen beim Scrollen von beiden Seiten ein */
+.op-dich{padding:40px 0 70px}
+.op-schritt{display:grid;grid-template-columns:5fr 6fr;gap:80px;align-items:center}
+.op-schritt+.op-schritt{margin-top:70px}
+.op-schritt h3{font-size:clamp(1.7rem,2.3vw,2.2rem);color:var(--terracotta)}
+.op-schritt p{max-width:38ch;margin-top:12px;color:var(--ink);font-size:1.2rem;line-height:1.55}
+.op-dich h2+h3{margin-top:34px}
+.op-schritt img{width:100%;aspect-ratio:1.45;object-fit:cover;border-radius:18px;box-shadow:var(--shadow-card)}
+.op-schritt:nth-child(even){grid-template-columns:6fr 5fr}
+.op-schritt:nth-child(even) .op-text{order:2}
+.v2-motion .op-schritt:nth-child(even) .v2-flyin{transform:perspective(1200px) translate3d(calc((1 - var(--q,0))*-90px),calc((1 - var(--q,0))*160px),0) rotateY(calc((1 - var(--q,0))*18deg)) rotateZ(calc((1 - var(--q,0))*-6deg)) scale(calc(.82 + var(--q,0)*.18))}
+.v2-motion.v2-wide .op-dich{margin-top:-85vh}
+.op-galerie .section-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:8px 40px;max-width:none}
+.op-galerie .section-head p{max-width:40ch;margin:0;color:var(--ink)}
+.op-dich h2,.op-jahre h2{font-size:clamp(2.2rem,3.8vw,3.6rem);letter-spacing:-.015em;line-height:1.05}
+
+/* Rückblick */
+.v2-reveal-scene.op-war{height:auto}.v2-motion .v2-reveal-scene.op-war{height:290vh}
+.op-war .v2-reveal-copy h2{font-size:clamp(2.6rem,5vw,5rem);line-height:1.02;letter-spacing:-.015em}
+.op-war .v2-reveal-copy p{font-size:1.2rem;color:#f0e4cf;max-width:34ch;text-wrap:pretty}
+.op-war .v2-reveal-media img{object-position:50% 60%}
+.v2-gallery .gallery-tile .op-name{position:absolute;z-index:2;left:14px;bottom:14px;padding:8px 12px;border-radius:var(--radius-plate);background:var(--cream-soft);color:var(--ink);font-weight:600;font-size:1rem;line-height:1.2}
+.op-galerie .section-head h2{font-size:clamp(2rem,3.4vw,3.1rem);letter-spacing:-.015em}
+
+.v2-motion.v2-wide .op-galerie .v2-gallery-sticky{padding-top:calc(var(--header-h) + 8px)}
+.v2-motion.v2-wide .op-galerie .gallery-tile{width:min(24vw,340px,43vh)}
+.v2-motion.v2-wide .op-galerie .gallery-tile:nth-child(even){width:min(34vw,480px,62vh)}
+.v2-motion.v2-wide .op-galerie .gallery-tile:nth-child(3n+1){translate:0 -2vh}
+.v2-motion.v2-wide .op-galerie .gallery-tile:nth-child(3n){translate:0 3vh}
+
+/* Bisherige Ausgaben, wie die Fahrzeugliste */
+.op-jahre{background:var(--cream);overflow-x:clip;padding:90px 0 60px}
+.op-jahre .op-grid{display:grid;grid-template-columns:5fr 6fr;gap:80px}
+.op-seite{position:sticky;top:112px;align-self:start}
+.op-jahre p{color:var(--ink)}
+.op-seite img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:18px;margin-top:28px}
+.op-seite figcaption{margin-top:10px;font-weight:600}
+.op-liste{list-style:none;margin:0;padding:0}
+.op-liste li{display:grid;grid-template-columns:150px 1fr;gap:26px;align-items:baseline;padding:42px 0;border-top:1px solid var(--line);opacity:calc(.12 + .88*var(--q,1));transform:translate3d(calc((1 - var(--q,1))*90px),0,0)}
+.op-liste li:first-child{border-top:0;padding-top:6px}
+.op-liste b{font:600 3.4rem/.95 var(--font-display);color:var(--terracotta);letter-spacing:-.02em}
+.op-liste p{font-size:1.18rem;line-height:1.5}
+
+/* Schluss */
+.op-schluss .v2-finale-inner h2{font-size:clamp(2.6rem,5.4vw,5.2rem);line-height:1.02;letter-spacing:-.015em}
+.op-tage{display:inline-block;margin-bottom:18px;padding:9px 18px;border-radius:999px;background:var(--terracotta);color:#fff8ea!important;font-weight:600}
+.op-schluss .v2-finale-inner .op-tage{margin-top:0;font-size:1.1rem}
+.op-schluss .v2-finale-media img{object-position:70% 60%}
+
+@media(max-width:899px){
+  .v2-motion .op-hero{height:220vh}
+  .op-hero .v2-hero-sticky{justify-content:flex-start}
+  .op-bild{--w:138vh;left:calc(52vw - var(--w)*.53);bottom:-1vh}
+  .op-hero .v2-hero-content{padding-top:calc(var(--header-h) + 22px)}
+  .op-hero h1{font-size:clamp(2.9rem,14.5vw,4.6rem)}
+  .op-hero .v2-hero-scrim{background:linear-gradient(rgba(24,15,9,.86),rgba(24,15,9,.62) 34%,rgba(24,15,9,0) 62%)}
+  .v2-motion .op-dich{margin-top:-85vh}
+  .v2-motion .op-schritt .v2-flyin{transform:translate3d(calc((1 - var(--q,0))*50px),calc((1 - var(--q,0))*40px),0) rotateZ(calc((1 - var(--q,0))*4deg))}
+  .v2-motion .op-schritt:nth-child(even) .v2-flyin{transform:translate3d(calc((1 - var(--q,0))*-50px),calc((1 - var(--q,0))*40px),0) rotateZ(calc((1 - var(--q,0))*-4deg))}
+  .op-dich h2{font-size:2.15rem}
+  .op-schritt,.op-schritt:nth-child(even){grid-template-columns:minmax(0,1fr);gap:22px}.op-schritt:nth-child(even) .op-text{order:0}.op-schritt+.op-schritt{margin-top:52px}.op-schritt p{font-size:1.1rem;margin-top:6px}.op-dich h2+h3{margin-top:18px}
+  .op-war .v2-reveal-copy p{font-size:1.1rem}
+  .op-war .v2-reveal-media img{object-position:80% 60%}
+  .op-jahre{padding:50px 0 30px}.op-jahre .op-grid{grid-template-columns:minmax(0,1fr);gap:36px}.op-seite{position:static}
+  .op-liste li{grid-template-columns:96px 1fr;gap:16px;padding:26px 0}.op-liste b{font-size:2.3rem}.op-liste p{font-size:1.08rem}
+}
+@media(max-height:520px) and (orientation:landscape){
+  .op-hero .v2-hero-content{padding-top:calc(var(--header-h) + 6px)}
+  .op-hero .v2-hero-sticky{min-height:0}.op-bild{--w:122vw;left:0;bottom:-2vh}
+  .op-hero .hero-lede{font-size:1rem;margin-top:6px}.op-hero h1{font-size:2.9rem}.op-hero .hero-actions{margin-top:12px}
+  .op-hero .v2-hero-scrim{background:linear-gradient(90deg,rgba(24,15,9,.85),rgba(24,15,9,.5) 45%,transparent 70%)}
+  .op-jahre .op-grid{grid-template-columns:2fr 3fr}
+  .op-schritt,.op-schritt:nth-child(even){grid-template-columns:1fr 1fr;gap:32px}.op-schritt:nth-child(even) .op-text{order:2}.op-dich h2{font-size:1.8rem}
+  .op-war .v2-reveal-inner{grid-template-columns:1fr 1fr;padding-top:60px}.op-war .v2-reveal-copy h2{font-size:2.2rem;margin-bottom:8px}.op-war .v2-reveal-copy p{font-size:1rem}
+}
