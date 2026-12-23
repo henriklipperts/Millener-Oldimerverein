@@ -1,0 +1,101 @@
+/* Oape Poarte: Fahrt mit dem Ford durch Millen, Ablauf in js/fahrt.js */
+@font-face{font-family:FordFraktur;src:url(../assets/fonts/unifraktur.woff2) format("woff2");font-display:swap}
+.fa{position:relative;background:#f3e3c8;color:var(--ink)}
+.fa p{color:inherit}
+.fa-ende .btn-ghost-dark{color:var(--ink);border-color:rgba(43,41,37,.4)}
+.fa h1,.fa h2{letter-spacing:-.02em;line-height:1}
+.fa canvas{display:none}
+.v2-motion .fa:not(.still){height:1340vh}
+.v2-motion .fa:not(.still) .fa-buehne{position:sticky;top:0;height:100vh;height:100svh;min-height:340px;overflow:hidden}
+.v2-motion .fa:not(.still) canvas{display:block;position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .9s}
+.fa.bereit canvas{opacity:1!important}
+
+/* Titel */
+.v2-motion .fa:not(.still) .fa-titel{position:absolute;left:max(32px,calc(50% - 600px));top:65%;translate:0 -50%;width:min(480px,40vw);z-index:3}
+.fa-titel h1{font-size:clamp(3.4rem,7vw,7rem);line-height:.92}
+.fa-titel p{font-size:1.28rem;line-height:1.45;margin-top:22px;max-width:25em}
+.fa-titel .btn{margin-top:26px}
+.fa-titel .fa-direkt{display:inline-flex;align-items:center;min-height:44px;margin-left:20px;margin-top:26px;font-weight:600;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+
+/* Abzweigung */
+.v2-motion .fa:not(.still) .fa-wahl{position:absolute;left:0;right:0;bottom:36px;z-index:4;display:flex;justify-content:space-between;gap:20px;width:min(980px,100% - 64px);margin:auto;opacity:0;visibility:hidden;transform:translateY(40px);transition:opacity .35s,transform .5s var(--ease),visibility 0s .5s}
+.v2-motion .fa:not(.still) .fa-wahl.an{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+.fa-wahl p{position:absolute;left:50%;top:50%;translate:-50% -50%;font:600 1.5rem/1.15 var(--font-display);text-align:center;margin:0;padding:12px 18px;background:#fbf3e2;border-radius:10px}
+.fa-wahl button{display:flex;align-items:center;gap:16px;width:min(350px,40%);padding:12px;text-align:left;background:#fbf3e2;color:var(--ink);border-radius:14px;box-shadow:0 14px 30px -14px rgba(60,34,14,.55);transition:background .25s,color .25s,transform .3s var(--ease)}
+.fa-wahl button:last-of-type{flex-direction:row-reverse;text-align:right}
+.fa-wahl button img{width:104px;height:78px;object-fit:cover;border-radius:7px;flex:none}
+.fa-wahl button span{font:600 1.32rem/1.15 var(--font-display);flex:1}
+.fa-wahl button small{display:block;font:600 1rem/1.2 var(--font-body);opacity:.82;margin-bottom:3px}
+.fa-wahl button[aria-pressed=true]{background:var(--terracotta-dark);color:#fff8ea}
+.fa-wahl button:hover{transform:translateY(-4px)}
+.fa-wahl button:focus-visible,.fa .btn:focus-visible{outline:3px solid var(--anthracite);outline-offset:3px}
+
+/* Station mit Fotos */
+.v2-motion .fa:not(.still) .fa-station{position:absolute;z-index:3;right:max(32px,calc(50% - 660px));top:calc(50% + 38px);translate:0 -50%;width:min(43vw,600px,calc((100svh - 330px)*1.42));visibility:hidden}
+.fa-fotos{position:relative;aspect-ratio:3/2;perspective:1500px}
+.fa-fotos figure{position:absolute;inset:0;margin:0;padding:10px;background:#fffaf0;box-shadow:0 20px 40px -18px rgba(50,28,12,.6);will-change:transform}
+.fa-fotos figure>img{width:100%;height:100%;object-fit:cover;display:block}
+.v2-motion .fa:not(.still) .fa-fotos figure:first-child{background:none;box-shadow:none;padding:0;transform-style:preserve-3d}
+.v2-motion .fa:not(.still) .fa-fotos figure:first-child>img{visibility:hidden}
+.fa-falz{position:absolute;top:0;bottom:0;width:50%;overflow:hidden;background:#fffaf0;box-shadow:0 20px 40px -18px rgba(50,28,12,.6);backface-visibility:hidden;will-change:transform}
+.fa-falz-l{left:0;transform-origin:0 50%;padding:10px 0 10px 10px}
+.fa-falz-r{right:0;transform-origin:100% 50%;padding:10px 10px 10px 0}
+.fa-falz img{height:100%;width:calc(200% + 10px);max-width:none;object-fit:cover;display:block}
+.fa-falz-l img{width:calc(200% + 0px)}
+.fa-falz-r img{width:200%;margin-left:-100%}
+.still .fa-falz{display:none}
+.fa-text{margin-top:22px;padding:18px 24px 20px;background:#fffaf0;border-radius:12px;box-shadow:0 14px 30px -18px rgba(50,28,12,.5)}
+.fa-text h2{font-size:clamp(1.7rem,2.6vw,2.4rem)}
+.fa-text p{font-size:1.12rem;line-height:1.45;margin-top:8px}
+
+/* Laufzettel mit Stempeln */
+.v2-motion .fa:not(.still) .fa-stempel{position:absolute;z-index:3;left:max(24px,calc(50% - 660px));top:calc(var(--header-h) + 18px);display:flex;gap:8px;margin:0;padding:0;list-style:none;opacity:0;transition:opacity .4s}
+.v2-motion .fa:not(.still) .fa-stempel.an{opacity:1}
+.fa-stempel li{display:grid;place-items:center;width:74px;height:74px;border:2px dashed rgba(90,56,30,.45);border-radius:50%;background:rgba(255,250,240,.72);font:1.02rem/1 var(--font-label);letter-spacing:.02em;text-align:center;color:transparent}
+.fa-stempel li.da{border:3px double #b3261a;color:#a32116;background:#fffaf0;rotate:-9deg;animation:stempel .45s var(--ease)}
+.fa-stempel li.da:nth-child(even){rotate:7deg}
+@keyframes stempel{from{transform:scale(2.4);opacity:0}}
+
+/* Schluss: der ganze Lageplan */
+.v2-motion .fa:not(.still) .fa-ende{position:absolute;z-index:4;right:max(32px,calc(50% - 640px));top:calc(50% + 40px);translate:0 -50%;width:min(420px,36vw);visibility:hidden}
+.fa-ende{padding:34px 36px;background:#fffaf0;border-radius:16px;box-shadow:0 24px 50px -24px rgba(50,28,12,.6)}
+.fa-ende h2{font-size:clamp(2.1rem,3.5vw,3.3rem);margin-top:4px}
+.fa-ende p{font-size:1.12rem;line-height:1.45;margin-top:14px}
+.fa-ende .fa-knoepfe{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+
+/* Ohne Bewegung oder ohne 3D: Stationen als ruhige Liste */
+html:not(.v2-motion) .fa,.fa.still{padding:calc(var(--header-h) + 40px) 0 72px}
+html:not(.v2-motion) .fa-buehne,.fa.still .fa-buehne{width:min(1160px,100% - 40px);margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:44px 32px}
+html:not(.v2-motion) :is(.fa-titel,.fa-ende),.fa.still :is(.fa-titel,.fa-ende){grid-column:1/-1}
+html:not(.v2-motion) :is(.fa-wahl,.fa-stempel,.fa-nurfahrt,.fa-los,.fa-nochmal,.fa-gesehen,.fa-fotos figure+figure),.fa.still :is(.fa-wahl,.fa-stempel,.fa-nurfahrt,.fa-los,.fa-nochmal,.fa-gesehen,.fa-fotos figure+figure){display:none}
+
+/* Kopfzeile immer dunkel, das Dorf dahinter ist zu hell */
+.site-header,.site-header:not(.is-solid){background:rgba(36,31,28,.96)}
+
+@media(max-width:899px) and (orientation:portrait){
+  .v2-motion .fa:not(.still){height:1180vh}
+  .v2-motion .fa:not(.still) .fa-titel{left:22px;right:22px;top:calc(var(--header-h) + 26px);translate:none;width:auto}
+  .fa-titel h1{font-size:clamp(3rem,15.5vw,4.6rem)}
+  .fa-titel p{font-size:1.12rem;margin-top:12px}.fa-titel .btn{margin-top:16px}.fa-titel .fa-direkt{margin-top:16px;margin-left:12px}
+  .v2-motion .fa:not(.still) .fa-station{left:16px;right:16px;width:auto;top:auto;bottom:18px;translate:none}
+  .fa-fotos{width:min(100%,calc(34svh*1.5));margin-inline:auto}
+  .fa-fotos figure{padding:7px}.fa-falz-l{padding:7px 0 7px 7px}.fa-falz-r{padding:7px 7px 7px 0}
+  .fa-text{margin-top:14px;padding:13px 16px 14px}.fa-text h2{font-size:1.5rem}.fa-text p{font-size:1.04rem;line-height:1.38;margin-top:5px}
+  .v2-motion .fa:not(.still) .fa-wahl{bottom:20px;width:calc(100% - 28px);gap:10px;flex-wrap:wrap}
+  .fa-wahl p{position:static;translate:none;width:max-content;margin:0 auto;font-size:1.25rem;order:-1}
+  .fa-wahl button,.fa-wahl button:last-of-type{flex-direction:column;align-items:stretch;text-align:center;width:calc(50% - 5px);gap:9px;padding:9px 9px 13px}
+  .fa-wahl button img{width:100%;height:auto;aspect-ratio:3/2}.fa-wahl button span{font-size:1.16rem}
+  .v2-motion .fa:not(.still) .fa-stempel{left:12px;top:calc(var(--header-h) + 10px);gap:5px}.fa-stempel li{width:58px;height:58px;font-size:.84rem}
+  .v2-motion .fa:not(.still) .fa-ende{left:16px;right:16px;width:auto;top:auto;bottom:18px;translate:none}
+  .fa-ende{padding:22px 22px 24px}.fa-ende p{font-size:1.05rem;margin-top:9px}.fa-ende .fa-knoepfe{margin-top:16px}
+}
+/* flaches Querformat */
+@media(max-height:520px) and (orientation:landscape){
+  .v2-motion .fa:not(.still) .fa-station{width:min(46vw,calc((100svh - 218px)*1.5));top:calc(50% + 40px)}
+  .fa-text{margin-top:10px;padding:9px 14px 10px}.fa-text h2{font-size:1.2rem}.fa-text p{font-size:1rem;line-height:1.3;margin-top:3px}
+  .fa-stempel li{width:50px;height:50px;font-size:.78rem}.v2-motion .fa:not(.still) .fa-stempel{flex-direction:column;top:calc(var(--header-h) + 6px);gap:3px}
+  .fa-titel h1{font-size:3rem}.fa-titel p{font-size:1rem;margin-top:8px}.fa-titel .btn,.fa-titel .fa-direkt{margin-top:10px}
+  .v2-motion .fa:not(.still) .fa-titel{top:calc(50% + 40px)}
+  .v2-motion .fa:not(.still) .fa-wahl{bottom:12px}.fa-wahl button{padding:7px;width:37%}.fa-wahl button img{width:66px;height:50px}.fa-wahl button span{font-size:1.05rem}.fa-wahl p{font-size:1.05rem;padding:8px 12px}
+  .fa-ende{padding:14px 18px}.fa-ende h2{font-size:1.6rem}.fa-ende p{font-size:1rem;margin-top:6px;line-height:1.3}.fa-ende .fa-knoepfe{margin-top:10px}
+}
