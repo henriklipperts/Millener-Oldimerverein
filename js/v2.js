@@ -109,32 +109,13 @@
     });
   }
 
-  /* ---------- Startseite: die 4 nächsten Termine ---------- */
-  const timeline = document.querySelector('[data-timeline]');
-  let termine = [];
-  if (timeline) {
-    const list = timeline.querySelector('.v2-timeline-list');
-    // Heutiges Datum in Deutschland als JJJJ-MM-TT, direkt mit data-start/-end vergleichbar
-    const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Berlin' }).format(new Date());
-    termine = [...list.children]
-      .sort((a, b) => a.dataset.start.localeCompare(b.dataset.start))
-      .filter(li => {
-        list.appendChild(li);
-        li.hidden = true;
-        return (li.dataset.end || li.dataset.start) >= today;
-      })
-      .slice(0, 4);
-    termine.forEach(li => { li.hidden = false; });
-    list.hidden = !termine.length;
-    timeline.querySelector('.v2-termine-empty').hidden = termine.length > 0;
-  }
-
   if (!motion) return;
 
   /* ---------- Sanftes Scrollen ---------- */
   let lenis = null;
   if (window.Lenis) {
     lenis = new window.Lenis({ lerp: 0.085, smoothWheel: true, anchors: { offset: -72 } });
+    window.v2Lenis = lenis; // für js/zeitstrahl.js
     const lenisRaf = time => { lenis.raf(time); requestAnimationFrame(lenisRaf); };
     requestAnimationFrame(lenisRaf);
     const nav = document.getElementById('primaryNav');
@@ -341,19 +322,6 @@
       if (r.bottom < -300 || r.top > vh + 300) continue;
       const off = (r.top + r.height / 2 - vh / 2) * -parseFloat(el.dataset.speed);
       el.style.translate = `0 ${off.toFixed(1)}px`;
-    }
-
-    // Termine: gemessen wird am <li>, das selbst nicht bewegt wird
-    if (termine.length) {
-      const tip = vh * 0.62; // bis hierher reicht die gefüllte Linie
-      const r = termine[0].parentElement.getBoundingClientRect();
-      termine[0].parentElement.style.setProperty('--fill', clamp((tip - r.top) / r.height).toFixed(4));
-      for (const li of termine) {
-        const top = li.getBoundingClientRect().top;
-        const dot = li.firstElementChild;
-        li.style.setProperty('--q', clamp((vh * 0.98 - top) / (vh * 0.36)).toFixed(4));
-        dot.classList.toggle('is-waiting', top + dot.offsetTop + dot.offsetHeight / 2 > tip);
-      }
     }
 
     // Bild öffnet sich (Selfkant-Tag)

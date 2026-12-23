@@ -23,6 +23,7 @@
 
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/v2.css">
+<link rel="stylesheet" href="css/zeitstrahl.css">
 <script>(function(d){if(!matchMedia("(prefers-reduced-motion: reduce)").matches)d.classList.add("v2-motion");if(innerWidth>=900)d.classList.add("v2-wide")})(document.documentElement)</script>
 </head>
 <body class="v2 v2-home">
@@ -141,35 +142,34 @@
     </div>
   </section>
 
-  <!-- ===== TERMINE: Karten stapeln sich beim Scrollen ===== -->
-  <section class="section termine-section v2-termine" id="termine">
-    <div class="container v2-termine-grid">
-      <div class="v2-termine-head">
-        <div class="section-head reveal" data-reveal>
-          <span class="eyebrow">Kommende Termine</span>
-          <h2>Was als Nächstes ansteht</h2>
-        </div>
-        <a class="text-link reveal" data-reveal href="termine.html">Alle Termine ansehen<span aria-hidden="true"> →</span></a>
-      </div>
+  <!-- ===== TERMINE: Zeitstrahl, der Trecker fährt bis "Heute" ===== -->
+  <section class="zs" id="termine">
+    <div class="zs-scene" aria-hidden="true">
+      <img class="zs-sky" src="assets/img/zeitstrahl-himmel.webp" alt="" width="2016" height="1134" decoding="async">
+      <img class="zs-field" src="assets/img/zeitstrahl-feld.webp" alt="" width="2688" height="1512" decoding="async">
+    </div>
+    <svg class="zs-road" aria-hidden="true">
+      <defs><clipPath id="zsDriven"><rect x="0" y="0" width="4000" height="0"></rect></clipPath></defs>
+      <path class="zs-ribbon"></path>
+      <g clip-path="url(#zsDriven)"><path class="zs-ribbon-on"></path><path class="zs-lugs"></path></g>
+      <path class="zs-ahead"></path>
+      <path class="zs-ties"></path>
+    </svg>
 
-      <div class="v2-timeline" data-timeline>
-        <!-- Neuen Termin eintragen: einen <li>-Block kopieren und anpassen.
-             data-start / data-end = erster / letzter Tag (JJJJ-MM-TT), data-end nur bei mehrtägigen Terminen.
-             js/v2.js sortiert, blendet Vergangenes aus und zeigt die 4 nächsten Termine. -->
-        <ol class="v2-timeline-list">
-          <li class="v2-timeline-item" data-start="2027-09-12">
-            <span class="v2-timeline-dot" aria-hidden="true"></span>
-            <article class="v2-termin">
-              <p class="v2-termin-date"><time datetime="2027-09-12"><span class="plate"><span class="plate-h" aria-hidden="true">H</span>12. SEP</span> <span class="v2-termin-year">2027</span></time></p>
-              <div>
-                <h3>Oape Poarte</h3>
-                <p>Tag der offenen Tore in Millen, mit Oldtimertreffen des Millener Oldtimer Verein mitten im historischen Ortskern.</p>
-              </div>
-            </article>
-          </li>
-        </ol>
-        <p class="v2-termin v2-termine-empty" hidden>Die Termine für die neue Saison folgen bald.</p>
-      </div>
+    <div class="container zs-head">
+      <span class="eyebrow">Termine</span>
+      <h2>Unterwegs durchs Jahr</h2>
+      <p>Was hinter uns liegt, wo wir gerade stehen und was als Nächstes kommt.</p>
+      <a class="zs-jump" href="#heute">Direkt zu heute <span aria-hidden="true">↓</span></a>
+    </div>
+
+    <!-- Termine eintragen: js/termine.js -->
+    <ol class="container zs-list" id="zsList"></ol>
+    <noscript><p class="container">Für die Terminliste bitte JavaScript einschalten.</p></noscript>
+
+    <div class="zs-tractor" id="zsTractor" aria-hidden="true">
+      <div class="zs-shade"></div>
+      <img src="assets/img/zeitstrahl-traktor.webp" alt="" width="640" height="512">
     </div>
   </section>
 
@@ -317,5 +317,7 @@
 <script src="js/vendor/lenis.min.js" defer></script>
 <script src="js/main.js"></script>
 <script src="js/v2.js" defer></script>
+<script src="js/termine.js" defer></script>
+<script src="js/zeitstrahl.js" defer></script>
 </body>
 </html>
