@@ -207,21 +207,8 @@ html:not(.v2-motion) .v2-fog { transform: translate3d(0, 42%, 0); }
   pointer-events: none;
   background: linear-gradient(180deg, rgba(243,236,220,0) 0%, rgba(243,236,220,0.35) 35%, rgba(243,236,220,0.8) 70%, var(--cream) 100%);
 }
-.v2-motion .v2-about { overflow: visible; }
-.v2-motion .v2-about .v2-bignum { overflow: hidden; }
-.v2-bignum {
-  position: absolute;
-  right: -2vw; top: 0;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: clamp(8rem, 26vw, 24rem);
-  line-height: 1;
-  color: transparent;
-  -webkit-text-stroke: 1.5px rgba(184, 73, 46, 0.16);
-  pointer-events: none;
-  user-select: none;
-  z-index: 0;
-}
+/* seitlich abschneiden, damit das einfliegende Foto die Seite am Handy nicht verbreitert */
+.v2-motion .v2-about { overflow: visible; overflow-x: clip; }
 .v2-about .container { position: relative; z-index: 1; }
 
 .v2-words .v2-word { display: inline-block; white-space: pre; }
@@ -237,7 +224,14 @@ html:not(.v2-motion) .v2-fog { transform: translate3d(0, 42%, 0); }
   opacity: calc(0.2 + var(--q, 0) * 0.8);
   will-change: transform;
 }
-.v2-about .about-media-frame img { transform: scale(1.14); }
+/* Format wie der Zuschnitt, damit Fahrerin und Traktorfront ganz zu sehen sind */
+.v2-about .about-media-frame { aspect-ratio: 558 / 516; }
+.v2-about .about-media figcaption { margin-top: 14px; font-size: 0.95rem; color: var(--ink); }
+.v2-about .about-copy p { color: var(--ink); }
+
+/* Zahlenreihe: drei gleich breite Spalten */
+.v2-about .stat-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.v2-about .stat-row span { color: var(--ink); }
 
 /* Karten neigen sich leicht zur Maus */
 .v2-tilt { transform-style: preserve-3d; }
@@ -500,7 +494,8 @@ html:not(.v2-motion) .v2-fog { transform: translate3d(0, 42%, 0); }
   .v2-reveal-copy p { margin-bottom: 20px; }
   .v2-finale { padding: 22vh 0 10vh; min-height: 90vh; }
   .v2-finale .cta-actions .btn { width: 100%; }
-  .v2-bignum { top: 10px; }
+  .v2-about .stat-row { gap: 10px; }
+  .v2-about .stat-row span { letter-spacing: 0.02em; line-height: 1.35; }
 }
 
 /* vergangene Termine bleiben gedimmt */

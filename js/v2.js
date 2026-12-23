@@ -49,6 +49,14 @@
     wordBlocks.push({ el, words, last: -1 });
   });
 
+  /* ---------- Volle Jahre seit einem Datum (JJJJ-MM-TT) ---------- */
+  document.querySelectorAll('[data-years-since]').forEach(el => {
+    const [y, m, d] = el.dataset.yearsSince.split('-').map(Number);
+    const now = new Date();
+    const beforeDay = now.getMonth() + 1 < m || (now.getMonth() + 1 === m && now.getDate() < d);
+    el.dataset.count = el.textContent = now.getFullYear() - y - (beforeDay ? 1 : 0);
+  });
+
   /* ---------- Zahlen hochzählen ---------- */
   const counters = document.querySelectorAll('[data-count]');
   if (motion && 'IntersectionObserver' in window) {
