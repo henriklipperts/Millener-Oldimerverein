@@ -1,0 +1,28 @@
+/* Impressum und Datenschutz: ruhige Leseseiten, Farben und Schriften wie überall */
+.re-kopf{padding-top:calc(var(--header-h) + 9vh);padding-bottom:40px;background:#2a1e16}
+.re-kopf h1{color:var(--cream-soft);font-size:clamp(2.7rem,6vw,5.6rem);line-height:1.02;letter-spacing:-.015em;hyphens:manual}
+.re-kopf p{max-width:44ch;margin-top:16px;color:#f0e4cf;font-size:1.2rem;line-height:1.5}
+.re-kopf::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(24,15,9,.86),rgba(24,15,9,.6) 50%,rgba(24,15,9,.3))}
+.re-kopf .page-hero-photo{object-position:50% 22%}
+.re-text{background:var(--cream);padding:40px 0 120px}
+.re-text .container{display:grid;grid-template-columns:4fr 7fr;gap:80px}
+.re-karte{position:sticky;top:112px;align-self:start;padding:34px 32px;border-radius:18px;background:var(--cream-soft);box-shadow:var(--shadow-card)}
+.re-karte h2{font-size:1.7rem;margin-bottom:14px}
+.re-karte p,.re-karte li{color:var(--ink);font-size:1.1rem;line-height:1.55}
+.re-karte p+p{margin-top:14px}
+.re-karte ul{margin:0;padding-left:20px;list-style:disc}.re-karte li+li{margin-top:10px}
+.re-text a:not(.btn){color:var(--terracotta-dark);text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.re-karte .btn{margin-top:22px}
+.re-liste section+section{margin-top:44px;padding-top:44px;border-top:1px solid var(--line)}
+.re-liste h2{color:var(--terracotta);font-size:clamp(1.6rem,2.3vw,2.1rem);line-height:1.15}
+.re-liste p,.re-liste li{max-width:62ch;color:var(--ink);font-size:1.12rem;line-height:1.6}
+.re-liste p{margin-top:12px}
+.re-liste ul{margin-top:12px;padding-left:22px;list-style:disc}.re-liste li+li{margin-top:6px}
+.re-liste dl{margin-top:14px;display:grid;grid-template-columns:auto 1fr;gap:6px 26px;font-size:1.12rem;color:var(--ink)}
+.re-liste dt{font-weight:600}.re-liste dd{margin:0}
+.re-stand{margin-top:44px!important;font-size:1rem!important}
+@media(max-width:899px){
+  .re-text .container{grid-template-columns:minmax(0,1fr);gap:48px}
+  .re-karte{position:static;padding:26px 22px}
+  .re-text{padding:30px 0 80px}
+}
