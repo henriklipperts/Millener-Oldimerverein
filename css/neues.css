@@ -1,0 +1,22 @@
+/* Aktuelle Neuigkeiten: baut auf css/start.css (.st-weg) und css/recht.css (.re-kopf) auf.
+   Neue Meldung: im HTML einen <a class="st-weg nw-meldung"> kopieren und oben einfügen. */
+.nw-kopf{min-height:min(74vh,680px);display:flex;align-items:flex-end;padding-bottom:110px}
+.nw-kopf>.container{width:100%}
+.nw-kopf .page-hero-photo{object-position:40% 55%}
+.nw-kopf::before{background:linear-gradient(90deg,rgba(24,15,9,.86),rgba(24,15,9,.5) 48%,rgba(24,15,9,.08) 80%)}
+.nw-liste{padding:50px 0 80px;background:var(--cream);overflow-x:clip}
+.nw-liste time,.nw-art{display:block;margin-top:24px;color:var(--ink);font-weight:600}
+.nw-meldung h3{margin-top:4px!important}
+.nw-gross{display:grid;grid-template-columns:7fr 5fr;gap:60px;align-items:center}
+.nw-gross h2{color:var(--terracotta);font-size:clamp(2.2rem,3.8vw,3.7rem);line-height:1.05;letter-spacing:-.015em;margin-top:6px;text-wrap:balance}
+.nw-gross p{font-size:1.2rem;margin-top:14px}
+.nw-gross .btn{margin-top:24px}
+.nw-gross time{margin-top:0}
+.nw-liste .st-gitter{margin-top:110px}
+@media(max-width:899px){
+  .nw-kopf{min-height:62vh;padding-bottom:80px}
+  .nw-kopf::before{background:linear-gradient(0deg,rgba(24,15,9,.85),rgba(24,15,9,.25) 75%)}
+  .nw-kopf .page-hero-photo{object-position:22% 60%}
+  .nw-gross{grid-template-columns:minmax(0,1fr);gap:22px}.nw-gross p{font-size:1.1rem}
+  .nw-liste{padding:20px 0 40px}.nw-liste .st-gitter{margin-top:60px}
+}
