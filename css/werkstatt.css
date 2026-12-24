@@ -71,3 +71,5 @@
   .wk-step{top:84px;right:auto;width:36vw}.wk-step h1{font-size:2rem}.wk-step h2{font-size:2.1rem}.wk-step p{font-size:1rem;margin-top:8px}
   .wk-rail{bottom:14px;left:24px;right:auto;width:36vw;translate:none;padding:0}
 }
+.wk-blende{position:fixed;inset:0;z-index:90;background:var(--cream);opacity:0;pointer-events:none}
+#fuhrpark:focus{outline:none}
