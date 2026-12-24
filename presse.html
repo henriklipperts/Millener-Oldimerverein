@@ -23,9 +23,13 @@
 
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/v2.css">
+<link rel="stylesheet" href="css/oape.css">
+<link rel="stylesheet" href="css/birgden.css">
+<link rel="stylesheet" href="css/mitglied.css">
+<link rel="stylesheet" href="css/presse.css">
 <script>(function(d){if(!matchMedia("(prefers-reduced-motion: reduce)").matches)d.classList.add("v2-motion");if(innerWidth>=900)d.classList.add("v2-wide")})(document.documentElement)</script>
 </head>
-<body class="v2">
+<body class="v2 v2-home">
 
 <a class="skip-link" href="#main">Zum Inhalt springen</a>
 
@@ -83,68 +87,102 @@
 
 <main id="main">
 
-  <section class="page-hero">
-    <div class="container">
-      <p class="breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span class="current">Presse</span></p>
-      <h1>Presse</h1>
-      <p class="page-lede">Was Zeitungen und Besucher über unsere Feste und Treffen geschrieben haben — ein Ausschnitt aus über einem Jahrzehnt Vereinsgeschichte.</p>
+  <!-- Einstieg: der Buchdrucker mit seiner alten Presse, fotografiert auf der Oape Poarte -->
+  <section class="v2-hero op-hero ps-hero" data-scene="hero">
+    <div class="v2-hero-sticky">
+      <div class="v2-hero-stage" aria-hidden="true">
+        <img class="ps-foto" src="assets/img/presse/drucker.webp" alt="" width="1280" height="832" fetchpriority="high">
+        <div class="v2-hero-scrim"></div>
+        <canvas class="v2-dust" id="v2Dust"></canvas>
+      </div>
+      <span class="sr-only">Ein Buchdrucker arbeitet auf der Oape Poarte in Millen an einer alten Druckerpresse</span>
+      <div class="v2-hero-content container">
+        <h1 class="v2-split">Schwarz auf&nbsp;weiß</h1>
+        <p class="hero-lede v2-in" style="--d:.5s">Das schreiben andere über uns und unsere Treffen.</p>
+        <div class="hero-actions v2-in" style="--d:.65s"><a class="btn btn-primary btn-lg v2-magnet" href="#berichte">Berichte lesen</a></div>
+      </div>
+      <div class="v2-fog" aria-hidden="true"></div>
+      <a class="v2-scroll-cue" href="#zitat" aria-label="Zum Inhalt scrollen"><span></span></a>
     </div>
   </section>
 
-  <div class="tread-divider" role="presentation">
-    <svg viewBox="0 0 240 24" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <pattern id="tread11" width="24" height="24" patternUnits="userSpaceOnUse">
-          <rect width="24" height="24" fill="var(--cream)"/>
-          <path d="M0,24 L12,4 L24,24 Z" fill="var(--anthracite)"/>
-        </pattern>
-      </defs>
-      <rect width="240" height="24" fill="url(#tread11)"/>
-    </svg>
-  </div>
+  <section class="v2-about bg-star mw-wir ps-zitat" id="zitat">
+    <div class="container bg-kopf">
+      <blockquote><h2 class="v2-words" data-words>„Millen steht für Gastfreundschaft!“</h2></blockquote>
+      <p>So stand es im September 2023 auf selfkant&#8209;online.de. Nach langer Pause machten 34 Teilnehmer bei der Oape Poarte mit, und fast der ganze Ort war dabei.</p>
+    </div>
+    <figure data-lauf class="mw-gruppe"><img src="assets/img/presse/tor.webp" alt="Besucher werden an einem offenen Hoftor in Millen begrüßt" width="2310" height="1536"><figcaption>Offenes Hoftor bei einer früheren Oape Poarte</figcaption></figure>
+  </section>
 
-  <section class="section">
-    <div class="container" style="max-width:900px;">
-      <div class="press-list">
-
-        <article class="press-item reveal" data-reveal>
-          <div class="press-meta"><span>09.08.2018</span><span>·</span><span>Regionalpresse</span></div>
-          <h3>Tag des Denkmals: Unvermutete Attraktionen in Millen entdecken</h3>
-          <p>Zum Tag des Denkmals öffnete Millen im Rahmen der „Oape Poarte" seine Tore — organisiert vom Millener Oldtimer Verein in Zusammenarbeit mit der Freiwilligen Feuerwehr. Der historische Ortskern mit Nikolauskirche, Zehntscheune, Propstei und Millener Mühle zeigte sich von seiner gastfreundlichsten Seite.</p>
-          <p class="press-source">Presseartikel, paraphrasiert. Verfasst von „agsb".</p>
-        </article>
-
-        <article class="press-item reveal" data-reveal>
-          <div class="press-meta"><span>2016</span><span>·</span><span>Von Eva Kehmer</span></div>
-          <h3>Oldtimertreffen: Der große Star stammt aus dem Jahr 1949</h3>
-          <p>Ein ausführlicher Bericht über das Nutzfahrzeugtreffen in Gangelt-Birgden — mit bis zu 60&nbsp;Lkw, rund 30&nbsp;Traktoren und dem Star der Show: einem Lkw von 1949 aus dem Besitz der Familie Lipperts.</p>
-          <a class="press-source" href="nutzfahrzeugtreffen-birgden.html" style="color:var(--terracotta-dark); font-weight:600; font-style:normal;">Mehr zum Nutzfahrzeugtreffen Birgden →</a>
-        </article>
-
-        <article class="press-item reveal" data-reveal>
-          <h3>Dreschvorführung in Millen</h3>
-          <p>Der Millener Oldtimer Verein lud zu einer Dreschvorführung „wie zu Großvaters Zeiten" ein: selbst ausgesätes Getreide, eine wiederbelebte Dreschmaschine aus den 1920ern und jede Menge Stroh zum Herumtollen für die Kinder.</p>
-          <a class="press-source" href="selfkant-tag-dresch-tag.html" style="color:var(--terracotta-dark); font-weight:600; font-style:normal;">Mehr zum Selfkant-Tag &amp; Dresch-Tag →</a>
-        </article>
-
-        <article class="press-item reveal" data-reveal>
-          <div class="press-meta"><span>2014</span></div>
-          <h3>Nutzfahrzeug- und Oldtimertreffen in Gangelt-Birgden</h3>
-          <p>Zum zweiten Mal organisierte der Millener Oldtimer Verein ein Treffen in Birgden. Traktoren, Lkw und Motorräder kamen aus allen Himmelsrichtungen — von Hamburg über Magdeburg bis Luxemburg.</p>
-        </article>
-
-        <article class="press-item reveal" data-reveal>
-          <div class="press-meta"><span>2012</span></div>
-          <h3>Oldtimertreffen für Nutzfahrzeuge</h3>
-          <p>Der Millener Oldtimer Verein e.V. veranstaltete sein erstes Oldtimertreffen für Nutzfahrzeuge bei der Firma Lipperts Transporte KG in Birgden — trotz Schmuddelwetters kamen zahlreiche Fans für ein Stelldichein mit alten Lkw.</p>
-        </article>
-
-        <article class="press-item reveal" data-reveal>
-          <h3>Pfingstdampf &amp; Mühlentour</h3>
-          <p>Seit 1980 treffen sich zu Pfingsten am Bahnhof Schierwalenrath historische Schienenfahrzeuge der Selfkantbahn und Straßenoldtimer. Am Deutschen Mühlentag besuchten Mitglieder des Millener Oldtimer Verein mit ihren Trecker-Oldtimern die Windmühlen in Gangelt und Waldfeucht — der Tag klang traditionell beim gemeinsamen Forellenessen in Millen aus.</p>
-        </article>
-
+  <section class="ps-berichte" id="berichte">
+    <div class="container">
+      <h2 class="v2-words" data-words>Aus den Berichten</h2>
+      <div class="ps-spalten">
+        <div class="ps-spalte">
+          <article class="ps-blatt" style="--o:0" data-lauf>
+            <header><span>9. August 2018</span><span>Text: agsb</span></header>
+            <h3>Tag des Denkmals: Unvermutete Attraktionen in Millen entdecken</h3>
+            <img src="assets/img/presse/lanz.webp" alt="Zwei Männer unterhalten sich an einem alten Lanz Bulldog, davor ein grüner Fendt Dieselross" width="1060" height="706" loading="lazy">
+            <blockquote>„Erstaunlich, was sich hinter so mancher Tür verbirgt“</blockquote>
+            <p>Das sagt ein Besucher aus Gangelt. Der Bericht erzählt von der Oape Poarte, den Innenhöfen am Kirchplatz und dem Oldtimertreffen im Ort.</p>
+            <a href="oape-poarte.html">Mehr zur Oape Poarte</a>
+          </article>
+          <article class="ps-blatt" style="--o:2" data-lauf>
+            <header><span>Pfingstmontag 2016</span><span>selfkant-online.de</span></header>
+            <h3>Auf Mühlentour</h3>
+            <img src="assets/img/galerie/muehle.webp" alt="Rote Trecker stehen vor einer Windmühle" width="2400" height="1800" loading="lazy">
+            <p>Am Deutschen Mühlentag fuhr der Verein mit seinen alten Treckern zu den Windmühlen in der Region. Zum Schluss gab es Forellen in Millen.</p>
+            <a href="galerie-ausfluege.html#2016">Fotos von 2016</a>
+          </article>
+          <article class="ps-blatt" style="--o:4" data-lauf>
+            <header><span>Oktober 2012</span><span>Text: UHu</span></header>
+            <h3>Oldtimertreffen für Nutzfahrzeuge</h3>
+            <blockquote>„Es wurden Erinnerungen an alte Zeiten wach und es wurde intensiv gefachsimpelt“</blockquote>
+            <p>Das erste Treffen in Birgden. Trotz Regenwetter kamen viele Fans, um die alten Lkw zu sehen.</p>
+          </article>
+        </div>
+        <div class="ps-spalte">
+          <article class="ps-blatt" style="--o:1" data-lauf>
+            <header><span>Pfingsten 2016</span><span>selfkant-online.de</span></header>
+            <h3>Pfingstdampf</h3>
+            <img src="assets/img/presse/dampf.webp" alt="Dampflok am Bahnsteig, davor ein Mitglied in der roten Vereinsjacke" width="1440" height="1080" loading="lazy">
+            <blockquote>„Viele Gäste kamen von weit her“</blockquote>
+            <p>Am Bahnhof Schierwaldenrath trafen sich alte Eisenbahnen und Oldtimer. Unsere Mitglieder waren mit dabei.</p>
+          </article>
+          <article class="ps-blatt" style="--o:3" data-lauf>
+            <header><span>2014</span><span></span></header>
+            <h3>Nutzfahrzeug- und Oldtimertreffen in Birgden</h3>
+            <blockquote>„Die Traktoren, Lkw und Motorräder kamen aus allen Himmelsrichtungen“</blockquote>
+            <p>Von Hamburg bis Luxemburg reisten die Gäste an. Am Samstag war auf dem Firmengelände der Firma Lipperts fast kein Platz mehr frei.</p>
+            <a href="nutzfahrzeugtreffen-birgden.html">Mehr zum Treffen in Birgden</a>
+          </article>
+          <article class="ps-blatt" style="--o:5" data-lauf>
+            <header><span>Aus dem Archiv</span><span>Text: GP</span></header>
+            <h3>Dreschvorführung in Millen</h3>
+            <img src="assets/img/presse/dreschen.webp" alt="Alte rote Dreschmaschine aus Holz auf einer Wiese, angetrieben über einen langen Riemen" width="1024" height="576" loading="lazy">
+            <p>Der Verein säte selbst Weizen aus, band Garben und brachte eine Dreschmaschine aus den 1920ern wieder zum Laufen. Die Kinder tobten im Stroh.</p>
+            <a href="selfkant-tag-dresch-tag.html">Mehr zum Dresch-Tag</a>
+          </article>
+        </div>
       </div>
+    </div>
+  </section>
+
+  <section class="bg-weit ps-star" data-lauf>
+    <img src="assets/img/presse/gespann.webp" alt="Blauer Büssing mit roten Kotflügeln und zwei Anhängern" loading="lazy" width="2310" height="1536">
+    <div class="container">
+      <div><blockquote>„Ab 1955 waren zwei Anhänger verboten, doch das interessierte Opa Lipperts nicht“</blockquote>
+        <p>Johannes Lipperts über den Lkw von 1949. Aus dem Bericht „Der große Star stammt aus dem Jahr 1949“ von Eva Kehmer, 2016.</p>
+        <a class="btn btn-primary btn-lg" href="nutzfahrzeugtreffen-birgden.html">Zum Treffen in Birgden</a></div>
+    </div>
+  </section>
+
+  <section class="v2-finale op-schluss ps-ende" data-scene>
+    <div class="v2-finale-media" aria-hidden="true"><img src="assets/img/oape/schluss.webp" alt="" loading="lazy" data-speed="0.18"></div>
+    <div class="container cta-inner v2-finale-inner">
+      <h2 class="v2-words" data-words>Du möchtest über uns schreiben?</h2>
+      <p class="reveal" data-reveal>Melde dich. Wir beantworten deine Fragen gern.</p>
+      <div class="cta-actions reveal" data-reveal><a class="btn btn-primary btn-lg v2-magnet" href="mailto:millener.oldtimer.verein@web.de?subject=Presseanfrage">E-Mail schreiben</a><a class="btn btn-ghost-dark btn-lg v2-magnet" href="galerie-ausfluege.html">Zur Galerie</a></div>
     </div>
   </section>
 
@@ -218,5 +256,6 @@
 <script src="js/vendor/lenis.min.js" defer></script>
 <script src="js/main.js"></script>
 <script src="js/v2.js" defer></script>
+<script src="js/birgden.js" defer></script>
 </body>
 </html>
