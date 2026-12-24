@@ -71,3 +71,8 @@
   .v2-hero .v2-hero-content{padding-top:calc(var(--header-h) + 3vh)}
   .v2-hero .v2-hero-content .hero-lede{max-width:560px}
 }
+/* Bild vom 3D-Ford, führt zur Drehansicht auf der Fahrzeugseite */
+.st-3d{position:relative;display:block;border-radius:18px;overflow:hidden;box-shadow:var(--shadow-card)}
+.st-wir .about-media .st-3d img{box-shadow:none;transition:transform .7s var(--ease)}
+.st-3d:hover img{transform:scale(1.04)}
+.st-3d .btn{position:absolute;left:50%;bottom:26px;translate:-50% 0}

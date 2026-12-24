@@ -296,7 +296,7 @@
     // Wörter
     for (const b of wordBlocks) {
       const r = b.el.getBoundingClientRect();
-      if (r.bottom < -100 || r.top > vh + 100) continue;
+      if (r.top > vh + 100) continue; // auch Übersprungenes fertig zeigen
       const q = clamp((vh * 0.92 - r.top) / (vh * 0.55));
       const n = b.words.length;
       const key = Math.round(q * 200);
@@ -310,7 +310,7 @@
     // Einflug
     for (const el of flyins) {
       const r = el.getBoundingClientRect();
-      if (r.bottom < -200 || r.top > vh + 200) continue;
+      if (r.top > vh + 200) continue;
       const q = easeOut(clamp((vh - r.top) / (vh * 0.8)));
       el.style.setProperty('--q', q.toFixed(4));
     }

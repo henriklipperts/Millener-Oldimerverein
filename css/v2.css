@@ -192,6 +192,9 @@ html:not(.v2-motion) .v2-fog { transform: translate3d(0, 42%, 0); }
 }
 
 /* magnetische Buttons */
+/* Sprünge auf eine andere Seite landen direkt am Ziel, das sanfte Scrollen macht js/v2.js */
+html.v2-motion { scroll-behavior: auto; }
+
 .v2-magnet { transition: transform 0.35s var(--ease), background 0.25s var(--ease), box-shadow 0.25s var(--ease), color 0.25s var(--ease); }
 
 /* ============================================================

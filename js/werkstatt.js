@@ -159,6 +159,19 @@ zu.style.opacity = 1 - smooth(ramp(p, .73, .82)); torl.style.filter = torr.style
   rail.forEach((l, i) => { const v = ramp(p, ...RAIL[i]); l.style.setProperty('--v', v.toFixed(3)); l.classList.toggle('on', v > 0); l.parentNode.style.opacity = 1 - ramp(p, .9, .94); });
 }
 
+/* ---------- Überspringen: kurz abblenden und direkt beim Fuhrpark landen ---------- */
+$('.wk-skip').addEventListener('click', e => {
+  e.preventDefault(); e.stopPropagation();
+  const ziel = $('#fuhrpark'), blende = document.createElement('div'); blende.className = 'wk-blende'; document.body.append(blende);
+  const zeig = (von, bis) => blende.animate({ opacity: [von, bis] }, { duration: calm ? 0 : 220, fill: 'forwards', easing: 'ease' }).finished;
+  zeig(0, 1).then(() => {
+    const l = window.v2Lenis; if (l) { l.stop(); l.start(); }
+    try { history.pushState(null, '', '#fuhrpark'); } catch {} ziel.scrollIntoView({ behavior: 'instant' });
+    ziel.tabIndex = -1; ziel.focus({ preventScroll: true });
+    return new Promise(ok => setTimeout(ok, 60));
+  }).then(() => zeig(1, 0)).finally(() => blende.remove());
+});
+
 /* ---------- Fahrzeugliste fliegt ein ---------- */
 const rows = [...document.querySelectorAll('.fp-list li')];
 
