@@ -51,7 +51,8 @@ vec3 ton(vec3 c){                                   // Khronos PBR Neutral
   float x = min(c.r, min(c.g, c.b)), o = x < .08 ? x - 6.25*x*x : .04; c -= o; float p = max(c.r, max(c.g, c.b)); const float s = .76, d = 1. - s;
   if(p >= s){ float n = 1. - d*d / (p + d - s); c *= n / p; c = mix(c, vec3(n), 1. - 1. / (.15*(p - n) + 1.)); } return c; }
 float korn(vec2 p){ return fract(52.9829189 * fract(dot(p, vec2(.06711056, .00583715)))); }
-vec3 bild(vec3 c){ vec2 q = gl_FragCoord.xy / uRes * 2. - 1.; c = ton(c * uExp * (1. - .11*dot(q, q))); c = clamp(c, 0., 1.); c = mix(c*12.92, 1.055*pow(max(c, 1e-6), vec3(1./2.4)) - .055, step(.0031308, c)); return c + (korn(gl_FragCoord.xy) - .5) / 255.; }
+uniform vec2 uKopf;   // Verlauf hinter der Überschrift wie ein Grauverlaufsfilter: dämpft nur Helles (Himmel), Bäume und Lack bleiben. Stärke, Höhe als Anteil des Bildes
+vec3 bild(vec3 c){ vec2 q = gl_FragCoord.xy / uRes * 2. - 1.; float k = clamp((1. - q.y) * .5 / max(uKopf.y, .001), 0., 1.); c *= uExp * (1. - .11*dot(q, q)); c = ton(c / (1. + uKopf.x * pow(1. - k*k, 1.5) * dot(c, vec3(.2126, .7152, .0722)))); c = clamp(c, 0., 1.); c = mix(c*12.92, 1.055*pow(max(c, 1e-6), vec3(1./2.4)) - .055, step(.0031308, c)); return c + (korn(gl_FragCoord.xy) - .5) / 255.; }
 `;
 
 export const VS = `#version 300 es
@@ -110,7 +111,7 @@ void main(){
   vec3 c = dif + s1;
   if(coat > 0.){ float rc = sqrt(sqrt(min(3e-6 + kr*2., 1.))), nc = max(dot(C, V), .02), F = (.04 + .96*pow(1. - nc, 5.)) * coat, fc = frei(R, rc, ao, b) * hz; c = c*(1. - F) + mix(vOcc * tag(), spiegel(vP, R, rc), fc) * F; }
   if(art > 2.5 && art < 3.5) c += vec3(1., .88, .66) * uLicht * 2.6 * (.35 + .65*nv);       // Reflektor
-  if(art > 3.5 && art < 4.5) c += col * 1.6;                                                   // Tageslicht durch die Lüftungsschlitze
+  if(art > 3.5 && art < 4.5) c += col * 1.6 * tag();                                                   // Tageslicht durch die Lüftungsschlitze
   if(art > 4.5 && art < 5.5) c += vec3(1., .012, .010) * uLicht * step(.5, vP.z) * mix(.10, .62, uAbend) * (.35 + .65*nv);         // Rücklichter
   o = vec4(bild(c), 1.);
 }`;
