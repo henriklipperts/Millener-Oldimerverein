@@ -24,6 +24,7 @@
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/v2.css">
 <link rel="stylesheet" href="css/werkstatt.css">
+<link rel="stylesheet" href="css/ford-3d.css">
 <script>(function(d){if(!matchMedia("(prefers-reduced-motion: reduce)").matches)d.classList.add("v2-motion");if(innerWidth>=900)d.classList.add("v2-wide")})(document.documentElement)</script>
 </head>
 <body class="v2">
@@ -112,6 +113,43 @@
       <div class="wk-step" data-a=".72" data-b=".9"><h2>Er läuft!</h2><p>Tor auf, Licht an, und los geht die erste Fahrt.</p></div>
     </div>
     <ol class="wk-rail container" aria-hidden="true"><li>Anfang</li><li>Schliff</li><li>Lack</li><li>Start</li></ol>
+  </div>
+</section>
+
+<section class="f3" id="ford-3d" aria-labelledby="f3-titel">
+  <div class="container f3-kopf">
+    <h2 class="v2-words" data-words id="f3-titel">Geh einmal um ihn&nbsp;herum</h2>
+    <p>Unser Ford als 3D-Modell, nachgebaut nach echten Vereinsfotos. Dreh ihn, mach das Blaulicht an und schau hinten nach der Pumpe.</p>
+  </div>
+  <span class="f3-anker" id="ford-drehen"></span>
+  <div class="container f3-kasten v2-flyin" data-flyin>
+    <div class="f3-buehne">
+      <picture>
+        <source media="(max-width:640px) and (orientation:portrait)" srcset="ford-3d/vorschau-handy.webp">
+        <img src="ford-3d/vorschau.webp" alt="3D-Modell des roten Ford Transit der Feuerwehr Millen, schräg von vorn" loading="lazy">
+      </picture>
+      <canvas id="f3-bild" tabindex="0" aria-label="Drehbares 3D-Modell des Ford Transit von 1963. Ziehen oder Pfeiltasten drehen es, Plus und Minus zoomen."></canvas>
+      <button class="btn btn-primary btn-lg f3-start">Ford in 3D ansehen</button>
+      <div class="f3-laden" role="status">Der Ford wird geholt<div class="f3-spur"><div id="f3-balken"></div></div></div>
+      <p class="f3-fehler" role="alert">Das 3D-Modell läuft auf diesem Gerät leider nicht. Versuch es mal mit einem neueren Browser.</p>
+      <p id="f3-tipp"><span class="f3-maus">Mit der Maus ziehen und drehen</span><span class="f3-touch">Zur Seite wischen und drehen</span></p>
+      <button class="f3-rund" id="f3-gross" aria-label="Groß ansehen" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f3-auf" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><path class="f3-zu" d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="f3-leiste">
+      <div role="group" aria-label="Ausprobieren">
+        <button id="f3-blaulicht" aria-pressed="false">Blaulicht</button>
+        <button id="f3-heck" aria-pressed="false">Heck öffnen</button>
+        <button id="f3-lampen" aria-pressed="false">Licht</button>
+        <button id="f3-abend" aria-pressed="false">Abend</button>
+      </div>
+      <div class="f3-sichten" role="group" aria-label="Blickwinkel">
+        <button data-sicht="schraeg" aria-pressed="false">Schräg</button>
+        <button data-sicht="vorne" aria-pressed="false">Vorne</button>
+        <button data-sicht="seite" aria-pressed="false">Seite</button>
+        <button data-sicht="heck" aria-pressed="false">Hinten</button>
+        <button data-sicht="cockpit" aria-pressed="false">Cockpit</button>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -211,5 +249,6 @@
 <script src="js/main.js"></script>
 <script src="js/v2.js" defer></script>
 <script src="js/werkstatt.js" defer></script>
+<script src="js/ford-3d.js" defer></script>
 </body>
 </html>
