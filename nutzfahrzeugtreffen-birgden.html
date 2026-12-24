@@ -23,9 +23,11 @@
 
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/v2.css">
+<link rel="stylesheet" href="css/oape.css">
+<link rel="stylesheet" href="css/birgden.css">
 <script>(function(d){if(!matchMedia("(prefers-reduced-motion: reduce)").matches)d.classList.add("v2-motion");if(innerWidth>=900)d.classList.add("v2-wide")})(document.documentElement)</script>
 </head>
-<body class="v2">
+<body class="v2 v2-home">
 
 <a class="skip-link" href="#main">Zum Inhalt springen</a>
 
@@ -83,65 +85,89 @@
 
 <main id="main">
 
-  <section class="page-hero">
-    <div class="container">
-      <p class="breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span class="current">Nutzfahrzeugtreffen Birgden</span></p>
-      <h1>Nutzfahrzeugtreffen Birgden</h1>
-      <p class="page-lede">Wenn Oldtimer-Lkw aus halb Europa auf dem Firmengelände der Familie Lipperts zusammenkommen: unser größtes Treffen für historische Nutzfahrzeuge. Zuletzt am 15.–16.&nbsp;August 2026 in Gangelt-Birgden.</p>
+  <!-- Einstieg: Hof von oben, die vorderen Lkw kommen beim Scrollen näher -->
+  <section class="v2-hero op-hero bg-hero" data-scene="hero">
+    <div class="v2-hero-sticky">
+      <div class="v2-hero-stage" aria-hidden="true">
+        <div class="op-bild"><img src="assets/img/birgden/platz.webp" alt="" width="1920" height="1277" fetchpriority="high"><img class="op-t bg-t" src="assets/img/birgden/reihe.webp" alt=""></div>
+        <div class="op-licht"></div><div class="op-sonne"></div>
+        <canvas class="v2-dust" id="v2Dust"></canvas>
+        <div class="v2-hero-scrim"></div>
+      </div>
+      <span class="sr-only">Blick von oben auf viele alte Lkw in langen Reihen auf dem Hof von Lipperts Transporte</span>
+      <div class="v2-hero-content container">
+        <h1 class="v2-split">Lkw-Treffen<br>Birgden</h1>
+        <p class="hero-lede v2-in" style="--d:.5s">Unser Nutzfahrzeugtreffen auf dem Hof von Lipperts Transporte. Alte Lkw aus halb Europa.</p>
+        <div class="hero-actions v2-in" style="--d:.65s"><a class="btn btn-primary btn-lg v2-magnet" href="#termin">Nächstes Treffen</a></div>
+      </div>
+      <div class="v2-fog" aria-hidden="true"></div>
+      <a class="v2-scroll-cue" href="#star" aria-label="Zum Inhalt scrollen"><span></span></a>
     </div>
   </section>
 
-  <div class="tread-divider" role="presentation">
-    <svg viewBox="0 0 240 24" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <pattern id="tread9" width="24" height="24" patternUnits="userSpaceOnUse">
-          <rect width="24" height="24" fill="var(--cream)"/>
-          <path d="M0,24 L12,4 L24,24 Z" fill="var(--anthracite)"/>
-        </pattern>
-      </defs>
-      <rect width="240" height="24" fill="url(#tread9)"/>
-    </svg>
-  </div>
+  <!-- Der Büssing fährt herein -->
+  <section class="v2-about bg-star" id="star">
+    <div class="container bg-kopf">
+      <div><span class="eyebrow">Der heimliche Star</span><h2 class="v2-words" data-words>Ein Lkw, zwei Anhänger</h2></div>
+      <p>Der Büssing von 1949 gehörte Franz Lipperts. Bis zu seinem Tod war er bei den Treffen immer selbst dabei.</p>
+    </div>
+    <div data-lauf><div class="bg-gespann"><img src="assets/img/birgden/buessing.webp" alt="Blauer Büssing mit roten Kotflügeln und zwei Anhängern mit heller Plane" width="1700" height="834"></div></div>
+    <blockquote class="bg-zitat reveal" data-reveal><p>„Ab 1955 waren zwei Anhänger eigentlich verboten, doch das interessierte Opa Lipperts nicht.“</p><footer>Johannes Lipperts, Sohn von Franz Lipperts</footer></blockquote>
+  </section>
 
-  <section class="section">
+  <section class="section op-dich bg-sehen">
     <div class="container">
-      <div class="page-grid">
-        <div class="prose">
-          <span class="eyebrow reveal" data-reveal>Seit über einem Jahrzehnt</span>
-          <h2 class="reveal" data-reveal>Von Hamburg bis Luxemburg — alle treffen sich in Birgden</h2>
-          <p class="reveal" data-reveal>Auf dem Firmengelände von Lipperts Transporte am Hoferweg in Gangelt-Birgden veranstaltet der Millener Oldtimer Verein regelmäßig eines der größten Nutzfahrzeugtreffen der Region. Über 2000&nbsp;Besucher kamen schon, um mehr als 50&nbsp;historische Lastkraftwagen, Busse, Traktoren, Unimogs, Autos und Motorräder zu bestaunen — angereist aus Mainz, Oberhausen, Kassel, Hamburg, dem Münster- und Sauerland, den Niederlanden, Belgien und sogar Luxemburg.</p>
-          <p class="reveal" data-reveal>Zu den Attraktionen zählte schon ein voll funktionsfähiger MAN-U-Boot-Motor von 1944 ebenso wie Lkw der Marken Büssing, Henschel, Krupp und Mercedes, historische Feuerwehrwagen und Sattelzugmaschinen von Volvo.</p>
-
-          <blockquote style="border-left:3px solid var(--terracotta); padding-left:20px; margin:32px 0; font-family:var(--font-display); font-size:1.2rem; color:var(--ink); font-style:italic;">
-            „2003 waren es über tausend Besucher, doch wetterbedingt erwarten wir dieses Jahr bis zu 800 Besucher."
-            <footer style="margin-top:10px; font-family:var(--font-body); font-size:0.85rem; font-style:normal; color:var(--ink-soft);">— Peter Lipperts, Mitorganisator und Vereinsmitglied</footer>
-          </blockquote>
-
-          <p class="reveal" data-reveal>Der heimliche Star vieler Ausgaben ist ein Lkw, Baujahr 1949, der mit gleich zwei Anhängern die größte Aufmerksamkeit auf sich zieht. Er gehörte Franz Lipperts, der bis zu seinem Tod immer selbst an den Treffen teilnahm. „Ab 1955 waren zwei Anhänger eigentlich verboten, doch das interessierte Opa Lipperts nicht", erinnert sich sein Sohn Johannes Lipperts mit einem Lächeln.</p>
-          <p class="reveal" data-reveal>Bei schlechtem Wetter zieht die Familie Lipperts eine Werkstatthalle als Ausweichquartier heran — inklusive Bildershow zur Firmen- und Oldtimergeschichte der Familie auf Leinwand. So bleibt die Stimmung gut, egal was der Himmel macht.</p>
+      <div class="op-schritt">
+        <div class="op-text">
+          <span class="eyebrow">Auf dem Hof</span><h2 class="v2-words" data-words>Das gibt es zu sehen</h2><h3>Über 50 alte Lkw</h3><p>Büssing, Henschel, Krupp, MAN und Mercedes. Viele fahren von weit her zu uns, aus Hamburg, Belgien, den Niederlanden und sogar aus Luxemburg.</p>
         </div>
-        <aside class="page-aside reveal" data-reveal>
-          <h3>Termin 2026</h3>
-          <p><strong>15.–16. August 2026</strong><br>Firmengelände Lipperts Transporte, Hoferweg, Gangelt-Birgden</p>
-          <a class="btn btn-primary" href="termine.html">Alle Termine ansehen</a>
-          <h3>Mehr zum Verein</h3>
-          <div class="aside-list">
-            <a href="restauration-technik.html">Unsere Fahrzeuge →</a>
-            <a href="galerie-ausfluege.html">Galerie &amp; Ausflüge →</a>
-          </div>
-        </aside>
+        <div class="v2-flyin" data-flyin><img src="assets/img/birgden/volvo.webp" alt="Gelber Volvo mit schwarzer Plane und niederländischem Kennzeichen" loading="lazy" width="1100" height="731"></div>
+      </div>
+      <div class="op-schritt">
+        <div class="op-text">
+          <h3>Nicht nur Lkw</h3><p>Auch Busse, Trecker, Unimogs, Autos und Motorräder waren schon da. Und ein U-Boot-Motor von 1944, der noch läuft.</p>
+        </div>
+        <div class="v2-flyin" data-flyin><img src="assets/img/birgden/uboot.webp" alt="Großer grüner MAN U-Boot-Motor auf einem Anhänger" loading="lazy" width="1100" height="731"></div>
+      </div>
+      <div class="op-schritt">
+        <div class="op-text">
+          <h3>Regen macht nichts</h3><p>Bei schlechtem Wetter sitzen wir in der Werkstatthalle. Dort laufen dann Bilder aus der Geschichte der Familie Lipperts.</p>
+        </div>
+        <div class="v2-flyin" data-flyin><img src="assets/img/birgden/halle.webp" alt="Besucher sitzen an langen Tischen in der Halle vor blauen Lkw" loading="lazy" width="1100" height="731"></div>
       </div>
     </div>
   </section>
 
-  <section class="cta-band">
-    <div class="container cta-inner reveal" data-reveal>
-      <h2>Diesel, Chrom und gute Laune —<br>sei im August live dabei.</h2>
-      <p>Das Nutzfahrzeugtreffen Birgden ist offen für alle: Aussteller, Familien und alle, die den Sound alter Motoren lieben.</p>
-      <div class="cta-actions">
-        <a class="btn btn-primary btn-lg" href="termine.html">Termin merken</a>
-        <a class="btn btn-ghost-dark btn-lg" href="kontakt.html">Fragen? Kontakt aufnehmen</a>
-      </div>
+  <section class="bg-weit" data-lauf>
+    <img src="assets/img/birgden/besucher.webp" alt="" loading="lazy">
+    <div class="container">
+      <div><span class="eyebrow eyebrow-light">Gute Laune</span><h2>Über 2000 Besucher</h2><p>So viele kamen schon zu einem Treffen. Man schaut, fachsimpelt und trinkt etwas zusammen.</p></div>
+      <figure class="v2-flyin" data-flyin><img src="assets/img/birgden/prost.webp" alt="Fünf gut gelaunte Besucher stoßen an" loading="lazy" width="900" height="598"></figure>
+    </div>
+  </section>
+
+  <section class="bg-parade">
+    <div class="container"><span class="eyebrow">Bilder von früheren Treffen</span><h2 class="v2-words" data-words>Einer schöner als der andere</h2></div>
+    <div data-lauf>
+      <div class="bg-reihe"><figure><img src="assets/img/birgden/p-050.webp" alt="" width="760" height="506"><figcaption>Büssing</figcaption></figure><figure><img src="assets/img/birgden/p-037.webp" alt="" width="760" height="506"><figcaption>Mercedes</figcaption></figure><figure><img src="assets/img/birgden/p-011.webp" alt="" width="760" height="506"><figcaption>Krupp mit Anhänger</figcaption></figure><figure><img src="assets/img/birgden/p-056.webp" alt="" width="760" height="506"><figcaption>Magirus-Deutz</figcaption></figure><figure><img src="assets/img/birgden/p-146.webp" alt="" width="760" height="506"><figcaption>Roter Kipper</figcaption></figure></div>
+      <div class="bg-reihe"><figure><img src="assets/img/birgden/p-036.webp" alt="" width="760" height="506"><figcaption>Feuerwehr, rechts unser Ford</figcaption></figure><figure><img src="assets/img/birgden/p-332.webp" alt="" width="760" height="506"><figcaption>Alter Küchenwagen</figcaption></figure><figure><img src="assets/img/birgden/p-333.webp" alt="" width="760" height="506"><figcaption>Lieferwagen aus Düsseldorf</figcaption></figure><figure><img src="assets/img/birgden/p-053.webp" alt="" width="760" height="506"><figcaption>Krupp</figcaption></figure><figure><img src="assets/img/birgden/p-206.webp" alt="" width="760" height="506"><figcaption>Schöne Autos sind auch dabei</figcaption></figure></div>
+    </div>
+  </section>
+
+  <section class="op-jahre">
+    <div class="container op-grid">
+      <div class="op-seite"><h2 class="v2-words" data-words>Seit 2012 in Birgden</h2>
+        <figure class="v2-flyin" data-flyin><img src="assets/img/birgden/team.webp" alt="Helfer im roten Vereinshemd vor zwei blauen Lkw von Lipperts" loading="lazy"><figcaption>Ohne Helfer geht es nicht</figcaption></figure></div>
+      <ol class="op-liste"><li><b>2012</b><p>Das erste Treffen. Das Wetter war schlecht, die Fans kamen trotzdem.</p></li><li><b>2014</b><p>Zum zweiten Mal, mit Gästen von Hamburg bis Luxemburg.</p></li><li><b>2016</b><p>Bis zu 60 Lkw und rund 30 Trecker.</p></li><li><b>2026</b><p>Zuletzt am 15. und 16. August.</p></li></ol>
+    </div>
+  </section>
+
+  <section class="v2-finale op-schluss" id="termin" data-scene>
+    <div class="v2-finale-media" aria-hidden="true"><img src="assets/img/birgden/schluss.webp" alt="" loading="lazy" data-speed="0.18"></div>
+    <div class="container cta-inner v2-finale-inner">
+      <h2 class="v2-words" data-words>Das nächste Treffen</h2>
+      <p class="reveal" data-reveal>Der neue Termin steht noch nicht fest. Sobald wir ihn wissen, findest du ihn hier.</p>
+      <div class="cta-actions reveal" data-reveal><a class="btn btn-primary btn-lg v2-magnet" href="termine.html">Alle Termine ansehen</a><a class="btn btn-ghost-dark btn-lg v2-magnet" href="kontakt.html">Fragen? Schreib uns</a></div>
     </div>
   </section>
 
@@ -215,5 +241,7 @@
 <script src="js/vendor/lenis.min.js" defer></script>
 <script src="js/main.js"></script>
 <script src="js/v2.js" defer></script>
+<script src="js/oape.js" defer></script>
+<script src="js/birgden.js" defer></script>
 </body>
 </html>
