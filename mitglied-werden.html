@@ -23,9 +23,12 @@
 
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/v2.css">
+<link rel="stylesheet" href="css/oape.css">
+<link rel="stylesheet" href="css/birgden.css">
+<link rel="stylesheet" href="css/mitglied.css">
 <script>(function(d){if(!matchMedia("(prefers-reduced-motion: reduce)").matches)d.classList.add("v2-motion");if(innerWidth>=900)d.classList.add("v2-wide")})(document.documentElement)</script>
 </head>
-<body class="v2">
+<body class="v2 v2-home">
 
 <a class="skip-link" href="#main">Zum Inhalt springen</a>
 
@@ -83,91 +86,86 @@
 
 <main id="main">
 
-  <section class="page-hero page-hero--warm" style="--photo-pos: 85% 60%;">
-    <picture>
-      <source media="(max-width: 640px)" srcset="assets/img/mobil-mitglied-werden.jpg" width="237" height="437">
-      <img class="page-hero-photo" src="assets/img/banner-mitglied-werden.jpg" alt="Gedeckter Holztisch mit Kaffee und Kuchen vor einer Backsteinscheune, daneben ein roter Oldtimer-Traktor" width="1493" height="640" fetchpriority="high" decoding="async">
-    </picture>
+  <!-- Einstieg: Blick vom Fahrersitz, beim Scrollen geht es ein Stück den Weg hinunter -->
+  <section class="v2-hero op-hero mw-hero" data-scene="hero">
+    <div class="v2-hero-sticky">
+      <div class="v2-hero-stage" aria-hidden="true">
+        <img class="mw-foto" src="assets/img/mitglied/platz.webp" alt="" width="2688" height="1512" fetchpriority="high">
+        <div class="v2-hero-scrim"></div>
+        <canvas class="v2-dust" id="v2Dust"></canvas>
+      </div>
+      <span class="sr-only">Blick vom Fahrersitz eines roten Treckers über einen Feldweg auf ein Dorf</span>
+      <div class="v2-hero-content container">
+        <h1 class="v2-split">Dein Platz ist&nbsp;frei</h1>
+        <p class="hero-lede v2-in" style="--d:.5s">Werde Mitglied im Millener Oldtimer Verein.</p>
+        <div class="hero-actions v2-in" style="--d:.65s"><a class="btn btn-primary btn-lg v2-magnet" href="mailto:millener.oldtimer.verein@web.de?subject=Mitglied%20werden">E-Mail schreiben</a></div>
+      </div>
+      <div class="v2-fog" aria-hidden="true"></div>
+      <a class="v2-scroll-cue" href="#wir" aria-label="Zum Inhalt scrollen"><span></span></a>
+    </div>
+  </section>
+
+  <!-- Das Gruppenfoto wächst beim Scrollen -->
+  <section class="v2-about bg-star mw-wir" id="wir">
+    <div class="container bg-kopf">
+      <div><span class="eyebrow">Das sind wir</span><h2 class="v2-words" data-words>105 Mitglieder, jung und&nbsp;alt</h2></div>
+      <p>2003 haben sechs Freunde angefangen. Heute kommen unsere Mitglieder aus dem ganzen Kreis Heinsberg.</p>
+    </div>
+    <figure data-lauf class="mw-gruppe"><img src="assets/img/mitglied/gruppe.webp" alt="Großes Gruppenfoto des Vereins in roten Hemden auf einer Wiese, mit vielen Kindern" width="2400" height="1150"><figcaption>Vereinsausflug 2016</figcaption></figure>
+  </section>
+
+  <section class="section op-dich bg-sehen">
     <div class="container">
-      <p class="breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="ueber-uns.html">Über uns</a><span aria-hidden="true">/</span><span class="current">Mitglied werden</span></p>
-      <h1>Mitglied werden</h1>
-      <p class="page-lede">Du hast Freude an alter Landtechnik, willst schrauben, fahren oder einfach dabei sein? Dann bist du beim Millener Oldtimer Verein genau richtig.</p>
-    </div>
-  </section>
-
-  <div class="tread-divider" role="presentation">
-    <svg viewBox="0 0 240 24" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <pattern id="tread3" width="24" height="24" patternUnits="userSpaceOnUse">
-          <rect width="24" height="24" fill="var(--cream)"/>
-          <path d="M0,24 L12,4 L24,24 Z" fill="var(--anthracite)"/>
-        </pattern>
-      </defs>
-      <rect width="240" height="24" fill="url(#tread3)"/>
-    </svg>
-  </div>
-
-  <section class="section">
-    <div class="container about-grid">
-      <div class="about-copy">
-        <span class="eyebrow reveal" data-reveal>So wirst du Teil der MOV-Familie</span>
-        <h2 class="reveal" data-reveal>Sie interessieren sich für eine Mitgliedschaft?</h2>
-        <div class="prose">
-          <p class="reveal" data-reveal>Dann nehmen Sie einfach Kontakt mit uns auf. Wir informieren Sie gerne über unsere Aufnahmebedingungen und helfen bei allen weiteren Fragen — unkompliziert und persönlich, wie es sich für einen Verein aus dem Dorf gehört.</p>
-          <p class="reveal" data-reveal>Bei uns sind alle willkommen: vom Nachwuchs, der zum ersten Mal auf einem Trecker mitfahren darf, bis zum Vollblut-Schrauber, der einen Motor aus den 1920er-Jahren wieder zum Laufen bringt. Einen eigenen Oldtimer braucht niemand — Interesse an alter Technik und Lust auf Gemeinschaft reichen völlig.</p>
+      <div class="op-schritt">
+        <div class="op-text">
+          <span class="eyebrow">Mitmachen</span><h2 class="v2-words" data-words>Das erwartet dich</h2><h3>Anpacken</h3><p>Dreschen, schrauben, aufbauen: Bei uns lernst du die alte Technik von denen, die sie kennen.</p>
         </div>
-
-        <ul class="stat-row reveal" data-reveal>
-          <li><strong>105</strong><span>Mitglieder</span></li>
-          <li><strong>alle</strong><span>Altersgruppen</span></li>
-          <li><strong>0</strong><span>Eigener Oldtimer nötig</span></li>
-        </ul>
-
-        <a class="btn btn-primary btn-lg reveal" data-reveal href="kontakt.html">Kontakt aufnehmen</a>
+        <div class="v2-flyin" data-flyin><img src="assets/img/mitglied/anpacken.webp" alt="Ein Mitglied im roten Vereinshemd und ein Helfer legen Getreide in die Dreschmaschine" loading="lazy" width="1024" height="768"></div>
       </div>
-      <div class="about-media reveal" data-reveal>
-        <div class="about-media-frame">
-          <img src="assets/img/mitglied-werden-gruppe.jpg" alt="Vereinsmitglieder in roten Shirts beim gemeinsamen Dreschen" width="1024" height="768" loading="lazy">
-          <span class="plate plate-on-media"><span class="plate-h">H</span>MOV-FAMILIE</span>
+      <div class="op-schritt">
+        <div class="op-text">
+          <h3>Mitfahren</h3><p>Wir fahren zu Treffen in der ganzen Region. Auch die Kinder dürfen mit auf den Trecker.</p>
         </div>
+        <div class="v2-flyin" data-flyin><img src="assets/img/mitglied/ausfahren.webp" alt="Roter Fahr-Trecker mit zwei Kindern, dahinter ein Mitglied im roten Vereinshemd" loading="lazy" width="1024" height="768"></div>
+      </div>
+      <div class="op-schritt">
+        <div class="op-text">
+          <h3>Fachsimpeln</h3><p>Wenn die Arbeit getan ist, wird geredet und gelacht.</p>
+        </div>
+        <div class="v2-flyin" data-flyin><img src="assets/img/mitglied/reden.webp" alt="Zwei Mitglieder im roten Vereinshemd lehnen lachend an einem alten Fahr-Trecker" loading="lazy" width="1024" height="768"></div>
       </div>
     </div>
   </section>
 
-  <section class="section" style="padding-top:0;">
+  <section class="bg-weit mw-ohne" data-lauf>
+    <img src="assets/img/mitglied/scheune.webp" alt="" loading="lazy">
     <div class="container">
-      <div class="section-head reveal" data-reveal>
-        <span class="eyebrow">Der Weg zur Mitgliedschaft</span>
-        <h2>In drei Schritten dabei</h2>
-      </div>
-      <div class="termine-scroller" style="grid-template-columns:repeat(3,1fr);">
-        <article class="termin-card reveal" data-reveal>
-          <span class="plate"><span class="plate-h">H</span>SCHRITT 1</span>
-          <h3>Kontakt aufnehmen</h3>
-          <p>Schreiben Sie uns über das Kontaktformular oder per E-Mail — wir melden uns umgehend zurück.</p>
-        </article>
-        <article class="termin-card reveal" data-reveal>
-          <span class="plate"><span class="plate-h">H</span>SCHRITT 2</span>
-          <h3>Verein kennenlernen</h3>
-          <p>Wir laden Sie zu einem Termin oder Treffen ein, informieren über Aufnahmebedingungen und beantworten alle Fragen.</p>
-        </article>
-        <article class="termin-card reveal" data-reveal>
-          <span class="plate"><span class="plate-h">H</span>SCHRITT 3</span>
-          <h3>Willkommen an Bord</h3>
-          <p>Nach der Aufnahme sind Sie Teil der MOV-Familie — mit allen Terminen, Treffen und der ganzen Gemeinschaft.</p>
-        </article>
-      </div>
+      <div><span class="eyebrow eyebrow-light">Gut zu wissen</span><h2>Kein eigener Oldtimer nötig</h2><p>Freude an alter Technik und Lust auf Gemeinschaft reichen völlig.</p></div>
     </div>
   </section>
 
-  <section class="cta-band">
-    <div class="container cta-inner reveal" data-reveal>
-      <h2>Noch Fragen?<br>Wir freuen uns auf Ihre Nachricht.</h2>
-      <p>Bitte beachten Sie: Wir erledigen unsere Arbeit ausschließlich ehrenamtlich, daher kann die Antwort etwas dauern. Wir bedanken uns für Ihr Verständnis.</p>
-      <div class="cta-actions">
-        <a class="btn btn-primary btn-lg" href="kontakt.html">Zum Kontaktformular</a>
-        <a class="btn btn-ghost-dark btn-lg" href="ueber-uns.html">Mehr über uns</a>
-      </div>
+  <section class="op-jahre mw-weg">
+    <div class="container op-grid">
+      <div class="op-seite"><h2 class="v2-words" data-words>In drei Schritten dabei</h2>
+        <figure class="v2-flyin" data-flyin><img src="assets/img/mitglied/tisch.webp" alt="Zwei Mitglieder im roten Vereinshemd sitzen am Empfangstisch" loading="lazy" width="1024" height="768"></figure></div>
+      <ol class="op-liste"><li><b aria-hidden="true">1</b><div><h3>Melde dich</h3><p>Schreib uns eine E-Mail an <a href="mailto:millener.oldtimer.verein@web.de?subject=Mitglied%20werden">millener.oldtimer.verein@web.de</a>.</p></div></li><li><b aria-hidden="true">2</b><div><h3>Lern uns kennen</h3><p>Komm zu einem Termin oder Treffen. Dort erklären wir dir, wie die Aufnahme läuft.</p></div></li><li><b aria-hidden="true">3</b><div><h3>Sei dabei</h3><p>Nach der Aufnahme gehörst du zu uns, bei allen Terminen und Treffen.</p></div></li></ol>
+    </div>
+  </section>
+
+  <section class="bg-parade">
+    <div class="container"><span class="eyebrow">Bilder aus dem Vereinsleben</span><h2 class="v2-words" data-words>So sind wir</h2></div>
+    <div data-lauf>
+      <div class="bg-reihe"><figure><img src="assets/img/mitglied/p-14.webp" alt="" loading="lazy" width="1024" height="768"><figcaption>Auf der Wiese dabei</figcaption></figure><figure><img src="assets/img/mitglied/p-382.webp" alt="" loading="lazy" width="1024" height="768"><figcaption>Feiern in der Werkstatt</figcaption></figure><figure><img src="assets/img/mitglied/p-24.webp" alt="" loading="lazy" width="1024" height="768"><figcaption>Schatten unterm Zelt</figcaption></figure><figure><img src="assets/img/mitglied/p-169.webp" alt="" loading="lazy" width="1024" height="768"><figcaption>Umzug mit der Familie</figcaption></figure><figure><img src="assets/img/mitglied/p-31.webp" alt="" loading="lazy" width="1024" height="768"><figcaption>Pause am langen Tisch</figcaption></figure></div>
+      <div class="bg-reihe"><figure><img src="assets/img/mitglied/p-16.webp" alt="" loading="lazy" width="1024" height="768"><figcaption>Unterwegs mit Festwagen</figcaption></figure><figure><img src="assets/img/mitglied/p-447.webp" alt="" loading="lazy" width="1024" height="768"><figcaption>Waffeln für alle</figcaption></figure><figure><img src="assets/img/mitglied/p-363.webp" alt="" loading="lazy" width="1024" height="768"><figcaption>Ausflug mit dem Bus</figcaption></figure><figure><img src="assets/img/mitglied/p-454.webp" alt="" loading="lazy" width="1024" height="768"><figcaption>Zuschauen und lernen</figcaption></figure><figure><img src="assets/img/mitglied/p-431.webp" alt="" loading="lazy" width="1024" height="768"><figcaption>Am Kaffeestand</figcaption></figure></div>
+    </div>
+  </section>
+
+  <section class="v2-finale op-schluss mw-ende" id="mitmachen" data-scene>
+    <div class="v2-finale-media" aria-hidden="true"><img src="assets/img/mitglied/schluss.webp" alt="" loading="lazy" data-speed="0.18"></div>
+    <div class="container cta-inner v2-finale-inner">
+      <h2 class="v2-words" data-words>Einer mehr passt immer</h2>
+      <p class="reveal" data-reveal>Schreib uns einfach. Wir arbeiten alle ehrenamtlich, deshalb kann die Antwort etwas dauern.</p>
+      <div class="cta-actions reveal" data-reveal><a class="btn btn-primary btn-lg v2-magnet" href="mailto:millener.oldtimer.verein@web.de?subject=Mitglied%20werden">E-Mail schreiben</a><a class="btn btn-ghost-dark btn-lg v2-magnet" href="ueber-uns.html">Mehr über uns</a></div>
     </div>
   </section>
 
@@ -241,5 +239,7 @@
 <script src="js/vendor/lenis.min.js" defer></script>
 <script src="js/main.js"></script>
 <script src="js/v2.js" defer></script>
+<script src="js/birgden.js" defer></script>
+<script src="js/oape.js" defer></script>
 </body>
 </html>
