@@ -22,7 +22,7 @@
 .bg-zitat footer{margin-top:14px;color:var(--ink);font-weight:600}
 
 .v2-motion .bg-sehen,.v2-motion.v2-wide .bg-sehen{margin-top:0}
-.bg-sehen{padding-top:90px;overflow-x:clip}
+.bg-sehen{position:relative;z-index:2;background:var(--cream);padding-top:90px;overflow-x:clip}
 .bg-sehen img,.bg-weit figure img{height:auto}
 .op-schluss .v2-finale-media img{object-position:50% 50%}
 
@@ -49,7 +49,7 @@ html:not(.v2-motion) .bg-reihe{transform:none;width:auto;max-width:var(--contain
   .bg-hero .op-bild{--w:150vh;left:calc(50vw - var(--w)*.6);bottom:-1vh}
   .bg-hero .v2-hero-scrim{background:linear-gradient(rgba(24,15,9,.9),rgba(24,15,9,.66) 38%,rgba(24,15,9,0) 66%)}
   .bg-star .bg-kopf{grid-template-columns:minmax(0,1fr);gap:16px}.bg-star p{font-size:1.1rem}
-  .bg-gespann{width:112vw;margin-left:-3vw;margin-top:26px}
+  .bg-gespann{width:98vw;margin-top:26px}
   .bg-zitat{padding:0 20px;margin-top:26px}.bg-zitat p{font-size:1.4rem}
   .bg-weit .container{grid-template-columns:minmax(0,1fr);gap:34px}.bg-weit::after{background:rgba(24,15,9,.66)}
   .bg-weit figure{width:88%}
