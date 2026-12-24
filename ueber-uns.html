@@ -23,9 +23,13 @@
 
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/v2.css">
+<link rel="stylesheet" href="css/oape.css">
+<link rel="stylesheet" href="css/birgden.css">
+<link rel="stylesheet" href="css/mitglied.css">
+<link rel="stylesheet" href="css/verein.css">
 <script>(function(d){if(!matchMedia("(prefers-reduced-motion: reduce)").matches)d.classList.add("v2-motion");if(innerWidth>=900)d.classList.add("v2-wide")})(document.documentElement)</script>
 </head>
-<body class="v2">
+<body class="v2 v2-home">
 
 <a class="skip-link" href="#main">Zum Inhalt springen</a>
 
@@ -83,120 +87,87 @@
 
 <main id="main">
 
-  <section class="page-hero">
-    <picture>
-      <source media="(max-width: 640px)" srcset="assets/img/mobil-ueber-uns.jpg" width="237" height="437">
-      <img class="page-hero-photo" src="assets/img/banner-ueber-uns.jpg" alt="Roter Oldtimer-Traktor in einer alten Holzscheune mit Werkbank und Werkzeugwand, Licht fällt durch das Scheunentor" width="1493" height="640" fetchpriority="high" decoding="async">
-    </picture>
+  <!-- Einstieg: der echte Ford der Feuerwehr Millen, wegen dem der Verein gegründet wurde -->
+  <section class="v2-hero op-hero vn-hero" data-scene="hero">
+    <div class="v2-hero-sticky">
+      <div class="v2-hero-stage" aria-hidden="true">
+        <img class="vn-foto" src="assets/img/verein/ford.webp" alt="" width="1600" height="1200" fetchpriority="high">
+        <div class="v2-hero-scrim"></div>
+        <canvas class="v2-dust" id="v2Dust"></canvas>
+      </div>
+      <span class="sr-only">Rotes Feuerwehrauto Ford Transit Taunus von 1963 mit der Aufschrift Freiwillige Feuerwehr Millen</span>
+      <div class="v2-hero-content container">
+        <h1 class="v2-split">Mit ihm fing alles&nbsp;an</h1>
+        <p class="hero-lede v2-in" style="--d:.5s">Ein altes Feuerwehrauto, sechs Freunde und eine gute Idee.</p>
+        <div class="hero-actions v2-in" style="--d:.65s"><a class="btn btn-primary btn-lg v2-magnet" href="#geschichte">Unsere Geschichte</a></div>
+      </div>
+      <div class="v2-fog" aria-hidden="true"></div>
+      <a class="v2-scroll-cue" href="#geschichte" aria-label="Zum Inhalt scrollen"><span></span></a>
+    </div>
+  </section>
+
+  <section class="v2-about bg-star mw-wir vn-wir">
+    <div class="container bg-kopf" id="geschichte">
+      <h2 class="v2-words" data-words>Wer soll das reparieren?</h2>
+      <p>2003 hat das Auto der Feuerwehr Millen mehrere Mängel, und keiner weiß, wer die Reparatur bezahlen soll. So kommt die Idee, einen Oldtimerverein zu gründen.</p>
+    </div>
+    <figure data-lauf class="mw-gruppe"><img src="assets/img/verein/tuer.webp" alt="Das rote Feuerwehrauto von der Seite, auf der Tür steht Freiw. Feuerwehr Millen" width="2310" height="1536"><figcaption>Ford Transit Taunus, Baujahr 1963</figcaption></figure>
+  </section>
+
+  <section class="op-jahre vn-jahre">
+    <div class="container op-grid">
+      <div class="op-seite"><h2 class="v2-words" data-words>Aus sechs wurden 105</h2>
+        <figure class="v2-flyin" data-flyin><img src="assets/img/verein/mauer.webp" alt="Der Ford, ein Anhänger und ein großes MAN-Feuerwehrauto stehen auf einer Wiese, davor ein Mitglied im roten Hemd" loading="lazy" width="1500" height="997"></figure></div>
+      <ol class="op-liste"><li><b>1963</b><p>Der Ford Transit Taunus wird gebaut. Er fährt für die Freiwillige Feuerwehr Millen.</p></li><li><b>2003</b><p>Am 1. August gründen Markus Backus, Erich Hacken, Thomas Backus, Roy Gerads, Peter Lipperts und Jennifer Schuricht den Verein. Sie schreiben die Satzung und sind der erste Vorstand.</p></li><li><b>2008</b><p>Ein zweiter Ford Transit kommt dazu, Baujahr 1978. Vorher gehörte er einer Werksfeuerwehr in Velbert.</p></li><li><b>Heute</b><p>Wir sind 105 Mitglieder aus dem ganzen Kreis Heinsberg. Die Beiträge und das Dorffest Oape Poarte bezahlen die Reparaturen am alten Ford.</p></li></ol>
+    </div>
+  </section>
+
+  <section class="section op-dich bg-sehen">
     <div class="container">
-      <p class="breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span class="current">Über uns</span></p>
-      <h1>Über uns</h1>
-      <p class="page-lede">Wie aus der Reparaturrechnung eines alten Feuerwehrautos ein Verein mit 105 Mitgliedern wurde — und wer heute dafür sorgt, dass der Millener Oldtimer Verein läuft.</p>
-    </div>
-  </section>
-
-  <div class="tread-divider" role="presentation">
-    <svg viewBox="0 0 240 24" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <pattern id="tread2" width="24" height="24" patternUnits="userSpaceOnUse">
-          <rect width="24" height="24" fill="var(--cream)"/>
-          <path d="M0,24 L12,4 L24,24 Z" fill="var(--anthracite)"/>
-        </pattern>
-      </defs>
-      <rect width="240" height="24" fill="url(#tread2)"/>
-    </svg>
-  </div>
-
-  <section class="section" id="geschichte">
-    <div class="container about-grid">
-      <div class="about-copy">
-        <span class="eyebrow reveal" data-reveal>Unsere Geschichte</span>
-        <h2 class="reveal" data-reveal>Aus einer Reparaturrechnung wurde eine Vereinsidee.</h2>
-        <div class="prose">
-          <p class="reveal" data-reveal>2003 stand die Freiwillige Feuerwehr Millen vor der Reparatur ihres betagten Ford&nbsp;Transit, Baujahr 1963. Aus der Frage, was mit einem solchen Fahrzeug sinnvoll geschieht, entstand unter ein paar Freunden die Idee, einen eigenen Oldtimerverein zu gründen. Am 1.&nbsp;August 2003 setzten Markus Backus, Erich Hacken, Thomas Backus, Roy Gerads, Peter Lipperts und Jennifer Schuricht die Satzung auf — der Millener Oldtimer Verein war geboren.</p>
-          <p class="reveal" data-reveal>Was als kleine Runde von sechs Gründungsmitgliedern begann, ist heute eine fröhliche Gemeinschaft von 105&nbsp;Mitgliedern aus dem gesamten Kreis Heinsberg. Zwischen Deutz, Hanomag, Fahr, Güldner, Eicher und MAN auf der einen und Büssing, MAN und Unimog auf der anderen Seite dreht sich bei uns alles um Trecker und Nutzfahrzeuge mit Geschichte.</p>
-          <p class="reveal" data-reveal>Wir restaurieren, pflegen und bewegen unsere Fahrzeuge — und zeigen sie bei Treffen in der ganzen Euregio, von Selfkant-Millen über Sittard bis nach Gangelt-Birgden. Gleichzeitig organisieren wir eigene Veranstaltungen wie den Selfkant-Tag &amp; Dresch-Tag, das Nutzfahrzeugtreffen in Birgden und beteiligen uns an der „Oape Poarte" in Millen.</p>
-          <p class="reveal" data-reveal>All das leisten wir ausschließlich ehrenamtlich. Der Verein lebt von seinen Mitgliedern — vom Nachwuchs, der zum ersten Mal auf einem Trecker sitzt, bis zu den Schraubern, die einen Motor aus den 1920ern wieder zum Laufen bringen.</p>
+      <div class="op-schritt">
+        <div class="op-text">
+          <h2 class="v2-words" data-words>Das machen wir</h2><h3>Reparieren</h3><p>Wir bringen alte Technik wieder zum Laufen und pflegen sie. Vom Mähbalken bis zum Motor.</p>
         </div>
+        <div class="v2-flyin" data-flyin><img src="assets/img/verein/schrauben.webp" alt="Zwei Mitglieder reparieren gemeinsam ein altes Mähgerät auf einem Feldweg" loading="lazy" width="1400" height="1050"></div>
       </div>
-      <div class="about-media reveal" data-reveal>
-        <div class="about-media-frame">
-          <img src="assets/img/ueber-uns-vereinsleben.jpg" alt="Zwei Mitglieder in Millener-Oldtimer-Verein-Shirts an einem Fahr D270H" width="900" height="675" loading="lazy">
-          <span class="plate plate-on-media"><span class="plate-h">H</span>FAHR D270H</span>
+      <div class="op-schritt">
+        <div class="op-text">
+          <h3>Ausfahren</h3><p>Mit Trecker und Lkw fahren wir zu Treffen in der ganzen Region, auch über die Grenze.</p>
         </div>
+        <div class="v2-flyin" data-flyin><img src="assets/img/verein/fahren.webp" alt="Ein roter Fahr D130 mit zwei Mitgliedern im roten Hemd und einem Kind fährt durchs Dorf" loading="lazy" width="1500" height="997"></div>
+      </div>
+      <div class="op-schritt">
+        <div class="op-text">
+          <h3>Zeigen</h3><p>Bei uns kannst du sehen, wie früher auf dem Hof gearbeitet wurde. Und wir helfen gern, wenn andere Vereine uns brauchen.</p>
+        </div>
+        <div class="v2-flyin" data-flyin><img src="assets/img/verein/dreschen.webp" alt="Ein Mitglied im roten Vereinshemd steht mit der Heugabel oben auf dem Stroh" loading="lazy" width="1500" height="997"></div>
       </div>
     </div>
   </section>
 
-  <section class="section" id="vorstand" style="padding-top:0;">
+  <section class="op-jahre vn-vorstand" id="vorstand">
+    <div class="container op-grid">
+      <div class="op-seite"><h2 class="v2-words" data-words>Der Vorstand</h2>
+        <p>Diese sechs kümmern sich ehrenamtlich darum, dass der Verein läuft.</p>
+        <figure class="v2-flyin" data-flyin><img src="assets/img/verein/wiese.webp" alt="Roter Fahr-Trecker mit drei Leuten und einem alten Heuwender auf einer gemähten Wiese" loading="lazy" width="1400" height="1050"></figure></div>
+      <ul class="op-liste"><li><span>1. Vorsitzender</span><h3>Erich Hacken</h3><a href="mailto:erich.hacken@aol.com">erich.hacken@aol.com</a></li><li><span>2. Vorsitzender</span><h3>Markus Backus</h3><a href="mailto:markus.backus@freenet.de">markus.backus@freenet.de</a></li><li><span>1. Schriftführer</span><h3>Peter Lipperts</h3><a href="mailto:petersube@freenet.de">petersube@freenet.de</a></li><li><span>2. Schriftführer</span><h3>Gerrit Lipperts</h3><a href="mailto:lippertsgerrit@gmail.com">lippertsgerrit@gmail.com</a></li><li><span>1. Kassierer</span><h3>Thomas Backus</h3><a href="mailto:thomas.backus@freenet.de">thomas.backus@freenet.de</a></li><li><span>2. Kassiererin</span><h3>Nadine Pfennings</h3><a href="mailto:millener.oldtimer.verein@web.de">millener.oldtimer.verein@web.de</a></li></ul>
+    </div>
+  </section>
+
+  <section class="bg-weit vn-satzung" id="satzung" data-lauf>
+    <img src="assets/img/verein/dorf.webp" alt="" loading="lazy">
     <div class="container">
-      <div class="section-head reveal" data-reveal>
-        <span class="eyebrow">Ehrenamtlich im Einsatz</span>
-        <h2>Der Vorstand</h2>
-      </div>
-
-      <div class="vorstand-grid">
-        <div class="vorstand-card reveal" data-reveal>
-          <span class="role">1. Vorsitzender</span>
-          <h3>Erich Hacken</h3>
-          <a href="mailto:erich.hacken@aol.com">erich.hacken@aol.com</a>
-        </div>
-        <div class="vorstand-card reveal" data-reveal>
-          <span class="role">2. Vorsitzender</span>
-          <h3>Markus Backus</h3>
-          <a href="mailto:markus.backus@freenet.de">markus.backus@freenet.de</a>
-        </div>
-        <div class="vorstand-card reveal" data-reveal>
-          <span class="role">1. Schriftführer</span>
-          <h3>Peter Lipperts</h3>
-          <a href="mailto:petersube@freenet.de">petersube@freenet.de</a>
-        </div>
-        <div class="vorstand-card reveal" data-reveal>
-          <span class="role">2. Schriftführer</span>
-          <h3>Gerrit Lipperts</h3>
-          <a href="mailto:lippertsgerrit@gmail.com">lippertsgerrit@gmail.com</a>
-        </div>
-        <div class="vorstand-card reveal" data-reveal>
-          <span class="role">1. Kassierer</span>
-          <h3>Thomas Backus</h3>
-          <a href="mailto:thomas.backus@freenet.de">thomas.backus@freenet.de</a>
-        </div>
-        <div class="vorstand-card reveal" data-reveal>
-          <span class="role">2. Kassiererin</span>
-          <h3>Nadine Pfennings</h3>
-          <a href="mailto:millener.oldtimer.verein@web.de">millener.oldtimer.verein@web.de</a>
-        </div>
-      </div>
+      <div><h2>Unsere Satzung</h2><p>Darin steht, wofür der Verein da ist, wie die Mitgliedschaft läuft und was der Vorstand macht. Wir schicken sie dir gern zu.</p>
+        <a class="btn btn-primary btn-lg" href="kontakt.html#brief">Satzung anfragen</a></div>
     </div>
   </section>
 
-  <section class="section" id="satzung" style="padding-top:0;">
-    <div class="container">
-      <div class="page-grid">
-        <div class="prose">
-          <span class="eyebrow reveal" data-reveal>Grundlage unseres Vereinslebens</span>
-          <h2 class="reveal" data-reveal>Satzung</h2>
-          <p class="reveal" data-reveal>Wie jeder eingetragene Verein gibt sich der Millener Oldtimer Verein e.V. eine Satzung. Sie regelt unter anderem den Vereinszweck, die Mitgliedschaft, die Aufgaben von Vorstand und Mitgliederversammlung sowie den Umgang mit den Beiträgen — kurz: die Spielregeln unserer Gemeinschaft.</p>
-          <p class="reveal" data-reveal>Die vollständige Satzung liegt als Dokument vor. Mitglieder und alle, die sich für eine Aufnahme interessieren, erhalten sie gerne auf Anfrage über unser Kontaktformular.</p>
-          <a class="btn btn-primary reveal" data-reveal href="kontakt.html">Satzung anfragen</a>
-        </div>
-        <aside class="page-aside reveal" data-reveal>
-          <h3>Interesse an einer Mitgliedschaft?</h3>
-          <p>Wir freuen uns über jeden, der Freude an alter Landtechnik hat — vom Nachwuchs bis zum Vollblut-Schrauber.</p>
-          <a class="btn btn-primary" href="mitglied-werden.html">Mitglied werden</a>
-        </aside>
-      </div>
-    </div>
-  </section>
-
-  <section class="cta-band">
-    <div class="container cta-inner reveal" data-reveal>
-      <h2>105 Schrauber, Sammler und Geschichtenerzähler.<br>Einer mehr passt immer.</h2>
-      <p>Ob eigener Oldtimer oder einfach Freude an alter Technik: Wir sind ein ehrenamtlicher Verein und freuen uns über jeden, der mitmacht.</p>
-      <div class="cta-actions">
-        <a class="btn btn-primary btn-lg" href="mitglied-werden.html">Jetzt Mitglied werden</a>
-        <a class="btn btn-ghost-dark btn-lg" href="kontakt.html">Kontakt aufnehmen</a>
-      </div>
+  <section class="v2-finale op-schluss vn-ende" data-scene>
+    <div class="v2-finale-media" aria-hidden="true"><img src="assets/img/verein/schluss.webp" alt="" loading="lazy" data-speed="0.18"></div>
+    <div class="container cta-inner v2-finale-inner">
+      <h2 class="v2-words" data-words>Schreib die Geschichte mit uns&nbsp;weiter</h2>
+      <p class="reveal" data-reveal>Du brauchst keinen eigenen Oldtimer. Freude an alter Technik reicht.</p>
+      <div class="cta-actions reveal" data-reveal><a class="btn btn-primary btn-lg v2-magnet" href="mitglied-werden.html">Mitglied werden</a><a class="btn btn-ghost-dark btn-lg v2-magnet" href="kontakt.html">Kontakt</a></div>
     </div>
   </section>
 
@@ -270,5 +241,7 @@
 <script src="js/vendor/lenis.min.js" defer></script>
 <script src="js/main.js"></script>
 <script src="js/v2.js" defer></script>
+<script src="js/birgden.js" defer></script>
+<script src="js/oape.js" defer></script>
 </body>
 </html>
