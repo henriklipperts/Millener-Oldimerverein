@@ -23,9 +23,12 @@
 
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/v2.css">
+<link rel="stylesheet" href="css/oape.css">
+<link rel="stylesheet" href="css/birgden.css">
+<link rel="stylesheet" href="css/kontakt.css">
 <script>(function(d){if(!matchMedia("(prefers-reduced-motion: reduce)").matches)d.classList.add("v2-motion");if(innerWidth>=900)d.classList.add("v2-wide")})(document.documentElement)</script>
 </head>
-<body class="v2">
+<body class="v2 v2-home">
 
 <a class="skip-link" href="#main">Zum Inhalt springen</a>
 
@@ -83,76 +86,68 @@
 
 <main id="main">
 
-  <section class="page-hero">
-    <picture>
-      <source media="(max-width: 640px)" srcset="assets/img/mobil-kontakt.jpg" width="237" height="437">
-      <img class="page-hero-photo" src="assets/img/banner-kontakt.jpg" alt="Roter Briefkasten mit Brief an einem alten Holzzaun, im Hintergrund ein Dorf mit Kirchturm im Abendlicht" width="1493" height="640" fetchpriority="high" decoding="async">
-    </picture>
-    <div class="container">
-      <p class="breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span class="current">Kontakt</span></p>
-      <h1>Kontakt</h1>
-      <p class="page-lede">Sie haben Fragen, Wünsche oder Anregungen? Füllen Sie einfach das Kontaktformular aus — wir melden uns umgehend bei Ihnen.</p>
+  <!-- Einstieg: Briefkasten, beim Scrollen geht es näher heran -->
+  <section class="v2-hero op-hero kt-hero" data-scene="hero">
+    <div class="v2-hero-sticky">
+      <div class="v2-hero-stage" aria-hidden="true">
+        <img class="kt-foto" src="assets/img/kontakt/briefkasten.webp" alt="" width="2986" height="1280" fetchpriority="high">
+        <div class="v2-hero-scrim"></div>
+        <canvas class="v2-dust" id="v2Dust"></canvas>
+      </div>
+      <span class="sr-only">Roter Briefkasten mit Brief an einem alten Holzzaun, im Hintergrund ein Dorf mit Kirchturm im Abendlicht</span>
+      <div class="v2-hero-content container">
+        <h1 class="v2-split">Schreib uns</h1>
+        <p class="hero-lede v2-in" style="--d:.5s">Du hast eine Frage oder möchtest mitmachen? Wir freuen uns auf deine Nachricht.</p>
+        <div class="hero-actions v2-in" style="--d:.65s"><a class="btn btn-primary btn-lg v2-magnet" href="#brief">Nachricht schreiben</a></div>
+      </div>
+      <div class="v2-fog" aria-hidden="true"></div>
+      <a class="v2-scroll-cue" href="#brief" aria-label="Zum Formular scrollen"><span></span></a>
     </div>
   </section>
 
-  <div class="tread-divider" role="presentation">
-    <svg viewBox="0 0 240 24" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <pattern id="tread5" width="24" height="24" patternUnits="userSpaceOnUse">
-          <rect width="24" height="24" fill="var(--cream)"/>
-          <path d="M0,24 L12,4 L24,24 Z" fill="var(--anthracite)"/>
-        </pattern>
-      </defs>
-      <rect width="240" height="24" fill="url(#tread5)"/>
-    </svg>
-  </div>
-
-  <section class="section">
-    <div class="container">
-      <div class="page-grid">
-        <div>
-          <span class="eyebrow reveal" data-reveal>Kontaktformular</span>
-          <h2 class="reveal" data-reveal>Schreiben Sie uns</h2>
-
-          <!-- Hinweis: Formular ist rein clientseitig. Für den echten Versand muss ein Backend
-               (z.B. Formspree, eigene Serverless-Function o.ä.) an die action-URL angebunden werden. -->
-          <form class="contact-form reveal" data-reveal id="contactForm" novalidate>
-            <div class="form-row">
-              <label for="name">Name *</label>
-              <input type="text" id="name" name="name" required autocomplete="name">
-            </div>
-            <div class="form-row">
-              <label for="email">E-Mail-Adresse *</label>
-              <input type="email" id="email" name="email" required autocomplete="email">
-            </div>
-            <div class="form-row">
-              <label for="message">Nachricht *</label>
-              <textarea id="message" name="message" required></textarea>
-            </div>
-            <div class="form-row">
-              <label for="captcha" id="captchaLabel">Captcha (Spam-Schutz-Code) *</label>
-              <div class="captcha-row">
-                <span class="captcha-question" id="captchaQuestion"></span>
-                <input type="text" id="captcha" name="captcha" inputmode="numeric" required>
-              </div>
-            </div>
-            <p class="form-required">Felder, die mit * bezeichnet sind, sind Pflichtfelder.</p>
-            <div class="form-status" id="formStatus" role="status"></div>
-            <button type="submit" class="btn btn-primary btn-lg">Nachricht senden</button>
-          </form>
-        </div>
-
-        <aside class="page-aside reveal" data-reveal>
-          <h3>Hier finden Sie uns</h3>
-          <address>
-            Millener Oldtimer Verein e.V.<br>
-            52538 Selfkant-Millen<br>
-            <a href="mailto:millener.oldtimer.verein@web.de">millener.oldtimer.verein@web.de</a>
-          </address>
-          <p style="font-size:0.88rem; color:var(--ink-soft);">Bitte beachten Sie, dass wir unsere Arbeit ausschließlich ehrenamtlich erledigen. Daher kann es bei der Beantwortung von Mails und Anrufen etwas dauern. Wir bedanken uns für Ihr Verständnis.</p>
-          <a class="btn btn-primary" href="mailto:millener.oldtimer.verein@web.de">E-Mail schreiben</a>
-        </aside>
+  <!-- Formular als Brief. Es öffnet das E-Mail-Programm mit fertigem Text (js/kontakt.js) -->
+  <section class="v2-about bg-star kt-schreiben">
+    <div class="container kt-grid" id="brief" data-lauf>
+      <div class="kt-links">
+        <h2 class="v2-words" data-words>Dein Brief an&nbsp;uns</h2>
+        <p>Wir arbeiten alle ehrenamtlich. Deshalb kann unsere Antwort etwas dauern.</p>
+        <figure class="kt-winkt"><img src="assets/img/kontakt/winkt.webp" alt="Ein Mitglied im roten Vereinshemd sitzt auf einem roten Trecker und winkt" width="1172" height="960"></figure>
       </div>
+      <form class="kt-brief" id="briefForm" action="mailto:millener.oldtimer.verein@web.de" method="post" enctype="text/plain">
+        <div class="kt-kopf" aria-hidden="true"><span>An den<br>Millener Oldtimer Verein<br>52538 Selfkant-Millen</span><img src="assets/img/mitglied/ausfahren.webp" alt="" width="1024" height="768" loading="lazy"></div>
+        <fieldset><legend>Worum geht es?</legend>
+          <div class="kt-wahl"><label><input type="radio" name="Thema" value="Ich habe eine Frage" checked><span>Ich habe eine Frage</span></label><label><input type="radio" name="Thema" value="Ich möchte Mitglied werden"><span>Ich möchte Mitglied werden</span></label><label><input type="radio" name="Thema" value="Es geht um einen Termin"><span>Es geht um einen Termin</span></label><label><input type="radio" name="Thema" value="Etwas anderes"><span>Etwas anderes</span></label></div></fieldset>
+        <label class="kt-feld"><span>Dein Name</span><input type="text" name="Name" required autocomplete="name" maxlength="80"></label>
+        <label class="kt-feld"><span>Deine Nachricht</span><textarea name="Nachricht" required rows="4" maxlength="1200"></textarea></label>
+        <button type="submit" class="btn btn-primary btn-lg">E-Mail öffnen</button>
+        <p class="kt-hinweis">Dein E-Mail-Programm öffnet sich mit dem fertigen Text. Dort tippst du nur noch auf Senden.</p>
+        <div class="kt-hilfe" role="status" hidden></div>
+      </form>
+    </div>
+  </section>
+
+  <section class="bg-weit kt-ort" data-lauf>
+    <img src="assets/img/kontakt/millen.webp" alt="Drei alte Trecker stehen vor einem Backsteinhof an der gepflasterten Dorfstraße in Millen" loading="lazy" width="2310" height="1536">
+    <div class="container">
+      <div><h2>Hier sind wir zu&nbsp;Hause</h2>
+        <address>Millener Oldtimer Verein e.V.<br>52538 Selfkant-Millen<br><a href="mailto:millener.oldtimer.verein@web.de">millener.oldtimer.verein@web.de</a></address>
+        <a class="btn btn-primary btn-lg" href="https://www.openstreetmap.org/search?query=Millen%2C%2052538%20Selfkant" target="_blank" rel="noopener">Auf der Karte ansehen</a></div>
+    </div>
+  </section>
+
+  <section class="op-jahre kt-wege">
+    <div class="container">
+      <h2 class="v2-words" data-words>Vielleicht hilft dir das&nbsp;schon</h2>
+      <ul class="op-liste"><li><a href="mitglied-werden.html"><h3>Mitglied werden</h3><p>So läuft die Aufnahme bei uns.</p><i aria-hidden="true"></i></a></li><li><a href="termine.html"><h3>Termine</h3><p>Alle Treffen und Ausfahrten auf einen Blick.</p><i aria-hidden="true"></i></a></li><li><a href="oape-poarte.html"><h3>Oape Poarte</h3><p>Alles zu unserem Fest der offenen Höfe in Millen.</p><i aria-hidden="true"></i></a></li><li><a href="galerie-ausfluege.html"><h3>Galerie</h3><p>Fotos von 2012 bis 2025.</p><i aria-hidden="true"></i></a></li></ul>
+    </div>
+  </section>
+
+  <section class="v2-finale op-schluss kt-ende" data-scene>
+    <div class="v2-finale-media" aria-hidden="true"><img src="assets/img/kontakt/schluss.webp" alt="" loading="lazy" data-speed="0.18"></div>
+    <div class="container cta-inner v2-finale-inner">
+      <h2 class="v2-words" data-words>Oder sprich uns einfach&nbsp;an</h2>
+      <p class="reveal" data-reveal>Bei unseren Treffen erkennst du uns an den roten Hemden.</p>
+      <div class="cta-actions reveal" data-reveal><a class="btn btn-primary btn-lg v2-magnet" href="termine.html">Zu den Terminen</a><a class="btn btn-ghost-dark btn-lg v2-magnet" href="#brief">Nachricht schreiben</a></div>
     </div>
   </section>
 
@@ -226,5 +221,8 @@
 <script src="js/vendor/lenis.min.js" defer></script>
 <script src="js/main.js"></script>
 <script src="js/v2.js" defer></script>
+<script src="js/birgden.js" defer></script>
+<script src="js/oape.js" defer></script>
+<script src="js/kontakt.js" defer></script>
 </body>
 </html>
