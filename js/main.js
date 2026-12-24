@@ -143,47 +143,6 @@
     revealEls.forEach(el => el.classList.add('is-visible'));
   }
 
-  /* Contact form: math captcha + client-side validation.
-     No backend is wired up yet — hook the fetch() call below up to a real
-     endpoint (e.g. Formspree or a serverless function) before going live. */
-  const contactForm = document.getElementById('contactForm');
-  if (contactForm) {
-    const captchaQuestion = document.getElementById('captchaQuestion');
-    const captchaInput = document.getElementById('captcha');
-    const statusEl = document.getElementById('formStatus');
-    let captchaAnswer;
-
-    const newCaptcha = () => {
-      const a = 1 + Math.floor(Math.random() * 9);
-      const b = 1 + Math.floor(Math.random() * 9);
-      captchaAnswer = a + b;
-      captchaQuestion.textContent = `${a} + ${b} =`;
-      captchaInput.value = '';
-    };
-    newCaptcha();
-
-    contactForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      statusEl.className = 'form-status';
-
-      if (!contactForm.checkValidity()) {
-        contactForm.reportValidity();
-        return;
-      }
-      if (parseInt(captchaInput.value, 10) !== captchaAnswer) {
-        statusEl.textContent = 'Der Captcha-Code stimmt nicht. Bitte versuchen Sie es erneut.';
-        statusEl.classList.add('is-error');
-        newCaptcha();
-        return;
-      }
-
-      statusEl.textContent = 'Ihre Nachricht wurde erfolgreich versendet. Wir melden uns so bald wie möglich.';
-      statusEl.classList.add('is-success');
-      contactForm.reset();
-      newCaptcha();
-    });
-  }
-
   /* Lightbox for [data-lightbox] gallery links */
   const lightboxLinks = document.querySelectorAll('[data-lightbox]');
   if (lightboxLinks.length) {
