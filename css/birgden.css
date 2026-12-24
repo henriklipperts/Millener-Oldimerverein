@@ -1,0 +1,70 @@
+/* Birgden: baut auf css/v2.css und css/oape.css auf. Ablauf in js/birgden.js (--p je Abschnitt).
+   Außer dem Einstieg wird nichts festgehalten, alles läuft im normalen Scrolltempo mit. */
+.v2-motion .bg-hero{height:240vh}
+.bg-hero .op-bild{--w:max(108vw,156vh);left:min(0px,calc(66vw - var(--w)*.6));bottom:-1vh}
+.op-bild .bg-t{--d:.9;left:14.141%;top:51.67%;width:81.313%;transform-origin:52% 100%}
+.bg-hero .op-licht{opacity:calc(.35 + var(--hp,0)*.3)}
+.bg-hero .v2-hero-scrim{background:linear-gradient(90deg,rgba(24,15,9,.88),rgba(24,15,9,.6) 38%,rgba(24,15,9,.05) 68%),linear-gradient(rgba(24,15,9,.45),transparent 25%)}
+
+/* Der Büssing fährt mit seinen zwei Anhängern herein */
+.v2-motion .bg-star{margin-top:-85vh}
+.bg-star{padding:40px 0 30px;overflow-x:clip}
+.bg-star .bg-kopf{display:grid;grid-template-columns:6fr 5fr;gap:60px;align-items:end}
+.bg-star h2,.bg-parade h2{font-size:clamp(2.6rem,5vw,5rem);line-height:1.02;letter-spacing:-.015em}
+.bg-star p{color:var(--ink);font-size:1.2rem;line-height:1.55;max-width:40ch}
+.bg-gespann{position:relative;width:min(1180px,94vw);margin:10px auto 0;transform:translate3d(calc(var(--r,0)*62vw),calc(var(--r,0)*-7vw),0) scale(calc(1 - var(--r,0)*.42));transform-origin:60% 60%;will-change:transform}
+.bg-gespann img{position:relative;display:block;width:100%;height:auto}
+.bg-gespann::before,.bg-gespann::after{content:"";position:absolute;border-radius:50%;background:rgba(43,30,20,.5);filter:blur(16px)}
+.bg-gespann::before{left:8%;bottom:-1%;width:42%;height:9%}
+.bg-gespann::after{left:42%;bottom:22%;width:57%;height:10%;rotate:-7deg}
+.bg-zitat{margin:34px auto 0;max-width:900px;text-align:center}
+.bg-zitat p{max-width:none;font:500 clamp(1.5rem,2.5vw,2.2rem)/1.3 var(--font-display)}
+.bg-zitat footer{margin-top:14px;color:var(--ink);font-weight:600}
+
+.v2-motion .bg-sehen,.v2-motion.v2-wide .bg-sehen{margin-top:0}
+.bg-sehen{padding-top:90px;overflow-x:clip}
+.bg-sehen img,.bg-weit figure img{height:auto}
+.op-schluss .v2-finale-media img{object-position:50% 50%}
+
+/* Foto wächst beim Vorbeiscrollen auf volle Breite */
+.bg-weit{position:relative;display:flex;align-items:center;min-height:min(100vh,900px);min-height:min(100svh,900px);padding:90px 0;overflow:clip;clip-path:inset(calc(var(--r,0)*8%) calc(var(--r,0)*16%) round calc(var(--r,0)*24px))}
+.bg-weit>img{position:absolute;inset:-12% 0;width:100%;height:124%;object-fit:cover;transform:translate3d(0,calc((var(--p,.5) - .5)*-18%),0)}
+.bg-weit::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(24,15,9,.86),rgba(24,15,9,.55) 50%,rgba(24,15,9,.25))}
+.bg-weit .container{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center;width:100%}
+.bg-weit h2{color:#fff8ea;font-size:clamp(2.6rem,5vw,5rem);line-height:1.02;letter-spacing:-.015em}
+.bg-weit p{margin-top:16px;color:#f0e4cf;font-size:1.2rem;max-width:34ch}
+.bg-weit figure img{width:100%;border:7px solid var(--cream-soft);border-radius:18px;rotate:2.5deg;box-shadow:0 30px 60px rgba(0,0,0,.4)}
+
+/* Parade: zwei Reihen fahren beim Scrollen aneinander vorbei */
+.bg-parade{padding:100px 0 60px;background:var(--cream);overflow:clip}
+.bg-reihe{display:flex;gap:22px;width:max-content;margin-top:34px;will-change:transform;transform:translate3d(calc(var(--p,.5)*-46vw + 4vw),0,0)}
+.bg-reihe+.bg-reihe{margin-top:22px;transform:translate3d(calc(var(--p,.5)*46vw - 62vw),0,0)}
+.bg-reihe figure{position:relative;margin:0;width:clamp(250px,30vw,440px);flex:none}
+.bg-reihe img{display:block;width:100%;height:auto;aspect-ratio:1.5;object-fit:cover;border-radius:18px;box-shadow:var(--shadow-card)}
+.bg-reihe figcaption{position:absolute;left:14px;bottom:14px;padding:7px 12px;border-radius:var(--radius-plate);background:var(--cream-soft);color:var(--ink);font-weight:600;line-height:1.2}
+html:not(.v2-motion) .bg-reihe{transform:none;width:auto;max-width:var(--container,1200px);margin-inline:auto;flex-wrap:wrap;padding:0 20px}
+
+@media(max-width:899px){
+  .v2-motion .bg-hero{height:235vh}
+  .bg-hero .op-bild{--w:150vh;left:calc(50vw - var(--w)*.6);bottom:-1vh}
+  .bg-hero .v2-hero-scrim{background:linear-gradient(rgba(24,15,9,.9),rgba(24,15,9,.66) 38%,rgba(24,15,9,0) 66%)}
+  .bg-star .bg-kopf{grid-template-columns:minmax(0,1fr);gap:16px}.bg-star p{font-size:1.1rem}
+  .bg-gespann{width:112vw;margin-left:-3vw;margin-top:26px}
+  .bg-zitat{padding:0 20px;margin-top:26px}.bg-zitat p{font-size:1.4rem}
+  .bg-weit .container{grid-template-columns:minmax(0,1fr);gap:34px}.bg-weit::after{background:rgba(24,15,9,.66)}
+  .bg-weit figure{width:88%}
+  .bg-reihe figure{width:260px}
+  .op-schluss .v2-finale-media img{object-position:88% 50%}
+  .bg-sehen{padding-top:60px}
+  .bg-parade{padding:70px 0 40px}
+  .bg-reihe{transform:translate3d(calc(var(--p,.5)*-170vw + 24vw),0,0)}
+  .bg-reihe+.bg-reihe{transform:translate3d(calc(var(--p,.5)*170vw - 260vw),0,0)}
+}
+@media(max-height:520px) and (orientation:landscape){
+  .bg-hero .op-bild{--w:122vw;left:0;bottom:-4vh}
+  .bg-hero .v2-hero-scrim{background:linear-gradient(90deg,rgba(24,15,9,.88),rgba(24,15,9,.55) 45%,transparent 72%)}
+  .bg-star .bg-kopf,.bg-weit .container{grid-template-columns:1fr 1fr}
+  .bg-gespann{width:88vw;margin-inline:auto}
+  .bg-reihe{transform:translate3d(calc(var(--p,.5)*-58vw + 2vw),0,0)}
+  .bg-reihe+.bg-reihe{transform:translate3d(calc(var(--p,.5)*58vw - 58vw),0,0)}
+}

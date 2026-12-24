@@ -1,7 +1,7 @@
 /* Oape Poarte: ergänzt js/v2.js um den Countdown und die Jahresliste. */
 {
 const tage = Math.ceil((new Date('2027-09-12T00:00:00+02:00') - Date.now()) / 864e5), pille = document.querySelector('.op-tage');
-if (tage > 0) pille.textContent = tage === 1 ? 'Morgen' : `in ${tage} Tagen`; else pille.hidden = true;
+if (!pille); else if (tage > 0) pille.textContent = tage === 1 ? 'Morgen' : `in ${tage} Tagen`; else pille.hidden = true;
 
 if (document.documentElement.classList.contains('v2-motion')) {
   const zeilen = [...document.querySelectorAll('.op-liste li')];
