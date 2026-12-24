@@ -23,6 +23,10 @@
 
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/v2.css">
+<link rel="stylesheet" href="css/oape.css">
+<link rel="stylesheet" href="css/start.css">
+<link rel="stylesheet" href="css/recht.css">
+<link rel="stylesheet" href="css/neues.css">
 <script>(function(d){if(!matchMedia("(prefers-reduced-motion: reduce)").matches)d.classList.add("v2-motion");if(innerWidth>=900)d.classList.add("v2-wide")})(document.documentElement)</script>
 </head>
 <body class="v2">
@@ -83,24 +87,49 @@
 
 <main id="main">
 
-  <section class="page-hero" style="padding-bottom:40px;">
+  <section class="page-hero has-photo re-kopf nw-kopf">
+    <img class="page-hero-photo" src="assets/img/verein/schluss.webp" alt="">
+    <div class="container"><h1>Aktuelle Neuigkeiten</h1><p>Was sich bei uns im Verein gerade tut.</p></div>
+  </section>
+
+  <section class="nw-liste">
     <div class="container">
-      <p class="breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span class="current">Aktuelle Neuigkeiten</span></p>
-      <h1>Aktuelle Neuigkeiten</h1>
+
+      <!-- Wichtigste Meldung, groß -->
+      <article class="nw-gross">
+        <a class="st-bild v2-flyin" data-flyin href="oape-poarte.html" tabindex="-1" aria-hidden="true"><img src="assets/img/oape/torbogen.webp" alt="" width="1800" height="1197"></a>
+        <div>
+          <span class="nw-art" style="margin-top:0">Termin</span>
+          <h2>Oape Poarte kommt zurück</h2>
+          <p>Am 12.&nbsp;September&nbsp;2027 macht Millen wieder seine Tore auf. Unser Oldtimertreffen ist mitten im Dorf dabei. Merk dir den Sonntag schon mal vor.</p>
+          <a class="btn btn-primary btn-lg" href="oape-poarte.html">Mehr zu Oape Poarte</a>
+        </div>
+      </article>
+
+      <!-- Weitere Meldungen, neueste zuerst -->
+      <div class="st-gitter">
+        <a class="st-weg nw-meldung" href="index.html">
+          <span class="st-bild v2-flyin" data-flyin><img src="assets/img/neues/ford.webp" alt="Der rote Ford Transit von 1963 auf einem Stoppelfeld im Abendlicht" width="1800" height="1200" loading="lazy"></span>
+          <time datetime="2026-12">Dezember 2026</time>
+          <h3>Unsere Website ist neu<span aria-hidden="true"> →</span></h3>
+          <p>Alle Seiten sind frisch gebaut. Vorneweg fährt der alte Ford der Millener Feuerwehr, mit dem 2003 alles anfing.</p>
+        </a>
+        <a class="st-weg nw-meldung" href="galerie-ausfluege.html">
+          <span class="st-bild v2-flyin" data-flyin><img src="assets/img/verein/wiese.webp" alt="Drei Mitglieder auf einem roten Trecker mit Anbaugerät auf der Wiese" width="1400" height="1050" loading="lazy"></span>
+          <time datetime="2026-12">Dezember 2026</time>
+          <h3>69 Fotos in der Galerie<span aria-hidden="true"> →</span></h3>
+          <p>Bilder von 2012 bis 2025, sortiert nach Jahren. Vielleicht bist du auch drauf.</p>
+        </a>
+      </div>
     </div>
   </section>
 
-  <section class="section" style="padding-top:56px;">
-    <div class="container" style="max-width:700px;">
-      <div class="empty-state reveal" data-reveal>
-        <span class="eyebrow" style="text-align:center;">Gerade nichts Neues</span>
-        <h2>Hier ist aktuell noch Platz für die nächste Meldung.</h2>
-        <p>Neuigkeiten aus dem Verein tragen wir hier ein, sobald es etwas zu berichten gibt. Bis dahin lohnt sich ein Blick in unseren Terminkalender oder die Galerie.</p>
-        <div class="cta-actions" style="justify-content:center;">
-          <a class="btn btn-primary" href="termine.html">Zu den Terminen</a>
-          <a class="btn btn-ghost" style="color:var(--terracotta-dark); border-color:var(--line);" href="galerie-ausfluege.html">Zur Galerie</a>
-        </div>
-      </div>
+  <section class="v2-finale op-schluss st-ende" data-scene>
+    <div class="v2-finale-media" aria-hidden="true"><img src="assets/img/mitglied/gruppe.webp" alt="" loading="lazy" data-speed="0.18"></div>
+    <div class="container cta-inner v2-finale-inner">
+      <h2 class="v2-words" data-words>Hast du etwas zu&nbsp;erzählen?</h2>
+      <p class="reveal" data-reveal>Schick uns ein paar Zeilen und ein Foto. Dann steht es vielleicht bald hier.</p>
+      <div class="cta-actions reveal" data-reveal><a class="btn btn-primary btn-lg v2-magnet" href="kontakt.html">Schreib uns</a><a class="btn btn-ghost-dark btn-lg v2-magnet" href="termine.html">Alle Termine</a></div>
     </div>
   </section>
 
@@ -111,12 +140,6 @@
     <div class="footer-brand">
       <span class="brand-badge">MOV</span>
       <p class="footer-tagline">Millener Oldtimer Verein e.V.<br>Selfkant-Millen · Kreis Heinsberg</p>
-      <div class="footer-social">
-        <!-- TODO: echten Facebook-Link ergänzen -->
-        <a href="#" class="social-link" aria-label="Facebook" aria-disabled="true">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M13.5 21v-7.5h2.5l.5-3h-3V8.5c0-.86.24-1.5 1.53-1.5H16.5V4.3c-.26-.04-1.15-.11-2.19-.11-2.17 0-3.66 1.32-3.66 3.75V10.5H8v3h2.65V21h2.85z"/></svg>
-        </a>
-      </div>
     </div>
 
     <nav class="footer-col" aria-label="Verein">
@@ -132,7 +155,7 @@
     <nav class="footer-col" aria-label="Termine & Events">
       <h3>Termine &amp; Events</h3>
       <ul>
-        <li><a href="termine.html">Termine 2026</a></li>
+        <li><a href="termine.html">Termine</a></li>
         <li><a href="selfkant-tag-dresch-tag.html">Selfkant-Tag / Dresch-Tag</a></li>
         <li><a href="oape-poarte.html">Oape Poarte</a></li>
         <li><a href="nutzfahrzeugtreffen-birgden.html">Nutzfahrzeugtreffen Birgden</a></li>
