@@ -1,0 +1,84 @@
+/* Galerie: baut auf css/v2.css, css/oape.css und css/birgden.css auf. --r kommt aus js/birgden.js, --q je Foto aus js/galerie.js. */
+.v2-motion .gl-hero{height:235vh}
+.gl-tisch{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(calc(1.02 + var(--hp,0)*.12))}
+.gl-hero .v2-hero-scrim{background:linear-gradient(90deg,rgba(24,15,9,.82),rgba(24,15,9,.5) 40%,rgba(24,15,9,.12) 70%),linear-gradient(rgba(24,15,9,.6),transparent 22%)}
+.gl-foto{position:absolute;left:var(--l);top:var(--t);width:var(--w);height:auto;aspect-ratio:4/3;object-fit:cover;border:clamp(5px,.7vw,11px) solid #fbf7ee;border-radius:3px;box-shadow:0 14px 34px rgba(15,8,3,.55);will-change:transform;
+  transform:translate3d(calc(var(--hp,0)*var(--x) + var(--mx,0)*var(--m)*1px),calc(var(--hp,0)*var(--y)),0) rotate(calc(var(--a) + var(--hp,0)*var(--a)*2)) scale(calc(1 + var(--hp,0)*.45))}
+.gl-f1{--l:46.5%;--t:14%;--w:20vw;--a:-6deg;--x:-26vw;--y:-34vh;--m:-6}
+.gl-f2{--l:70%;--t:12.5%;--w:24vw;--a:4deg;--x:20vw;--y:-38vh;--m:-8}
+.gl-f3{--l:45%;--t:58%;--w:20vw;--a:4deg;--x:-28vw;--y:34vh;--m:-7}
+.gl-f4{--l:77.5%;--t:53%;--w:19.5vw;--a:6deg;--x:26vw;--y:22vh;--m:-10}
+.gl-f5{--l:62%;--t:69%;--w:16.5vw;--a:-5deg;--x:6vw;--y:44vh;--m:-5}
+.gl-f6{--l:59.5%;--t:33%;--w:23vw;--a:-2deg;--x:0vw;--y:-4vh;--m:-14}
+
+.gl-alle{padding-top:20px}
+.v2-motion .gl-alle{margin-top:-85vh}
+.gl-jahre{position:sticky;top:calc(var(--header-h) + 10px);z-index:20;display:flex;justify-content:center;padding:0 14px;pointer-events:none}
+.gl-jahre div{display:flex;gap:2px;max-width:100%;overflow-x:auto;scrollbar-width:none;padding:5px;border-radius:999px;background:var(--cream-soft);box-shadow:0 10px 30px rgba(43,30,20,.2);pointer-events:auto}
+.gl-jahre div::-webkit-scrollbar{display:none}
+.gl-jahre a{flex:none;padding:9px 15px;border-radius:999px;color:var(--ink);font-weight:600;line-height:1.3;text-decoration:none;transition:background .25s,color .25s}
+.gl-jahre a:hover{background:rgba(43,30,20,.08)}
+.gl-jahre a[aria-current]{background:var(--terracotta);color:#fff8ea}
+
+.gl-abschnitt{padding:80px 0 40px;overflow-x:clip;scroll-margin-top:30px}
+.gl-kopf{display:grid;grid-template-columns:auto 1fr;gap:20px 60px;align-items:end;margin-bottom:40px}
+.gl-zahl{margin:0;font:600 clamp(6rem,17vw,15.5rem)/.8 var(--font-display);letter-spacing:-.045em;color:var(--terracotta);font-variant-numeric:lining-nums}
+.gl-kopf .gl-zahl{transform:translate3d(calc(var(--r,0)*-30vw),0,0);will-change:transform}
+.gl-kopf h2,.gl-muehle h2{font-size:clamp(2rem,3.4vw,3.2rem);line-height:1.05;letter-spacing:-.015em}
+.gl-kopf div p{margin-top:12px;color:var(--ink);font-size:1.2rem;line-height:1.5;max-width:40ch}
+.gl-muehle{padding-top:60px}
+.gl-muehle .bg-weit{margin-bottom:44px}.gl-muehle .bg-weit .container{display:block}
+.gl-muehle .bg-weit .gl-zahl{color:#fff8ea;font-size:clamp(6rem,17vw,15.5rem);max-width:none;margin:0 0 30px}
+.gl-muehle .bg-weit>img{object-position:50% 70%}
+
+/* Fotos: das erste groß, alle im Seitenverhältnis 4:3 */
+.gl-bilder{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.gl-bild{position:relative;display:block;overflow:hidden;border-radius:16px;aspect-ratio:4/3;background:#e4d8c0;box-shadow:var(--shadow-card)}
+.gl-bild:first-child{grid-area:span 2/span 2;aspect-ratio:auto}
+.gl-bilder[data-jahr="2024"] .gl-bild:first-child,.gl-bilder[data-jahr="2018"] .gl-bild:first-child,.gl-bilder[data-jahr="2015"] .gl-bild:first-child,.gl-bilder[data-jahr="2013"] .gl-bild:first-child{grid-area:1/2/3/4}
+.gl-bild img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.gl-bild:hover img{transform:scale(1.04)}
+.gl-bild:focus-visible{outline:3px solid var(--terracotta);outline-offset:4px}
+.v2-motion .gl-bild{--s:1;opacity:calc(.1 + .9*var(--q,0));transform:translate3d(calc((1 - var(--q,0))*var(--s)*70px),calc((1 - var(--q,0))*90px),0) rotate(calc((1 - var(--q,0))*var(--s)*5deg)) scale(calc(.86 + .14*var(--q,0)))}
+.v2-motion .gl-bild:nth-child(even){--s:-1}
+
+/* Großansicht */
+.gl-gross{position:fixed;inset:0;z-index:300;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:rgba(24,16,11,.96);color:#fff8ea}
+.gl-gross[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}
+.gl-gross::backdrop{background:none}
+.gl-gross figure{display:contents}
+.gl-gross img{place-self:center;max-width:min(94vw,1440px);max-height:100%;width:auto;height:auto;padding:24px 0 0;touch-action:pan-y pinch-zoom}
+.gl-gross figcaption{padding:16px 90px 24px;text-align:center;font-size:1.15rem;font-weight:600}
+.gl-gross figcaption span{display:block;margin-top:2px;font-weight:400;font-size:1rem;color:#d9c9ae}
+.gl-gross button{position:absolute;display:grid;place-items:center;width:54px;height:54px;border:0;border-radius:50%;background:rgba(120,96,72,.55);color:#fff8ea;cursor:pointer}
+.gl-gross button:hover{background:var(--terracotta)}.gl-gross button:focus-visible{outline:3px solid #fff8ea}
+.gl-gross svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.gl-zu{top:18px;right:18px}.gl-vor{right:18px;top:calc(50% - 27px)}.gl-zurueck{left:18px;top:calc(50% - 27px)}
+
+.gl-ganz{white-space:nowrap}
+.gl-ende .v2-finale-media img{object-position:20% 40%}
+
+@media(max-width:899px){
+  .v2-motion .gl-hero{height:215vh}
+  .gl-hero .v2-hero-scrim{background:linear-gradient(rgba(24,15,9,.86),rgba(24,15,9,.6) 42%,rgba(24,15,9,.1) 66%)}
+  .gl-f1{--l:4%;--t:53%;--w:45vw}.gl-f2{--l:49%;--t:51.5%;--w:46vw}.gl-f3{--l:4%;--t:79%;--w:44vw}.gl-f4{--l:52%;--t:80%;--w:43vw}.gl-f5{display:none}.gl-f6{--l:21%;--t:64%;--w:58vw}
+  .gl-jahre{justify-content:flex-start}
+  .gl-abschnitt{padding:56px 0 24px}
+  .gl-kopf{grid-template-columns:minmax(0,1fr);gap:18px;margin-bottom:26px}.gl-zahl,.gl-muehle .bg-weit .gl-zahl{font-size:38vw}
+  .gl-kopf div p{font-size:1.1rem}
+  .gl-bilder{grid-template-columns:1fr 1fr;gap:10px}
+  .gl-bild,.gl-bilder .gl-bild:first-child{border-radius:12px}
+  .gl-bilder .gl-bild:first-child,.gl-bilder[data-jahr] .gl-bild:first-child{grid-area:auto/span 2;aspect-ratio:4/3}
+  .gl-bild:last-child:nth-child(even){grid-column:span 2}
+  .v2-motion .gl-bild{transform:translate3d(calc((1 - var(--q,0))*var(--s)*26px),calc((1 - var(--q,0))*50px),0) rotate(calc((1 - var(--q,0))*var(--s)*4deg)) scale(calc(.9 + .1*var(--q,0)))}
+  .gl-gross img{max-width:100vw;padding:80px 0 0}.gl-gross figcaption{padding:16px 76px 30px;min-height:104px}
+  .gl-gross .gl-vor,.gl-gross .gl-zurueck{top:auto;bottom:34px}
+}
+@media(max-height:520px) and (orientation:landscape){
+  .gl-hero .v2-hero-scrim{background:linear-gradient(90deg,rgba(24,15,9,.84),rgba(24,15,9,.5) 45%,transparent 70%)}
+  .gl-f1{--l:46.5%;--t:17%;--w:19vw}.gl-f2{--l:70%;--t:17%;--w:23vw}.gl-f3{--l:45%;--t:58%;--w:19vw}.gl-f4{--l:77.5%;--t:56%;--w:18vw}.gl-f6{--l:59.5%;--t:36%;--w:22vw}
+  .gl-kopf{grid-template-columns:auto 1fr;gap:20px 32px}.gl-zahl,.gl-muehle .bg-weit .gl-zahl{font-size:18vw}
+  .gl-bilder{grid-template-columns:repeat(3,1fr)}.gl-bild:last-child:nth-child(even){grid-column:auto}
+  .gl-bilder .gl-bild:first-child,.gl-bilder[data-jahr] .gl-bild:first-child{grid-area:span 2/span 2;aspect-ratio:auto}
+  .gl-gross img{padding:8px 0 0}.gl-gross figcaption{padding:6px 90px 10px;min-height:0;font-size:1rem}.gl-gross figcaption span{display:inline;margin-left:10px}
+}
