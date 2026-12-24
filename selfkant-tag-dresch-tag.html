@@ -86,70 +86,71 @@
 
 <main id="main">
 
-  <!-- Einstieg: Gespann fährt hinter dem Korn vorbei -->
+  <!-- Einstieg: echtes Foto, davor wächst beim Scrollen das Korn hoch -->
   <section class="v2-hero op-hero st-hero" data-scene="hero">
     <div class="v2-hero-sticky">
       <div class="v2-hero-stage" aria-hidden="true">
-        <div class="st-bild"><img src="assets/img/dresch/feld.webp" alt="" width="2048" height="2136" fetchpriority="high"><img class="st-gespann" src="assets/img/dresch/gespann.webp" alt="" width="1690" height="570"><img class="st-korn" src="assets/img/dresch/weizen.webp" alt="" width="2048" height="896"></div>
-        <canvas class="v2-dust" id="v2Dust"></canvas>
+        <img class="st-foto" src="assets/img/dresch/platz.webp" alt="" width="2048" height="1364" fetchpriority="high">
         <div class="v2-hero-scrim"></div>
+        <canvas class="v2-dust" id="v2Dust"></canvas>
+        <div class="st-korn st-korn-h"></div><div class="st-korn"></div>
       </div>
-      <span class="sr-only">Ein alter grüner Trecker zieht einen Anhänger am Kornfeld entlang</span>
+      <span class="sr-only">Alte Trecker stehen vor der Propstei in Millen</span>
       <div class="v2-hero-content container">
         <h1 class="v2-split">Dresch-Tag</h1>
         <p class="hero-lede v2-in" style="--d:.5s">Selfkant-Tag in Millen: Dreschen wie zu Großvaters Zeiten, mit echtem Korn und alten Maschinen.</p>
         <div class="hero-actions v2-in" style="--d:.65s"><a class="btn btn-primary btn-lg v2-magnet" href="termine.html">Zu den Terminen</a></div>
       </div>
       <div class="v2-fog" aria-hidden="true"></div>
-      <a class="v2-scroll-cue" href="#feld" aria-label="Zum Inhalt scrollen"><span></span></a>
+      <a class="v2-scroll-cue" href="#maschine" aria-label="Zum Inhalt scrollen"><span></span></a>
     </div>
   </section>
 
-  <!-- Der Trecker mäht den Streifen beim Vorbeiscrollen -->
-  <section class="v2-about bg-star st-maehen" id="feld">
+  <!-- Die Dreschmaschine rollt herein -->
+  <section class="v2-about bg-star st-star" id="maschine">
     <div class="container bg-kopf">
-      <div><span class="eyebrow">Vom Feld bis zur Feier</span><h2 class="v2-words" data-words>Erst wird gemäht</h2></div>
-      <p>Der Dresch-Tag beginnt lange vor dem Fest, draußen auf dem Feld. Gemäht wird mit alter Technik.</p>
+      <div><span class="eyebrow">Der Star des Tages</span><h2 class="v2-words" data-words>Rund 100 Jahre alt und läuft</h2></div>
+      <p>Unsere Dreschmaschine stammt aus den 1920er-Jahren. Unsere Mitglieder pflegen sie mit viel Liebe.</p>
     </div>
-    <div class="st-streifen" data-lauf role="img" aria-label="Ein grüner Trecker zieht einen alten Grasmäher mit zwei Mitgliedern durch das Korn"><div class="st-stehend"></div><div class="st-boden"></div><img class="st-maeher" src="assets/img/dresch/maeher.webp" alt="" width="1610" height="700"></div>
+    <div data-lauf class="st-buehne"><div class="bg-gespann st-maschine"><img src="assets/img/dresch/maschine.webp" alt="Rote Dreschmaschine aus Holz mit großem Rohr und Speichenrädern" width="2000" height="1160"></div><img class="st-garbe" src="assets/img/dresch/garbe-frei.webp" alt="" width="643" height="1004"></div>
   </section>
 
   <section class="section op-dich bg-sehen st-sehen">
     <div class="container">
       <div class="op-schritt">
         <div class="op-text">
-          <span class="eyebrow">Wie früher</span><h2 class="v2-words" data-words>Vom Korn zum Stroh</h2><h3>Ernte mit der Sense</h3><p>Wir säen das Getreide selbst aus und ernten es von Hand. Dann binden wir es zu Garben und lassen es trocknen.</p>
+          <span class="eyebrow">Wie früher</span><h2 class="v2-words" data-words>Vom Korn zum Stroh</h2><h3>Erst wird geerntet</h3><p>Wir säen das Getreide selbst aus und ernten es mit Sense und alter Technik. Dann binden wir es zu Garben und lassen es trocknen.</p>
         </div>
-        <div class="v2-flyin" data-flyin><img src="assets/img/dresch/sense.webp" alt="Zwei Mitglieder prüfen eine Sense vor dem Kornfeld" loading="lazy" width="1100" height="759"></div>
+        <div class="v2-flyin" data-flyin><img src="assets/img/dresch/maehen.webp" alt="Ein grüner Trecker zieht einen alten Grasmäher mit zwei Mitgliedern übers Feld" loading="lazy" width="1024" height="768"></div>
       </div>
       <div class="op-schritt">
         <div class="op-text">
-          <h3>Garbe für Garbe</h3><p>Unsere Dreschmaschine stammt aus den 1920er-Jahren. Ein Trecker treibt sie über einen Riemen an, und jede Garbe kommt von Hand hinein.</p>
+          <h3>Garbe für Garbe</h3><p>Ein Trecker treibt die Dreschmaschine über einen Riemen an. Jede Garbe kommt von Hand hinein.</p>
         </div>
-        <div class="v2-flyin" data-flyin><img src="assets/img/dresch/garbe.webp" alt="Ein Mitglied legt Getreide in die alte Maschine ein" loading="lazy" width="1100" height="759"></div>
+        <div class="v2-flyin" data-flyin><img src="assets/img/dresch/garbe.webp" alt="Ein Mitglied legt Getreide in die alte Maschine ein" loading="lazy" width="1024" height="768"></div>
       </div>
       <div class="op-schritt">
         <div class="op-text">
           <h3>Ab ins Stroh</h3><p>Am Ende bleibt ein großer Haufen Stroh. Für die Kinder ist das Toben darin jedes Mal das Schönste.</p>
         </div>
-        <div class="v2-flyin" data-flyin><img src="assets/img/dresch/stroh.webp" alt="Mitglieder lachen hinter einem großen Strohhaufen" loading="lazy" width="1100" height="759"></div>
+        <div class="v2-flyin" data-flyin><img src="assets/img/dresch/stroh.webp" alt="Mitglieder stehen gut gelaunt hinter einem großen Strohhaufen" loading="lazy" width="1024" height="768"></div>
       </div>
     </div>
   </section>
 
   <section class="bg-weit" data-lauf>
-    <img src="assets/img/dresch/propstei.webp" alt="" loading="lazy">
+    <img src="assets/img/dresch/fest.webp" alt="" loading="lazy">
     <div class="container">
       <div><span class="eyebrow eyebrow-light">Mitten in Millen</span><h2>Unser geselligstes Fest</h2><p>Es gibt Kaffee, einen Frühschoppen und viele Gespräche mit Menschen, die alte Technik lieben.</p></div>
-      <figure class="v2-flyin" data-flyin><img src="assets/img/dresch/lachen.webp" alt="Zwei Mitglieder im roten Vereinshemd lachen am Tisch" loading="lazy" width="900" height="621"></figure>
+      <figure class="v2-flyin" data-flyin><img src="assets/img/dresch/kaffee.webp" alt="Drei Besucherinnen mit Hund am Kaffeetisch" loading="lazy" width="1024" height="682"></figure>
     </div>
   </section>
 
   <section class="bg-parade">
     <div class="container"><span class="eyebrow">Bilder von früheren Jahren</span><h2 class="v2-words" data-words>So sah es bei uns aus</h2></div>
     <div data-lauf>
-      <div class="bg-reihe"><figure><img src="assets/img/dresch/p-021.webp" alt="" width="760" height="506"><figcaption>Auf dem Feld</figcaption></figure><figure><img src="assets/img/dresch/p-090.webp" alt="" width="760" height="506"><figcaption>Eine frische Garbe</figcaption></figure><figure><img src="assets/img/dresch/p-036.webp" alt="" width="760" height="506"><figcaption>An der Dreschmaschine</figcaption></figure><figure><img src="assets/img/dresch/p-113.webp" alt="" width="760" height="506"><figcaption>Das Korn kommt in Säcke</figcaption></figure><figure><img src="assets/img/dresch/p-116.webp" alt="" width="760" height="506"><figcaption>Alte Technik zum Zuschauen</figcaption></figure></div>
-      <div class="bg-reihe"><figure><img src="assets/img/dresch/p-053.webp" alt="" width="760" height="506"><figcaption>Lanz Bulldog</figcaption></figure><figure><img src="assets/img/dresch/p-056.webp" alt="" width="760" height="506"><figcaption>Trecker vor der Scheune</figcaption></figure><figure><img src="assets/img/dresch/p-095.webp" alt="" width="760" height="506"><figcaption>Raus aus der Scheune</figcaption></figure><figure><img src="assets/img/dresch/p-028.webp" alt="" width="760" height="506"><figcaption>Kaffee gehört dazu</figcaption></figure><figure><img src="assets/img/dresch/p-043.webp" alt="" width="760" height="506"><figcaption>In Reih und Glied</figcaption></figure></div>
+      <div class="bg-reihe"><figure><img src="assets/img/dresch/p-056.webp" alt="" width="760" height="506"><figcaption>Trecker vor der Scheune</figcaption></figure><figure><img src="assets/img/dresch/p-031.webp" alt="" width="760" height="506"><figcaption>Dreschen vor der Propstei</figcaption></figure><figure><img src="assets/img/dresch/p-043.webp" alt="" width="760" height="506"><figcaption>In Reih und Glied</figcaption></figure><figure><img src="assets/img/dresch/p-115.webp" alt="" width="760" height="506"><figcaption>Alte Technik zum Zuschauen</figcaption></figure><figure><img src="assets/img/dresch/p-083.webp" alt="" width="760" height="506"><figcaption>Ausfahrt mit der Familie</figcaption></figure></div>
+      <div class="bg-reihe"><figure><img src="assets/img/dresch/p-095.webp" alt="" width="760" height="506"><figcaption>Raus aus der Scheune</figcaption></figure><figure><img src="assets/img/dresch/p-108.webp" alt="" width="760" height="506"><figcaption>Das Stroh kommt heraus</figcaption></figure><figure><img src="assets/img/dresch/p-036.webp" alt="" width="760" height="506"><figcaption>An der Dreschmaschine</figcaption></figure><figure><img src="assets/img/dresch/p-074.webp" alt="" width="760" height="506"><figcaption>Motoren von früher</figcaption></figure><figure><img src="assets/img/dresch/p-109.webp" alt="" width="760" height="506"><figcaption>Pause am Strohhaufen</figcaption></figure></div>
     </div>
   </section>
 

@@ -139,7 +139,7 @@ html.lenis, html.lenis body { height: auto; }
 .v2-hero h1 > span:not(.v2-line), .v2-hero h1 .v2-line-inner > span { color: var(--brass); }
 
 /* Zeilen gleiten beim Laden einzeln herein */
-.v2-line { display: block; overflow: hidden; padding-bottom: 0.06em; margin-bottom: -0.06em; }
+.v2-line { display: block; overflow: hidden; padding-bottom: 0.24em; margin-bottom: -0.24em; }
 .v2-line-inner { display: block; }
 .v2-motion .v2-line-inner {
   transform: translate3d(0, 105%, 0) rotate(3deg);
