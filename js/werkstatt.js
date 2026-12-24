@@ -1,4 +1,4 @@
-/* Werkstatt: Scrollen restauriert den Trecker (Rost, Grundierung, Lack, Start, Ausfahrt).
+/* Werkstatt: Scrollen restauriert den Ford Transit (Rost, Grundierung, Lack, Start, Ausfahrt).
    Die drei Zustände sind deckungsgleiche Bilder, der Übergang läuft über eine WebGL-Maske. */
 {
 const $ = s => document.querySelector(s);
@@ -8,9 +8,9 @@ const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const mix = (a, b, t) => a + (b - a) * t;
 const ramp = (p, a, b) => clamp((p - a) / (b - a));
 const smooth = t => t * t * (3 - 2 * t);
-const LAMPS = [[.17, .459], [.396, .448]], PIPE = [.379, .083];
+const LAMPS = [[.111, .601], [.303, .617]], PIPE = [.9, .76];
 
-/* ---------- Trecker in WebGL ---------- */
+/* ---------- Ford in WebGL ---------- */
 const gl = gl0.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false });
 const U = {};
 let ready = false;
@@ -30,7 +30,7 @@ void main(){
   vec3 c=mix(texture2D(rost,v).rgb,texture2D(grund,v).rgb,smoothstep(0.,.012,e1));
   float spray=smoothstep(-.02,.14,e2+(n(v*vec2(520.,430.))-.5)*.05);
   c=mix(c,texture2D(lack,v).rgb,spray);
-  float d=distance(v*vec2(1.2,1.),lampe*vec2(1.2,1.));
+  float d=distance(v*vec2(1.333,1.),lampe*vec2(1.333,1.));
   float l=mix(.05+.95*exp(-d*d*5.),1.,licht);
   c*=mix(vec3(1.,.8,.58),vec3(1.,.95,.87),licht)*l;
   float glut=smoothstep(-.003,0.,e1)*smoothstep(.009,0.,e1)*step(.001,a)*step(a,.999);
@@ -60,7 +60,7 @@ async function boot() {
   if (!gl) return;
   program();
   const names = ['rost', 'grund', 'lack', 'maske'];
-  const imgs = await Promise.all(names.map(n => load(`assets/img/werkstatt/trecker-${n}.webp`)));
+  const imgs = await Promise.all(names.map(n => load(`assets/img/werkstatt/ford-${n}.webp`)));
   gl0.width = imgs[0].naturalWidth; gl0.height = imgs[0].naturalHeight; gl.viewport(0, 0, gl0.width, gl0.height);
   imgs.forEach((im, i) => {
     gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
@@ -148,7 +148,7 @@ zu.style.opacity = 1 - smooth(ramp(p, .73, .82)); torl.style.filter = torr.style
   if (!calm) {
     if (a > .02 && a < .98 && speed > .00004) { sparks(a, Math.min(14, 4 + speed * 9000 | 0)); if (Math.random() < .3) { const [x, y] = edge(a, 0); cloud(GRIT, x, y, 40 + Math.random() * 50, .5, .4, .014, .3); } }
     if (b > .02 && b < .98 && speed > .00004) { const [x, y] = edge(b, 0); cloud(PAINT, x + 20, y, tw * .06 + Math.random() * tw * .06, 1.1, -.2, .02, .34); }
-    if (run > .1 && go < .6 && Math.random() < .2 * dt / 16.7) cloud(SMOKE, tx + tw * PIPE[0] - ease * W * .74 , ty + th * PIPE[1] + ease * H * .3, tw * .02 + Math.random() * 8, .7 + Math.random(), -2.2 - Math.random() * 1.6, .009, .75);
+    if (run > .1 && go < .6 && Math.random() < .2 * dt / 16.7) cloud(SMOKE, tx + tw * PIPE[0] - ease * W * .74 , ty + th * PIPE[1] + ease * H * .3, tw * .02 + Math.random() * 8, 1.4 + Math.random() * 1.4, -.5 - Math.random() * .8, .011, .7);
     effects(p, dt, now);
   }
   for (const s of steps) {

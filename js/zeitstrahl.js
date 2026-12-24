@@ -1,4 +1,4 @@
-/* Zeitstrahl: Trecker fährt beim Scrollen den Weg herunter und hält bei "Heute".
+/* Zeitstrahl: Der Ford fährt beim Scrollen den Weg herunter und hält bei "Heute".
    Vergangene Termine sind eingeklappt. Termine stehen in js/termine.js. */
 if (document.querySelector('.zs')) {
 const MON = ['JAN', 'FEB', 'MÄR', 'APR', 'MAI', 'JUN', 'JUL', 'AUG', 'SEP', 'OKT', 'NOV', 'DEZ'];
@@ -88,7 +88,7 @@ function layout() {
     }
     return 'M' + (l + r).slice(1) + 'Z';
   };
-  const tail = park - (wide ? 90 : 46); // Spur endet unter dem Trecker
+  const tail = park - (wide ? 90 : 46); // Spur endet unter dem Ford
   const ribbon = strip(geo.horizon, tail, -1) + strip(geo.horizon, tail, 1);
   $('.zs-ribbon').setAttribute('d', ribbon); $('.zs-ribbon-on').setAttribute('d', ribbon);
 
@@ -131,7 +131,7 @@ function layout() {
   frame(true);
 }
 
-/* ---------- Pro Bild: Trecker, Spur, Karten ---------- */
+/* ---------- Pro Bild: Ford, Spur, Karten ---------- */
 let lastPuff = 0, busy = false;
 function frame(force) {
   busy = false;
@@ -144,7 +144,7 @@ function frame(force) {
   truckY = truckY === null || calm || Math.abs(goal - truckY) > vh * 1.5 ? goal : mix(truckY, goal, .16);
   if (Math.abs(goal - truckY) < .3) truckY = goal;
   const speed = truckY - before, p = geo.at(truckY);
-  const full = tractor.offsetWidth, w = geo.wide ? p.g * 3.3 : p.g * 3.5;
+  const full = tractor.offsetWidth, w = geo.wide ? p.g * 3.75 : p.g * (2.9 + .8 * clamp((p.g - 34) / 20));
   const s = w / full, h = tractor.offsetHeight;
   const rock = Math.sin(truckY / 9) * clamp(Math.abs(speed) / 9) * .9;
   tractor.style.transform = `translate3d(${(p.x - full / 2).toFixed(1)}px,${(truckY - h * .93).toFixed(1)}px,0) rotate(${rock.toFixed(2)}deg) scale(${s.toFixed(4)})`;

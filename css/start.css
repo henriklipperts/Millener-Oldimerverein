@@ -53,6 +53,21 @@
 @media(max-height:520px) and (orientation:landscape){
   .v2-hero .v2-hero-sticky{min-height:0}
   .v2-hero .v2-hero-content{padding-top:calc(var(--header-h) + 4px);padding-bottom:0}
-  .v2-hero h1{font-size:2.7rem}.v2-hero .hero-lede{max-width:400px;margin-top:6px;font-size:1rem}.v2-hero .hero-actions{margin-top:12px}
+  .v2-hero h1{font-size:2.7rem}.v2-hero .hero-lede{max-width:350px;margin-top:6px;font-size:1rem}.v2-hero .hero-actions{margin-top:12px}
   .st-breit,.v2-hero .v2-scroll-cue{display:none}
+}
+@media(min-width:900px){.v2-hero .v2-hero-content .hero-lede{max-width:min(490px,36vw)}}
+/* Tablet und fast quadratische Fenster: der ganze Ford bleibt im Bild */
+@media(min-width:641px) and (max-aspect-ratio:31/20){
+  .v2-hero .v2-hero-sticky{background:linear-gradient(#3a2c22,#8d7152 45%,#a98253)}
+  .v2-hero .v2-layer{--w:118vw;left:calc(100vw - var(--w));top:auto;bottom:0}
+  .v2-hero .v2-layer-bg{-webkit-mask:linear-gradient(transparent,#000 35%);mask:linear-gradient(transparent,#000 35%)}
+  .v2-hero .v2-layer-sun{display:none}
+  .v2-hero .v2-hero-content .hero-lede{max-width:33vw}
+}
+@media(min-width:641px) and (max-aspect-ratio:1/1){
+  .v2-hero .v2-layer{--w:160vw;left:calc(100vw - var(--w));bottom:0}
+  .v2-hero .v2-hero-sticky{justify-content:flex-start}
+  .v2-hero .v2-hero-content{padding-top:calc(var(--header-h) + 3vh)}
+  .v2-hero .v2-hero-content .hero-lede{max-width:560px}
 }
