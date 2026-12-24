@@ -22,7 +22,7 @@
 .bg-zitat footer{margin-top:14px;color:var(--ink);font-weight:600}
 
 .v2-motion .bg-sehen,.v2-motion.v2-wide .bg-sehen{margin-top:0}
-.bg-sehen{padding-top:90px;overflow-x:clip}
+.bg-sehen{position:relative;z-index:2;background:var(--cream);padding-top:90px;overflow-x:clip}
 .bg-sehen img,.bg-weit figure img{height:auto}
 .op-schluss .v2-finale-media img{object-position:50% 50%}
 

@@ -1,0 +1,37 @@
+/* Selfkant-Tag und Dresch-Tag: baut auf css/v2.css, css/oape.css und css/birgden.css auf. --p kommt aus js/birgden.js. */
+.op-hero.st-hero .v2-hero-sticky{background:#3287d0}
+.v2-motion .st-hero{height:240vh}
+/* Ebenen: Feld, Gespann, Korn davor. Das Gespann fährt beim Scrollen nach rechts, das Korn kommt näher. */
+.st-bild{position:absolute;--w:max(104vw,140vh);width:var(--w);aspect-ratio:2048/2136;top:min(0px,calc(92vh - var(--w)*.69));left:0;will-change:transform;transform:scale(calc(1 + var(--hp,0)*.06));transform-origin:50% 60%}
+.st-bild img{position:absolute;left:0;width:100%;max-width:none;height:auto}
+.st-bild .st-gespann{left:11.23%;top:39.794%;width:82.52%;will-change:transform;transform:translate3d(calc(var(--hp,0)*15vw),0,0)}
+.st-bild .st-korn{top:58.052%;transform-origin:50% 100%;will-change:transform;transform:translate3d(calc(var(--mx,0)*-10px),0,0) scale(calc(1.005 + var(--hp,0)*.3))}
+.st-hero .v2-hero-scrim{background:linear-gradient(90deg,rgba(12,34,56,.72),rgba(12,34,56,.42) 40%,rgba(12,34,56,0) 68%),linear-gradient(rgba(12,24,40,.4),transparent 22%)}
+.st-hero .v2-hero-sticky{justify-content:flex-start}
+.st-hero .v2-hero-content{padding-top:calc(var(--header-h) + 6vh)}
+
+/* Der Trecker mäht den Streifen, während man vorbeiscrollt */
+.st-maehen{padding:40px 0 0;overflow-x:clip}
+.v2-motion .st-maehen{margin-top:-85vh}
+.st-streifen{--t:min(820px,62vw);--x:calc(112vw - var(--p,.52)*var(--weg,165vw));position:relative;height:calc(var(--t)*.56);margin-top:10px;overflow:clip}
+.st-boden,.st-stehend{position:absolute;left:0;right:0;bottom:0;background-repeat:repeat-x;background-position:0 100%}
+.st-boden{height:calc(var(--t)*.135);background-image:url(../assets/img/dresch/stoppeln.webp);background-size:auto 100%}
+.st-stehend{height:calc(var(--t)*.23);bottom:calc(var(--t)*.07);background-image:url(../assets/img/dresch/korn.webp);background-size:auto 100%;clip-path:inset(0 max(0px,calc(100vw - var(--x) - var(--t)*.76)) 0 0)}
+.st-maeher{position:absolute;left:0;bottom:calc(var(--t)*.05);width:var(--t);height:auto;max-width:none;transform:translate3d(var(--x),0,0);will-change:transform}
+.st-sehen{padding-top:110px}
+
+@media(max-width:899px){
+  .v2-motion .st-hero{height:225vh}
+  .st-bild{--w:128vh;left:calc(50vw - var(--w)*.74);top:min(0px,calc(93vh - var(--w)*.69))}
+  .st-hero .v2-hero-scrim{background:linear-gradient(rgba(12,30,50,.72),rgba(12,30,50,.4) 45%,transparent 66%)}
+  .st-hero .v2-hero-content{padding-top:calc(var(--header-h) + 22px)}
+  .st-streifen{--t:112vw;--weg:235vw}
+  .st-sehen{padding-top:60px}
+  .st-ende .v2-finale-media img{object-position:60% 50%}
+}
+@media(max-height:520px) and (orientation:landscape){
+  .st-bild{--w:104vw;left:0;top:calc(98vh - var(--w)*.69)}
+  .st-hero .v2-hero-scrim{background:linear-gradient(90deg,rgba(12,34,56,.75),rgba(12,34,56,.4) 45%,transparent 70%)}
+  .st-hero .v2-hero-content{padding-top:calc(var(--header-h) + 4px)}
+  .st-streifen{--t:62vw;--weg:165vw}
+}
