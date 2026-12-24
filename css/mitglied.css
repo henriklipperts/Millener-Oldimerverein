@@ -1,0 +1,27 @@
+/* Mitglied werden: baut auf css/v2.css, css/oape.css und css/birgden.css auf. --p und --r kommen aus js/birgden.js. */
+.v2-motion .mw-hero{height:240vh}
+.mw-foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:58% 60%;transform:translate3d(calc(var(--mx,0)*-10px),0,0) scale(calc(1.03 + var(--hp,0)*.3));transform-origin:58% 30%;will-change:transform}
+.mw-hero .v2-hero-scrim{background:linear-gradient(90deg,rgba(24,15,9,.84),rgba(24,15,9,.52) 36%,rgba(24,15,9,0) 60%),linear-gradient(rgba(24,15,9,.5),transparent 24%)}
+
+/* Gruppenfoto: wird beim Hereinscrollen größer, bleibt immer ganz zu sehen */
+.mw-gruppe{position:relative;width:min(1240px,94vw);margin:44px auto 0;transform:translate3d(0,calc(var(--r,0)*60px),0) scale(calc(1 - var(--r,0)*.3)) rotate(calc(var(--r,0)*-3deg));will-change:transform}
+.mw-gruppe img{display:block;width:100%;height:auto;border-radius:18px;box-shadow:var(--shadow-card)}
+.mw-gruppe figcaption{position:absolute;left:18px;bottom:18px;padding:8px 14px;border-radius:var(--radius-plate);background:var(--cream-soft);color:var(--ink);font-weight:600;line-height:1.2}
+.mw-wir{padding-bottom:50px}
+
+.mw-ohne>img{object-position:60% 60%}
+.mw-weg .op-liste b{font-size:5rem}
+.mw-weg .op-liste li{grid-template-columns:90px 1fr;align-items:start}
+.mw-weg .op-liste h3{font-size:clamp(1.7rem,2.3vw,2.2rem);color:var(--ink)}
+.mw-weg .op-liste p{margin-top:8px;max-width:40ch}
+.mw-weg .op-seite img{height:auto}
+.mw-ende .v2-finale-media img{object-position:20% 40%}
+
+@media(max-width:899px){
+  .v2-motion .mw-hero{height:225vh}
+  .mw-foto{object-position:51% 50%;transform-origin:50% 40%}
+  .mw-hero .v2-hero-scrim{background:linear-gradient(rgba(24,15,9,.88),rgba(24,15,9,.62) 40%,rgba(24,15,9,0) 64%)}
+  .mw-gruppe{margin-top:30px}.mw-gruppe figcaption{position:static;display:inline-block;margin-top:10px;padding:0;background:none}
+  .mw-weg .op-liste li{grid-template-columns:52px 1fr}.mw-weg .op-liste b{font-size:3.2rem}
+  .mw-ende .v2-finale-media img{object-position:34% 40%}
+}
