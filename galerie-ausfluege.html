@@ -23,9 +23,12 @@
 
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/v2.css">
+<link rel="stylesheet" href="css/oape.css">
+<link rel="stylesheet" href="css/birgden.css">
+<link rel="stylesheet" href="css/galerie.css">
 <script>(function(d){if(!matchMedia("(prefers-reduced-motion: reduce)").matches)d.classList.add("v2-motion");if(innerWidth>=900)d.classList.add("v2-wide")})(document.documentElement)</script>
 </head>
-<body class="v2">
+<body class="v2 v2-home">
 
 <a class="skip-link" href="#main">Zum Inhalt springen</a>
 
@@ -83,212 +86,192 @@
 
 <main id="main">
 
-  <section class="page-hero page-hero--warm">
-    <picture>
-      <source media="(max-width: 640px)" srcset="assets/img/mobil-galerie.jpg" width="237" height="437">
-      <img class="page-hero-photo" src="assets/img/banner-galerie.jpg" alt="Kolonne historischer Traktoren auf einer Landstraße zwischen Stoppelfeldern bei Abendlicht" width="1493" height="640" fetchpriority="high" decoding="async">
-    </picture>
-    <div class="container">
-      <p class="breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span class="current">Galerie &amp; Ausflüge</span></p>
-      <h1>Galerie &amp; Ausflüge</h1>
-      <p class="page-lede">Momente aus dem Vereinsleben — von Umzügen über Waldfeste bis zu Vereinstreffen. Klicke auf ein Bild für die Großansicht.</p>
+  <!-- Einstieg: Fotos liegen auf der Werkbank und rutschen beim Scrollen auseinander -->
+  <section class="v2-hero op-hero gl-hero" data-scene="hero">
+    <div class="v2-hero-sticky">
+      <div class="v2-hero-stage" aria-hidden="true">
+        <img class="gl-tisch" src="assets/img/galerie/tisch.webp" alt="" width="2688" height="1512" fetchpriority="high">
+        <div class="v2-hero-scrim"></div>
+        <img class="gl-foto gl-f1" src="assets/img/galerie/hero-L324.webp" alt="" width="900" height="675">
+        <img class="gl-foto gl-f2" src="assets/img/galerie/hero-L354.webp" alt="" width="900" height="675">
+        <img class="gl-foto gl-f3" src="assets/img/galerie/hero-A150.webp" alt="" width="900" height="675">
+        <img class="gl-foto gl-f4" src="assets/img/galerie/hero-L15.webp" alt="" width="900" height="675">
+        <img class="gl-foto gl-f5" src="assets/img/galerie/hero-L328.webp" alt="" width="900" height="675">
+        <img class="gl-foto gl-f6" src="assets/img/galerie/hero-L302.webp" alt="" width="900" height="675">
+      </div>
+      <div class="v2-hero-content container">
+        <h1 class="v2-split">Weißt du&nbsp;noch?</h1>
+        <p class="hero-lede v2-in" style="--d:.5s">Unsere Galerie mit Fotos von Ausflügen und Festen seit 2012.</p>
+        <div class="hero-actions v2-in" style="--d:.65s"><a class="btn btn-primary btn-lg v2-magnet" href="#2025">Fotos ansehen</a></div>
+      </div>
+      <div class="v2-fog" aria-hidden="true"></div>
+      <a class="v2-scroll-cue" href="#2025" aria-label="Zum Inhalt scrollen"><span></span></a>
     </div>
   </section>
 
-  <div class="tread-divider" role="presentation">
-    <svg viewBox="0 0 240 24" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <pattern id="tread10" width="24" height="24" patternUnits="userSpaceOnUse">
-          <rect width="24" height="24" fill="var(--cream)"/>
-          <path d="M0,24 L12,4 L24,24 Z" fill="var(--anthracite)"/>
-        </pattern>
-      </defs>
-      <rect width="240" height="24" fill="url(#tread10)"/>
-    </svg>
+  <div class="v2-about gl-alle">
+  <nav class="gl-jahre" aria-label="Jahre"><div><a href="#2025">2025</a><a href="#2024">2024</a><a href="#2019">2019</a><a href="#2018">2018</a><a href="#2017">2017</a><a href="#2016">2016</a><a href="#2015">2015</a><a href="#2014">2014</a><a href="#2013">2013</a><a href="#2012">2012</a></div></nav>
+
+  <section class="gl-abschnitt" id="2025">
+    <div class="container">
+      <div class="gl-kopf" data-lauf><p class="gl-zahl" aria-hidden="true">2025</p><div><h2><span class="sr-only">2025: </span>Feste, Felder, Umzüge</h2><p>Trecker auf der Wiese, Ziegen im Umzug und ein Festwagen am Abend.</p></div></div>
+        <div class="gl-bilder" data-jahr="2025">
+          <a class="gl-bild" href="assets/img/galerie/L29.webp" data-w="1024"><img src="assets/img/galerie/L29-k.webp" alt="Roter Fahr-Trecker mit Kindern am Steuer" loading="lazy" width="1600" height="1200"></a>
+          <a class="gl-bild" href="assets/img/galerie/L23.webp" data-w="1024"><img src="assets/img/galerie/L23-k.webp" alt="Mit Ziegen und in alter Tracht" loading="lazy" width="800" height="600"></a>
+          <a class="gl-bild" href="assets/img/galerie/L30.webp" data-w="1024"><img src="assets/img/galerie/L30-k.webp" alt="Zwei alte Trecker von vorn" loading="lazy" width="800" height="600"></a>
+          <a class="gl-bild" href="assets/img/galerie/L24.webp" data-w="1024"><img src="assets/img/galerie/L24-k.webp" alt="Im Schatten unter dem Zelt" loading="lazy" width="800" height="600"></a>
+          <a class="gl-bild" href="assets/img/galerie/L27.webp" data-w="1024"><img src="assets/img/galerie/L27-k.webp" alt="Unsere Trecker in einer Reihe" loading="lazy" width="800" height="600"></a>
+          <a class="gl-bild" href="assets/img/galerie/L31.webp" data-w="1024"><img src="assets/img/galerie/L31-k.webp" alt="Pause am langen Tisch" loading="lazy" width="800" height="600"></a>
+          <a class="gl-bild" href="assets/img/galerie/L34.webp" data-w="1024"><img src="assets/img/galerie/L34-k.webp" alt="Zwei rote Trecker auf dem Parkplatz" loading="lazy" width="800" height="600"></a>
+          <a class="gl-bild" href="assets/img/galerie/L37.webp" data-w="1024"><img src="assets/img/galerie/L37-k.webp" alt="Festwagen am Abend" loading="lazy" width="800" height="600"></a>
+          <a class="gl-bild" href="assets/img/galerie/L28.webp" data-w="1024"><img src="assets/img/galerie/L28-k.webp" alt="Blauer Trecker neben dem Zelt" loading="lazy" width="800" height="600"></a>
+        </div>
+    </div>
+  </section>
+
+  <section class="gl-abschnitt" id="2024">
+    <div class="container">
+      <div class="gl-kopf" data-lauf><p class="gl-zahl" aria-hidden="true">2024</p><div><h2><span class="sr-only">2024: </span>Raus aufs Feld</h2><p>Alte Technik bei der Arbeit, vom Pferd bis zum Trecker.</p></div></div>
+        <div class="gl-bilder" data-jahr="2024">
+          <a class="gl-bild" href="assets/img/galerie/L16.webp" data-w="1024"><img src="assets/img/galerie/L16-k.webp" alt="Der Festwagen zieht los" loading="lazy" width="1600" height="1200"></a>
+          <a class="gl-bild" href="assets/img/galerie/L1.webp" data-w="1024"><img src="assets/img/galerie/L1-k.webp" alt="Fachsimpeln am Fahr D270H" loading="lazy" width="800" height="600"></a>
+          <a class="gl-bild" href="assets/img/galerie/L5.webp" data-w="1024"><img src="assets/img/galerie/L5-k.webp" alt="Ein Pferd zieht einen Baumstamm" loading="lazy" width="800" height="600"></a>
+          <a class="gl-bild" href="assets/img/galerie/L13.webp" data-w="1024"><img src="assets/img/galerie/L13-k.webp" alt="Zu dritt auf dem Fahr" loading="lazy" width="800" height="600"></a>
+          <a class="gl-bild" href="assets/img/galerie/L15.webp" data-w="1024"><img src="assets/img/galerie/L15-k.webp" alt="Mit dem schweren Trecker durch den Matsch" loading="lazy" width="800" height="600"></a>
+          <a class="gl-bild" href="assets/img/galerie/L14.webp" data-w="1024"><img src="assets/img/galerie/L14-k.webp" alt="Zuschauen vom Fahrrad aus" loading="lazy" width="800" height="600"></a>
+          <a class="gl-bild" href="assets/img/galerie/L2.webp" data-w="1024"><img src="assets/img/galerie/L2-k.webp" alt="Der Blick vom Fahrersitz" loading="lazy" width="800" height="600"></a>
+          <a class="gl-bild" href="assets/img/galerie/L8.webp" data-w="1024"><img src="assets/img/galerie/L8-k.webp" alt="Alte Feuerwehr von MAN" loading="lazy" width="800" height="600"></a>
+          <a class="gl-bild" href="assets/img/galerie/L10.webp" data-w="1024"><img src="assets/img/galerie/L10-k.webp" alt="Anhalten für ein Schwätzchen" loading="lazy" width="800" height="600"></a>
+        </div>
+    </div>
+  </section>
+
+  <section class="gl-abschnitt" id="2019">
+    <div class="container">
+      <div class="gl-kopf" data-lauf><p class="gl-zahl" aria-hidden="true">2019</p><div><h2><span class="sr-only">2019: </span>Zu Besuch im <span class="gl-ganz">Fahr-Museum</span></h2><p>Alte Trecker und Landmaschinen von Fahr, so weit das Auge reicht.</p></div></div>
+        <div class="gl-bilder" data-jahr="2019">
+          <a class="gl-bild" href="assets/img/galerie/L61.webp" data-w="1024"><img src="assets/img/galerie/L61-k.webp" alt="Halle voller Fahr-Trecker" loading="lazy" width="1600" height="900"></a>
+          <a class="gl-bild" href="assets/img/galerie/L55.webp" data-w="1024"><img src="assets/img/galerie/L55-k.webp" alt="Frisch aufpoliert" loading="lazy" width="800" height="450"></a>
+          <a class="gl-bild" href="assets/img/galerie/L57.webp" data-w="1024"><img src="assets/img/galerie/L57-k.webp" alt="Tretschlepper für die Kleinen" loading="lazy" width="800" height="450"></a>
+          <a class="gl-bild" href="assets/img/galerie/L120.webp" data-w="1024"><img src="assets/img/galerie/L120-k.webp" alt="Altes Schild der Firma Fahr" loading="lazy" width="800" height="531"></a>
+          <a class="gl-bild" href="assets/img/galerie/L118.webp" data-w="1024"><img src="assets/img/galerie/L118-k.webp" alt="Landmaschine mit hohen Rädern" loading="lazy" width="800" height="531"></a>
+          <a class="gl-bild" href="assets/img/galerie/L132.webp" data-w="1024"><img src="assets/img/galerie/L132-k.webp" alt="Mähdrescher Fahr M66" loading="lazy" width="800" height="531"></a>
+        </div>
+    </div>
+  </section>
+
+  <section class="gl-abschnitt" id="2018">
+    <div class="container">
+      <div class="gl-kopf" data-lauf><p class="gl-zahl" aria-hidden="true">2018</p><div><h2><span class="sr-only">2018: </span>Umzug durch den Wald</h2><p>Mit Musik, Fahne und Planwagen.</p></div></div>
+        <div class="gl-bilder" data-jahr="2018">
+          <a class="gl-bild" href="assets/img/galerie/L169.webp" data-w="1024"><img src="assets/img/galerie/L169-k.webp" alt="Hanomag mit zwei kleinen Mitfahrern" loading="lazy" width="1600" height="1200"></a>
+          <a class="gl-bild" href="assets/img/galerie/L171.webp" data-w="1024"><img src="assets/img/galerie/L171-k.webp" alt="Blauer Trecker mit Planwagen" loading="lazy" width="800" height="600"></a>
+          <a class="gl-bild" href="assets/img/galerie/L166.webp" data-w="1024"><img src="assets/img/galerie/L166-k.webp" alt="Mitten im Umzug" loading="lazy" width="800" height="600"></a>
+          <a class="gl-bild" href="assets/img/galerie/L170.webp" data-w="1024"><img src="assets/img/galerie/L170-k.webp" alt="Musiker mit Fahne" loading="lazy" width="800" height="600"></a>
+          <a class="gl-bild" href="assets/img/galerie/L172.webp" data-w="1024"><img src="assets/img/galerie/L172-k.webp" alt="Zu zweit auf dem Trecker" loading="lazy" width="800" height="600"></a>
+          <a class="gl-bild" href="assets/img/galerie/L175.webp" data-w="1024"><img src="assets/img/galerie/L175-k.webp" alt="Der Planwagen fährt weiter" loading="lazy" width="800" height="600"></a>
+        </div>
+    </div>
+  </section>
+
+  <section class="gl-abschnitt" id="2017">
+    <div class="container">
+      <div class="gl-kopf" data-lauf><p class="gl-zahl" aria-hidden="true">2017</p><div><h2><span class="sr-only">2017: </span>Erntedank und alte Feuerwehr</h2><p>Unterwegs in Berg aan de Maas, Montfort, Waldenrath und Tüddern.</p></div></div>
+        <div class="gl-bilder" data-jahr="2017">
+          <a class="gl-bild" href="assets/img/galerie/L302.webp" data-w="1440"><img src="assets/img/galerie/L302-k.webp" alt="Kinder mit Tretschleppern" loading="lazy" width="1440" height="1080"></a>
+          <a class="gl-bild" href="assets/img/galerie/L221.webp" data-w="1024"><img src="assets/img/galerie/L221-k.webp" alt="Obst und Gemüse zum Erntedank" loading="lazy" width="800" height="600"></a>
+          <a class="gl-bild" href="assets/img/galerie/L218.webp" data-w="1024"><img src="assets/img/galerie/L218-k.webp" alt="Geschmückte Pferde" loading="lazy" width="800" height="600"></a>
+          <a class="gl-bild" href="assets/img/galerie/L292.webp" data-w="1024"><img src="assets/img/galerie/L292-k.webp" alt="Drei von uns vor unseren Treckern" loading="lazy" width="800" height="600"></a>
+          <a class="gl-bild" href="assets/img/galerie/L263.webp" data-w="1440"><img src="assets/img/galerie/L263-k.webp" alt="Alter Feuerwehrbus zum Reinschauen" loading="lazy" width="800" height="600"></a>
+          <a class="gl-bild" href="assets/img/galerie/L210.webp" data-w="1024"><img src="assets/img/galerie/L210-k.webp" alt="Grüner Trecker mit Sonnenblume" loading="lazy" width="800" height="600"></a>
+          <a class="gl-bild" href="assets/img/galerie/L233.webp" data-w="1024"><img src="assets/img/galerie/L233-k.webp" alt="Gute Laune am Steuer" loading="lazy" width="800" height="600"></a>
+          <a class="gl-bild" href="assets/img/galerie/L290.webp" data-w="1024"><img src="assets/img/galerie/L290-k.webp" alt="Zwei Kinder auf dem großen Blauen" loading="lazy" width="800" height="600"></a>
+          <a class="gl-bild" href="assets/img/galerie/L227.webp" data-w="1024"><img src="assets/img/galerie/L227-k.webp" alt="Unser Fahr mit Anhang" loading="lazy" width="800" height="600"></a>
+        </div>
+    </div>
+  </section>
+
+  <section class="gl-abschnitt gl-muehle" id="2016">
+    <div class="bg-weit" data-lauf>
+      <img src="assets/img/galerie/muehle.webp" alt="Unsere Trecker vor einer Windmühle" loading="lazy">
+      <div class="container"><div><p class="gl-zahl" aria-hidden="true">2016</p><h2><span class="sr-only">2016: </span>Mit dem Trecker zur Mühle</h2><p>Auf Mühlentour durch den Selfkant, beim Pfingstdampf und in Maastricht.</p></div></div>
+    </div>
+    <div class="container">
+        <div class="gl-bilder" data-jahr="2016">
+          <a class="gl-bild" href="assets/img/galerie/L328.webp" data-w="1440"><img src="assets/img/galerie/L328-k.webp" alt="Die Dampflok kommt" loading="lazy" width="1440" height="1080"></a>
+          <a class="gl-bild" href="assets/img/galerie/L324.webp" data-w="1440"><img src="assets/img/galerie/L324-k.webp" alt="Alter Reisebus von vorn" loading="lazy" width="800" height="600"></a>
+          <a class="gl-bild" href="assets/img/galerie/L408.webp" data-w="1080"><img src="assets/img/galerie/L408-k.webp" alt="Eiswagen von 1930" loading="lazy" width="800" height="600"></a>
+          <a class="gl-bild" href="assets/img/galerie/L333.webp" data-w="1440"><img src="assets/img/galerie/L333-k.webp" alt="Dampfmaschine im Kleinen" loading="lazy" width="800" height="600"></a>
+          <a class="gl-bild" href="assets/img/galerie/L316.webp" data-w="1374"><img src="assets/img/galerie/L316-k.webp" alt="Feuerwehrbus mit Leiter" loading="lazy" width="800" height="600"></a>
+          <a class="gl-bild" href="assets/img/galerie/L357.webp" data-w="1440"><img src="assets/img/galerie/L357-k.webp" alt="Halt an der Mühle" loading="lazy" width="800" height="600"></a>
+        </div>
+    </div>
+  </section>
+
+  <section class="gl-abschnitt" id="2015">
+    <div class="container">
+      <div class="gl-kopf" data-lauf><p class="gl-zahl" aria-hidden="true">2015</p><div><h2><span class="sr-only">2015: </span>Mit Kind und Trecker</h2><p>Manche Trecker sind auf dem Tieflader mitgereist.</p></div></div>
+        <div class="gl-bilder" data-jahr="2015">
+          <a class="gl-bild" href="assets/img/galerie/A346.webp" data-w="800"><img src="assets/img/galerie/A346-k.webp" alt="Drei Kinder auf einem Trecker" loading="lazy" width="1600" height="1200"></a>
+          <a class="gl-bild" href="assets/img/galerie/A325.webp" data-w="800"><img src="assets/img/galerie/A325-k.webp" alt="Zwei Pferde ziehen die Kinder auf einer Plane" loading="lazy" width="800" height="600"></a>
+          <a class="gl-bild" href="assets/img/galerie/A330.webp" data-w="800"><img src="assets/img/galerie/A330-k.webp" alt="Unsere Fahrzeuge auf dem Tieflader" loading="lazy" width="800" height="600"></a>
+          <a class="gl-bild" href="assets/img/galerie/A311.webp" data-w="800"><img src="assets/img/galerie/A311-k.webp" alt="Mit der ganzen Familie" loading="lazy" width="800" height="600"></a>
+          <a class="gl-bild" href="assets/img/galerie/A293.webp" data-w="800"><img src="assets/img/galerie/A293-k.webp" alt="Fahrt mit der kleinen Eisenbahn" loading="lazy" width="800" height="600"></a>
+          <a class="gl-bild" href="assets/img/galerie/A315.webp" data-w="800"><img src="assets/img/galerie/A315-k.webp" alt="Alter Feuerwehrbus" loading="lazy" width="800" height="600"></a>
+        </div>
+    </div>
+  </section>
+
+  <section class="gl-abschnitt" id="2014">
+    <div class="container">
+      <div class="gl-kopf" data-lauf><p class="gl-zahl" aria-hidden="true">2014</p><div><h2><span class="sr-only">2014: </span>Zu den ganz Großen</h2><p>Ein Ausflug zu Baggern und riesigen Kippern.</p></div></div>
+        <div class="gl-bilder" data-jahr="2014">
+          <a class="gl-bild" href="assets/img/galerie/A265.webp" data-w="800"><img src="assets/img/galerie/A265-k.webp" alt="Mit dem Trecker durch den Matsch" loading="lazy" width="1600" height="1200"></a>
+          <a class="gl-bild" href="assets/img/galerie/A263.webp" data-w="800"><img src="assets/img/galerie/A263-k.webp" alt="Ein Kipper, größer als jeder Trecker" loading="lazy" width="800" height="600"></a>
+          <a class="gl-bild" href="assets/img/galerie/A251.webp" data-w="800"><img src="assets/img/galerie/A251-k.webp" alt="Alte Feuerwehr mit Schläuchen" loading="lazy" width="800" height="600"></a>
+          <a class="gl-bild" href="assets/img/galerie/A248.webp" data-w="800"><img src="assets/img/galerie/A248-k.webp" alt="MAN mit Anhänger" loading="lazy" width="800" height="600"></a>
+          <a class="gl-bild" href="assets/img/galerie/A260.webp" data-w="800"><img src="assets/img/galerie/A260-k.webp" alt="Bagger und Kipper bei der Arbeit" loading="lazy" width="800" height="600"></a>
+          <a class="gl-bild" href="assets/img/galerie/A250.webp" data-w="800"><img src="assets/img/galerie/A250-k.webp" alt="Rast unter Bäumen" loading="lazy" width="800" height="600"></a>
+        </div>
+    </div>
+  </section>
+
+  <section class="gl-abschnitt" id="2013">
+    <div class="container">
+      <div class="gl-kopf" data-lauf><p class="gl-zahl" aria-hidden="true">2013</p><div><h2><span class="sr-only">2013: </span>Segen für die Trecker</h2><p>Fahrzeugsegnung in Millen.</p></div></div>
+        <div class="gl-bilder" data-jahr="2013">
+          <a class="gl-bild" href="assets/img/galerie/A245.webp" data-w="1024"><img src="assets/img/galerie/A245-k.webp" alt="Trecker auf dem Kopfsteinpflaster" loading="lazy" width="1600" height="1200"></a>
+          <a class="gl-bild" href="assets/img/galerie/A236.webp" data-w="1024"><img src="assets/img/galerie/A236-k.webp" alt="Warten auf den Segen" loading="lazy" width="800" height="600"></a>
+          <a class="gl-bild" href="assets/img/galerie/A239.webp" data-w="1024"><img src="assets/img/galerie/A239-k.webp" alt="Der Pfarrer kommt" loading="lazy" width="800" height="600"></a>
+        </div>
+    </div>
+  </section>
+
+  <section class="gl-abschnitt" id="2012">
+    <div class="container">
+      <div class="gl-kopf" data-lauf><p class="gl-zahl" aria-hidden="true">2012</p><div><h2><span class="sr-only">2012: </span>Ab ins Stroh</h2><p>Erst mähen, dann dreschen, dann grillen.</p></div></div>
+        <div class="gl-bilder" data-jahr="2012">
+          <a class="gl-bild" href="assets/img/galerie/A150.webp" data-w="1155"><img src="assets/img/galerie/A150-k.webp" alt="Kinder toben im Stroh" loading="lazy" width="1600" height="1064"></a>
+          <a class="gl-bild" href="assets/img/galerie/A122.webp" data-w="1155"><img src="assets/img/galerie/A122-k.webp" alt="Trecker in einer Reihe" loading="lazy" width="800" height="532"></a>
+          <a class="gl-bild" href="assets/img/galerie/A177.webp" data-w="1155"><img src="assets/img/galerie/A177-k.webp" alt="Fahr vor der Dreschmaschine" loading="lazy" width="800" height="532"></a>
+          <a class="gl-bild" href="assets/img/galerie/A74.webp" data-w="1155"><img src="assets/img/galerie/A74-k.webp" alt="Oben auf dem Strohwagen" loading="lazy" width="800" height="532"></a>
+          <a class="gl-bild" href="assets/img/galerie/A45.webp" data-w="1024"><img src="assets/img/galerie/A45-k.webp" alt="Mähen mit dem MAN" loading="lazy" width="800" height="600"></a>
+          <a class="gl-bild" href="assets/img/galerie/A162.webp" data-w="1155"><img src="assets/img/galerie/A162-k.webp" alt="Zeit für den Grill" loading="lazy" width="800" height="532"></a>
+          <a class="gl-bild" href="assets/img/galerie/A199.webp" data-w="1024"><img src="assets/img/galerie/A199-k.webp" alt="MAN vor dem Strohwagen" loading="lazy" width="800" height="600"></a>
+          <a class="gl-bild" href="assets/img/galerie/A118.webp" data-w="1155"><img src="assets/img/galerie/A118-k.webp" alt="Die Dreschmaschine läuft" loading="lazy" width="800" height="532"></a>
+          <a class="gl-bild" href="assets/img/galerie/A221.webp" data-w="1024"><img src="assets/img/galerie/A221-k.webp" alt="Stroh für die Dreschmaschine" loading="lazy" width="800" height="600"></a>
+        </div>
+    </div>
+  </section>
+
   </div>
 
-  <section class="section">
-    <div class="container">
-
-      <nav aria-label="Jahre" style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:56px;">
-        <a class="plate" href="#2025"><span class="plate-h">H</span>2025</a>
-        <a class="plate" href="#2024"><span class="plate-h">H</span>2024</a>
-        <a class="plate" href="#2019"><span class="plate-h">H</span>2019</a>
-        <a class="plate" href="#2018"><span class="plate-h">H</span>2018</a>
-        <a class="plate" href="#2017"><span class="plate-h">H</span>2017</a>
-      </nav>
-
-      <div class="year-section" id="2025">
-        <div class="year-section-head reveal" data-reveal>
-          <h2>2025</h2>
-          <span class="eyebrow" style="margin-bottom:0;">9 Fotos</span>
-        </div>
-        <div class="gallery-grid gallery-grid--dense">
-          <a class="gallery-tile reveal" data-reveal href="assets/img/gallery/2025/86502313.jpg" data-lightbox>
-            <img src="assets/img/gallery/2025/86502313.jpg" alt="Historischer Umzug mit Ziegen durch Millen, 2025" width="700" height="525" loading="lazy">
-          </a>
-          <a class="gallery-tile reveal" data-reveal href="assets/img/gallery/2025/86502316.jpg" data-lightbox>
-            <img src="assets/img/gallery/2025/86502316.jpg" alt="Umzugsteilnehmer mit Ziegen in historischer Tracht, 2025" width="700" height="525" loading="lazy">
-          </a>
-          <a class="gallery-tile reveal" data-reveal href="assets/img/gallery/2025/86502319.jpg" data-lightbox>
-            <img src="assets/img/gallery/2025/86502319.jpg" alt="Vereinsmitglieder in roten Shirts bei einer Feier, 2025" width="700" height="525" loading="lazy">
-          </a>
-          <a class="gallery-tile reveal" data-reveal href="assets/img/gallery/2025/86502322.jpg" data-lightbox>
-            <img src="assets/img/gallery/2025/86502322.jpg" alt="Deutz-Traktor mit Vereinsmitgliedern und Kindern, 2025" width="700" height="525" loading="lazy">
-          </a>
-          <a class="gallery-tile reveal" data-reveal href="assets/img/gallery/2025/86502325.jpg" data-lightbox>
-            <img src="assets/img/gallery/2025/86502325.jpg" alt="Roter Traktor mit Anhänger bei einem Fest, 2025" width="700" height="525" loading="lazy">
-          </a>
-          <a class="gallery-tile reveal" data-reveal href="assets/img/gallery/2025/86502329.jpg" data-lightbox>
-            <img src="assets/img/gallery/2025/86502329.jpg" alt="Vereinsmitglied führt ein Pferd, 2025" width="700" height="525" loading="lazy">
-          </a>
-          <a class="gallery-tile reveal" data-reveal href="assets/img/gallery/2025/86502332.jpg" data-lightbox>
-            <img src="assets/img/gallery/2025/86502332.jpg" alt="Vorbereitungen für ein Vereinsfest, 2025" width="700" height="525" loading="lazy">
-          </a>
-          <a class="gallery-tile reveal" data-reveal href="assets/img/gallery/2025/86502336.jpg" data-lightbox>
-            <img src="assets/img/gallery/2025/86502336.jpg" alt="Historische Lastwagen in einer Straße, 2025" width="700" height="525" loading="lazy">
-          </a>
-          <a class="gallery-tile reveal" data-reveal href="assets/img/gallery/2025/86502341.jpg" data-lightbox>
-            <img src="assets/img/gallery/2025/86502341.jpg" alt="Geschmückter Traktor am Abend, 2025" width="700" height="525" loading="lazy">
-          </a>
-        </div>
-      </div>
-
-      <div class="year-section" id="2024">
-        <div class="year-section-head reveal" data-reveal>
-          <h2>2024</h2>
-          <span class="eyebrow" style="margin-bottom:0;">9 Fotos</span>
-        </div>
-        <div class="gallery-grid gallery-grid--dense">
-          <a class="gallery-tile reveal" data-reveal href="assets/img/gallery/2024/86502212.jpg" data-lightbox>
-            <img src="assets/img/gallery/2024/86502212.jpg" alt="Hanomag Robust mit Wohnwagen auf einer Wiese, 2024" width="700" height="525" loading="lazy">
-          </a>
-          <a class="gallery-tile reveal" data-reveal href="assets/img/gallery/2024/86502217.jpg" data-lightbox>
-            <img src="assets/img/gallery/2024/86502217.jpg" alt="Traktoren bei der Feldarbeit, 2024" width="700" height="525" loading="lazy">
-          </a>
-          <a class="gallery-tile reveal" data-reveal href="assets/img/gallery/2024/86502222.jpg" data-lightbox>
-            <img src="assets/img/gallery/2024/86502222.jpg" alt="Zwei Mitglieder in Vereinsshirts an einem Fahr D270H, 2024" width="700" height="525" loading="lazy">
-          </a>
-          <a class="gallery-tile reveal" data-reveal href="assets/img/gallery/2024/86502226.jpg" data-lightbox>
-            <img src="assets/img/gallery/2024/86502226.jpg" alt="Pferd zieht einen Baumstamm bei einer Vorführung, 2024" width="700" height="525" loading="lazy">
-          </a>
-          <a class="gallery-tile reveal" data-reveal href="assets/img/gallery/2024/86502231.jpg" data-lightbox>
-            <img src="assets/img/gallery/2024/86502231.jpg" alt="Dampfmaschine in Nahaufnahme, 2024" width="700" height="525" loading="lazy">
-          </a>
-          <a class="gallery-tile reveal" data-reveal href="assets/img/gallery/2024/86502236.jpg" data-lightbox>
-            <img src="assets/img/gallery/2024/86502236.jpg" alt="Fahr-Traktor mit Anbaugerät bei einem Vereinstreffen, 2024" width="700" height="525" loading="lazy">
-          </a>
-          <a class="gallery-tile reveal" data-reveal href="assets/img/gallery/2024/86502241.jpg" data-lightbox>
-            <img src="assets/img/gallery/2024/86502241.jpg" alt="Zwei Frauen auf einem geschmückten Traktor, 2024" width="700" height="525" loading="lazy">
-          </a>
-          <a class="gallery-tile reveal" data-reveal href="assets/img/gallery/2024/86502248.jpg" data-lightbox>
-            <img src="assets/img/gallery/2024/86502248.jpg" alt="Traktoren auf einer weiten Wiese, 2024" width="700" height="525" loading="lazy">
-          </a>
-          <a class="gallery-tile reveal" data-reveal href="assets/img/gallery/2024/86502255.jpg" data-lightbox>
-            <img src="assets/img/gallery/2024/86502255.jpg" alt="Historische Windmühle, 2024" width="700" height="525" loading="lazy">
-          </a>
-        </div>
-      </div>
-
-      <div class="year-section" id="2019">
-        <div class="year-section-head reveal" data-reveal>
-          <h2>2019</h2>
-          <span class="eyebrow" style="margin-bottom:0;">9 Fotos</span>
-        </div>
-        <div class="gallery-grid gallery-grid--dense">
-          <a class="gallery-tile reveal" data-reveal href="assets/img/gallery/2019/74594366.jpg" data-lightbox>
-            <img src="assets/img/gallery/2019/74594366.jpg" alt="Prozession mit Standartenträgern unter Bäumen, 2019" width="700" height="525" loading="lazy">
-          </a>
-          <a class="gallery-tile reveal" data-reveal href="assets/img/gallery/2019/74594463.jpg" data-lightbox>
-            <img src="assets/img/gallery/2019/74594463.jpg" alt="Vereinsmitglieder bei einer geselligen Runde, 2019" width="700" height="525" loading="lazy">
-          </a>
-          <a class="gallery-tile reveal" data-reveal href="assets/img/gallery/2019/74595330.jpg" data-lightbox>
-            <img src="assets/img/gallery/2019/74595330.jpg" alt="Historische Traktoren und Wohnwagen auf einer Wiese, 2019" width="700" height="525" loading="lazy">
-          </a>
-          <a class="gallery-tile reveal" data-reveal href="assets/img/gallery/2019/74597263.jpg" data-lightbox>
-            <img src="assets/img/gallery/2019/74597263.jpg" alt="Reihe historischer Fahr-Traktoren auf der Wiese, 2019" width="700" height="525" loading="lazy">
-          </a>
-          <a class="gallery-tile reveal" data-reveal href="assets/img/gallery/2019/74598886.jpg" data-lightbox>
-            <img src="assets/img/gallery/2019/74598886.jpg" alt="Kleiner Umzug mit geschmückten Wagen, 2019" width="700" height="525" loading="lazy">
-          </a>
-          <a class="gallery-tile reveal" data-reveal href="assets/img/gallery/2019/74598920.jpg" data-lightbox>
-            <img src="assets/img/gallery/2019/74598920.jpg" alt="Historisches Handwerksgerät bei den Oude Ambachten, 2019" width="700" height="525" loading="lazy">
-          </a>
-          <a class="gallery-tile reveal" data-reveal href="assets/img/gallery/2019/74824843.jpg" data-lightbox>
-            <img src="assets/img/gallery/2019/74824843.jpg" alt="Historischer Mähdrescher in einer Ausstellungshalle, 2019" width="700" height="525" loading="lazy">
-          </a>
-          <a class="gallery-tile reveal" data-reveal href="assets/img/gallery/2019/74824892.jpg" data-lightbox>
-            <img src="assets/img/gallery/2019/74824892.jpg" alt="Detailaufnahme eines Getriebes, 2019" width="700" height="525" loading="lazy">
-          </a>
-          <a class="gallery-tile reveal" data-reveal href="assets/img/gallery/2019/74824942.jpg" data-lightbox>
-            <img src="assets/img/gallery/2019/74824942.jpg" alt="Reihe restaurierter Fahr-Traktoren in einer Halle, 2019" width="700" height="525" loading="lazy">
-          </a>
-        </div>
-      </div>
-
-      <div class="year-section" id="2018">
-        <div class="year-section-head reveal" data-reveal>
-          <h2>2018</h2>
-          <span class="eyebrow" style="margin-bottom:0;">6 Fotos</span>
-        </div>
-        <div class="gallery-grid gallery-grid--dense">
-          <a class="gallery-tile reveal" data-reveal href="assets/img/gallery/2018/68903633.jpg" data-lightbox>
-            <img src="assets/img/gallery/2018/68903633.jpg" alt="Zuschauer beim Umzug in Millen, 2018" width="700" height="525" loading="lazy">
-          </a>
-          <a class="gallery-tile reveal" data-reveal href="assets/img/gallery/2018/68903635.jpg" data-lightbox>
-            <img src="assets/img/gallery/2018/68903635.jpg" alt="Grüner Traktor bei einem Waldumzug mit Musikkapelle, 2018" width="700" height="525" loading="lazy">
-          </a>
-          <a class="gallery-tile reveal" data-reveal href="assets/img/gallery/2018/68903636.jpg" data-lightbox>
-            <img src="assets/img/gallery/2018/68903636.jpg" alt="Roter Traktor bei einem Waldumzug mit Musikkapelle, 2018" width="700" height="525" loading="lazy">
-          </a>
-          <a class="gallery-tile reveal" data-reveal href="assets/img/gallery/2018/68903638.jpg" data-lightbox>
-            <img src="assets/img/gallery/2018/68903638.jpg" alt="Hanomag-Traktor mit Kindern in Vereinsjacken bei einem Umzug, 2018" width="700" height="525" loading="lazy">
-          </a>
-          <a class="gallery-tile reveal" data-reveal href="assets/img/gallery/2018/68903641.jpg" data-lightbox>
-            <img src="assets/img/gallery/2018/68903641.jpg" alt="Blauer Traktor mit Planwagen im Wald, 2018" width="700" height="525" loading="lazy">
-          </a>
-          <a class="gallery-tile reveal" data-reveal href="assets/img/gallery/2018/68903644.jpg" data-lightbox>
-            <img src="assets/img/gallery/2018/68903644.jpg" alt="Gruppe beim Waldumzug mit Planwagen, 2018" width="700" height="525" loading="lazy">
-          </a>
-        </div>
-      </div>
-
-      <div class="year-section" id="2017">
-        <div class="year-section-head reveal" data-reveal>
-          <h2>2017</h2>
-          <span class="eyebrow" style="margin-bottom:0;">9 Fotos</span>
-        </div>
-        <div class="gallery-grid gallery-grid--dense">
-          <a class="gallery-tile reveal" data-reveal href="assets/img/gallery/2017/66498002.jpg" data-lightbox>
-            <img src="assets/img/gallery/2017/66498002.jpg" alt="Traktorenkorso vor historischem Gehöft, 2017" width="700" height="525" loading="lazy">
-          </a>
-          <a class="gallery-tile reveal" data-reveal href="assets/img/gallery/2017/66498004.jpg" data-lightbox>
-            <img src="assets/img/gallery/2017/66498004.jpg" alt="Traktorenparade durch die Straßen von Millen, 2017" width="700" height="525" loading="lazy">
-          </a>
-          <a class="gallery-tile reveal" data-reveal href="assets/img/gallery/2017/66498006.jpg" data-lightbox>
-            <img src="assets/img/gallery/2017/66498006.jpg" alt="Detailaufnahme eines roten Traktors, 2017" width="700" height="525" loading="lazy">
-          </a>
-          <a class="gallery-tile reveal" data-reveal href="assets/img/gallery/2017/66498009.jpg" data-lightbox>
-            <img src="assets/img/gallery/2017/66498009.jpg" alt="Roter Traktor auf einem Waldweg mit Zuschauern, 2017" width="700" height="525" loading="lazy">
-          </a>
-          <a class="gallery-tile reveal" data-reveal href="assets/img/gallery/2017/66498011.jpg" data-lightbox>
-            <img src="assets/img/gallery/2017/66498011.jpg" alt="Blauer Traktor auf einem Waldweg mit Musikkapelle, 2017" width="700" height="525" loading="lazy">
-          </a>
-          <a class="gallery-tile reveal" data-reveal href="assets/img/gallery/2017/66498013.jpg" data-lightbox>
-            <img src="assets/img/gallery/2017/66498013.jpg" alt="Gelber Planwagen in Nahaufnahme, 2017" width="700" height="525" loading="lazy">
-          </a>
-          <a class="gallery-tile reveal" data-reveal href="assets/img/gallery/2017/66498015.jpg" data-lightbox>
-            <img src="assets/img/gallery/2017/66498015.jpg" alt="Mitfahrer in einem gelben Planwagen, 2017" width="700" height="525" loading="lazy">
-          </a>
-          <a class="gallery-tile reveal" data-reveal href="assets/img/gallery/2017/66498019.jpg" data-lightbox>
-            <img src="assets/img/gallery/2017/66498019.jpg" alt="Zuschauer bei der Parade im Wald, 2017" width="700" height="525" loading="lazy">
-          </a>
-          <a class="gallery-tile reveal" data-reveal href="assets/img/gallery/2017/66498022.jpg" data-lightbox>
-            <img src="assets/img/gallery/2017/66498022.jpg" alt="Zuschauer verfolgen die Parade im Wald, 2017" width="700" height="525" loading="lazy">
-          </a>
-        </div>
-      </div>
-
+  <section class="v2-finale op-schluss gl-ende" data-scene>
+    <div class="v2-finale-media" aria-hidden="true"><img src="assets/img/galerie/schluss.webp" alt="" loading="lazy" data-speed="0.18"></div>
+    <div class="container cta-inner v2-finale-inner">
+      <h2 class="v2-words" data-words>Beim nächsten Mal dabei?</h2>
+      <p class="reveal" data-reveal>Wir fahren wieder los. Schau nach, wann und wohin.</p>
+      <div class="cta-actions reveal" data-reveal><a class="btn btn-primary btn-lg v2-magnet" href="termine.html">Termine ansehen</a><a class="btn btn-ghost-dark btn-lg v2-magnet" href="mitglied-werden.html">Mitglied werden</a></div>
     </div>
   </section>
 
@@ -362,5 +345,7 @@
 <script src="js/vendor/lenis.min.js" defer></script>
 <script src="js/main.js"></script>
 <script src="js/v2.js" defer></script>
+<script src="js/birgden.js" defer></script>
+<script src="js/galerie.js" defer></script>
 </body>
 </html>
