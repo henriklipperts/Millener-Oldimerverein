@@ -25,3 +25,4 @@
   .mw-weg .op-liste li{grid-template-columns:52px 1fr}.mw-weg .op-liste b{font-size:3.2rem}
   .mw-ende .v2-finale-media img{object-position:34% 40%}
 }
+.mw-weg .op-liste a{color:var(--terracotta);overflow-wrap:anywhere}
