@@ -1,0 +1,36 @@
+/* Über uns: baut auf css/v2.css, css/oape.css, css/birgden.css und css/mitglied.css auf. --p und --r kommen aus js/birgden.js. */
+.v2-motion .vn-hero{height:235vh}
+.vn-hero .v2-hero-sticky{background:#17100b}
+.vn-foto{position:absolute;right:0;top:0;height:100%;width:max(68vw,min(133.4vh,100vw));object-fit:cover;object-position:60% 50%;transform:translate3d(calc(var(--mx,0)*-10px),0,0) scale(calc(1.01 + var(--hp,0)*.26));transform-origin:70% 55%;will-change:transform;-webkit-mask:linear-gradient(90deg,transparent,#000 42%);mask:linear-gradient(90deg,transparent,#000 42%)}
+.vn-hero .v2-hero-scrim{background:linear-gradient(90deg,rgba(23,16,11,.9),rgba(23,16,11,.62) 32%,rgba(23,16,11,0) 58%),linear-gradient(rgba(23,16,11,.6),transparent 26%)}
+.vn-hero h1{font-size:clamp(3rem,5.2vw + 1rem,6.1rem)}
+.vn-hero .v2-hero-content>*{max-width:620px}
+
+.vn-jahre .op-liste li{grid-template-columns:170px 1fr}
+.vn-jahre .op-seite img{height:auto;aspect-ratio:1.5}
+
+/* Vorstand */
+.vn-vorstand .op-liste li{display:block;padding:26px 0}
+.vn-vorstand .op-liste li:first-child{padding-top:0}
+.vn-vorstand .op-liste h3{margin-top:4px;font-size:clamp(1.9rem,3vw,2.7rem);line-height:1.1}
+.vn-vorstand .op-liste span{font-weight:600;color:var(--terracotta)}
+.vn-vorstand .op-liste a{display:inline-block;padding:6px 0;color:var(--ink);text-underline-offset:4px;overflow-wrap:anywhere}
+.vn-vorstand .op-seite img{height:auto}
+.vn-vorstand .op-seite p{margin-top:14px;font-size:1.2rem;max-width:34ch}
+.vn-satzung .btn{margin-top:28px}
+.vn-satzung>img{object-position:60% 60%}
+.vn-ende .v2-finale-media img{object-position:30% 60%;filter:brightness(.78)}
+.vn-ende h2,.vn-wir h2,.vn-jahre h2{text-wrap:balance}
+
+@media(max-width:899px){
+  .v2-motion .vn-hero{height:220vh}
+  .vn-foto{top:auto;bottom:0;width:100%;height:min(60%,112vw);object-position:80% 50%;transform-origin:50% 55%;-webkit-mask:linear-gradient(transparent,#000 24%);mask:linear-gradient(transparent,#000 24%)}
+  .vn-hero .v2-hero-scrim{background:linear-gradient(rgba(23,16,11,.6),rgba(23,16,11,0) 50%)}
+  .vn-hero h1{font-size:clamp(2.6rem,12.4vw,4rem)}
+  .vn-jahre .op-liste li{grid-template-columns:104px 1fr}
+  .vn-vorstand .op-liste li{padding:20px 0}
+}
+@media(max-height:520px) and (orientation:landscape){
+  .vn-foto{top:0;height:100%;width:62vw;object-position:60% 55%;-webkit-mask:linear-gradient(90deg,transparent,#000 42%);mask:linear-gradient(90deg,transparent,#000 42%)}
+  .vn-hero h1{font-size:2.5rem}.vn-hero .v2-hero-content>*{max-width:52vw}
+}
