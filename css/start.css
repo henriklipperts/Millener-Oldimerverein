@@ -1,0 +1,58 @@
+/* Startseite: Besonderheiten zu css/v2.css, css/oape.css und css/birgden.css */
+.st-wir h2,.st-wege h2{font-size:clamp(2.4rem,4.4vw,4.4rem);line-height:1.04;letter-spacing:-.015em;text-wrap:balance}
+.st-wir .about-grid{grid-template-columns:5fr 6fr;gap:70px;align-items:center}
+.st-wir .about-copy p{color:var(--ink);font-size:1.2rem;line-height:1.55;max-width:42ch}
+.st-wir .about-media img{display:block;width:100%;height:auto;border-radius:18px;box-shadow:var(--shadow-card)}
+.st-wir .about-media figcaption{margin-top:12px;color:var(--ink);font-weight:600}
+
+.st-wege{padding:110px 0 70px;background:var(--cream);overflow-x:clip}
+.st-gitter{display:grid;grid-template-columns:1fr 1fr;gap:64px 56px;margin-top:48px}
+.st-weg{display:block;color:var(--ink);text-decoration:none}
+.st-weg:nth-child(even){margin-top:96px}
+.st-weg:nth-child(odd):not(:first-child){margin-top:-96px}
+.st-bild{display:block;border-radius:18px;overflow:hidden;box-shadow:var(--shadow-card)}
+.st-bild img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;transition:transform .7s var(--ease)}
+.st-weg:hover img{transform:scale(1.04)}
+.st-weg h3{margin-top:22px;color:var(--terracotta);font-size:clamp(1.6rem,2.3vw,2.2rem);line-height:1.15}
+.st-weg p{margin-top:8px;color:var(--ink);font-size:1.15rem;line-height:1.5;max-width:40ch;text-wrap:balance}
+.st-ganz{white-space:nowrap}
+.v2-motion .st-weg:nth-child(odd) .v2-flyin{transform:translate3d(calc((1 - var(--q,0))*-70px),calc((1 - var(--q,0))*110px),0) rotateZ(calc((1 - var(--q,0))*-4deg)) scale(calc(.86 + var(--q,0)*.14))}
+.v2-motion .st-weg:nth-child(even) .v2-flyin{transform:translate3d(calc((1 - var(--q,0))*70px),calc((1 - var(--q,0))*110px),0) rotateZ(calc((1 - var(--q,0))*4deg)) scale(calc(.86 + var(--q,0)*.14))}
+
+.st-kopf{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 40px}
+.st-ende .v2-finale-media img{object-position:60% 60%;filter:brightness(.72)}
+.st-ende .v2-finale-inner{max-width:var(--container,1200px)}
+.st-ende .v2-finale-inner h2{max-width:none}
+
+@media(max-width:899px){
+  .st-wir .about-grid{grid-template-columns:minmax(0,1fr);gap:34px}
+  .st-wir .about-copy p,.st-weg p{font-size:1.1rem}
+  .st-wege{padding:70px 0 40px}
+  .st-gitter{grid-template-columns:minmax(0,1fr);gap:44px;margin-top:30px}
+  .st-weg:nth-child(n){margin-top:0}
+  .st-weg h3{margin-top:16px}
+}
+/* Handy hochkant: oben der Text, unten steht der ganze Trecker */
+@media(max-width:640px) and (orientation:portrait){
+  .v2-hero .v2-hero-sticky{justify-content:flex-start;background:linear-gradient(#3a2c22,#6d5540 55%,#a98253)}
+  .v2-hero .v2-layer{--w:clamp(173vw,calc((100svh - 440px)*2.2),186vw);--fx:.71;left:calc(50vw - var(--w)*var(--fx));top:auto;bottom:clamp(-14px,calc((100svh - 700px)*.25),26px);transform-origin:71% 85%}
+  .v2-hero .v2-layer-bg{-webkit-mask:linear-gradient(transparent,#000 38%);mask:linear-gradient(transparent,#000 38%)}
+  .v2-hero .v2-layer-sun,.v2-hero .v2-cursor-light{display:none}
+  .v2-hero .v2-hero-scrim{background:linear-gradient(rgba(36,26,19,.55),rgba(36,26,19,.2) 50%,transparent 62%)}
+  .v2-hero .v2-fog{transform:translate3d(0,max(-50%,calc(46% - var(--hp,0)*134%)),0)}
+  .v2-motion .st-wir::before{height:22vh!important;top:-22vh!important}
+  .v2-hero .v2-scroll-cue,.st-breit{display:none}
+  .st-ende .v2-finale-inner h2{font-size:clamp(1.9rem,9.6vw,2.6rem)}
+  .v2-hero .v2-hero-content{padding-top:calc(72px + 26px);padding-bottom:0}
+  .v2-hero .hero-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+  .v2-hero .hero-actions .btn{padding-inline:8px;font-size:1rem;white-space:nowrap}
+}
+@media(min-width:641px) and (max-width:899px) and (orientation:landscape){
+  .st-wir .about-grid,.st-gitter{grid-template-columns:1fr 1fr;gap:32px}
+}
+@media(max-height:520px) and (orientation:landscape){
+  .v2-hero .v2-hero-sticky{min-height:0}
+  .v2-hero .v2-hero-content{padding-top:calc(var(--header-h) + 4px);padding-bottom:0}
+  .v2-hero h1{font-size:2.7rem}.v2-hero .hero-lede{max-width:400px;margin-top:6px;font-size:1rem}.v2-hero .hero-actions{margin-top:12px}
+  .st-breit,.v2-hero .v2-scroll-cue{display:none}
+}
