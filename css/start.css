@@ -76,3 +76,9 @@
 .st-wir .about-media .st-3d img{box-shadow:none;transition:transform .7s var(--ease)}
 .st-3d:hover img{transform:scale(1.04)}
 .st-3d .btn{position:absolute;left:50%;bottom:26px;translate:-50% 0}
+/* Der Nebel läuft so schnell wie der nächste Abschnitt nachkommt, sonst entsteht auf hohen Bildschirmen eine leere Fläche */
+@media(min-width:641px){.v2-motion .v2-home .v2-fog{transform:translate3d(0,max(-50%,calc(42% - var(--hp,0)*76%)),0)}}
+/* Tablet: Ford-Bild so breit wie der Platz */
+.st-wir .about-media{max-width:none}
+@media(min-width:900px) and (max-width:1180px){.st-wir .about-grid{gap:44px}.st-wir .about-media{order:0}}
+@media(min-width:641px) and (max-aspect-ratio:1/1){.v2-motion .v2-about.st-wir{margin-top:-86vh}}
